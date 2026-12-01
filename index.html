@@ -764,9 +764,9 @@ h2.wide{max-width:30ch}
 const C='img/cdn/';
 const W=f=>C+f;
 const root=document.documentElement;
-function setK(){root.style.setProperty('--k',Math.min(innerWidth/1600,innerHeight/900))}
+function setK(){root.style.setProperty('--k',Math.min(document.documentElement.clientWidth/1600,document.documentElement.clientHeight/900))}
 setK();addEventListener('resize',setK);
-const K=()=>Math.min(innerWidth/1600,innerHeight/900);
+const K=()=>Math.min(document.documentElement.clientWidth/1600,document.documentElement.clientHeight/900);
 const S=[...document.querySelectorAll('.s')];
 const dots=document.getElementById('dots');
 S.forEach((s,i)=>{s.id=s.id||'s'+(i+1);const a=document.createElement('a');a.href='#'+s.id;a.setAttribute('aria-label',s.dataset.t||'');a.innerHTML='<span>'+(s.dataset.t||'')+'</span>';dots.appendChild(a)});
