@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* Deck: fixed 1600x900 slides scaled to fit any screen. Bone and sand grounds, ink text, red for problems, moss for proposals. */
+/* Deck: fixed 1600x900 slides scaled to fit any screen. Bone and sand grounds, ink text, red for problems, moss for proposals. Every problem slide shows a real, annotated capture of tigriloswim.com. */
 :root{
   --bone:#F4EFE7;--sand:#E9E1D4;--clay:#C9B9A3;--ink:#1E2620;--moss:#2F4A3A;--leaf:#5E7D5B;--muted:#5f6159;--line:#D9D0C2;--white:#FFFDF9;
   --red:#D2442C;--yellow:#F3D36B;
@@ -27,26 +27,30 @@ a{color:inherit}
 .s.dark{background:var(--ink);color:var(--bone)}
 .s.moss{background:var(--moss);color:var(--bone)}
 .s.sand{background:var(--sand)}
-.frame{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--k,1));padding:60px 110px 56px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.frame{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--k,1));padding:56px 110px 52px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .kicker{font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--red);margin-bottom:12px}
 .dark .kicker,.moss .kicker{color:var(--yellow)}
+.kicker.good{color:var(--moss)}
 h1,h2{font-family:var(--head);font-weight:800;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
-h1{font-size:88px}
-h2{font-size:54px;max-width:24ch}
-h2.wide{max-width:30ch}
-.split h2{font-size:44px}
-.lede{font-size:20px;line-height:1.5;max-width:54ch;margin-top:16px;color:#3a403b}
+h1{font-size:84px}
+h2{font-size:50px;max-width:26ch}
+h2.wide{max-width:34ch}
+.split h2{font-size:42px}
+.lede{font-size:20px;line-height:1.5;max-width:58ch;margin-top:16px;color:#3a403b}
 .dark .lede,.moss .lede{color:rgba(244,239,231,.85)}
 .hand{font-family:var(--hand);font-weight:700}
-.split{display:grid;grid-template-columns:440px 1fr;gap:70px;align-items:center}
+.split{display:grid;grid-template-columns:440px 1fr;gap:64px;align-items:center}
 .split.rev{grid-template-columns:1fr 440px}
-.ev{margin-top:18px;font-size:15px;line-height:1.45;color:var(--muted);max-width:70ch;padding-left:12px;border-left:3px solid var(--leaf)}
+.ev{margin-top:16px;font-size:15px;line-height:1.45;color:var(--muted);max-width:70ch;padding-left:12px;border-left:3px solid var(--leaf)}
 .ev b{color:var(--ink)}
-.dark .ev{color:rgba(244,239,231,.75)}
+.dark .ev{color:rgba(244,239,231,.75)}.dark .ev b{color:var(--bone)}
 .ev a{text-underline-offset:2px}
+.src{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.4}
+.dark .src{color:rgba(244,239,231,.6)}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:20px;background:var(--yellow);color:var(--ink)}
 
 .prog{position:fixed;left:0;top:0;height:4px;background:var(--red);z-index:100;width:0;transition:width .25s}
-.dots{position:fixed;right:max(14px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;gap:7px}
+.dots{position:fixed;right:max(14px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;gap:6px}
 .dots a{width:8px;height:8px;border-radius:50%;background:rgba(120,120,110,.4);position:relative;transition:.2s}
 .dots a.on{background:var(--red);transform:scale(1.35)}
 .dots a span{position:absolute;right:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;background:var(--ink);color:var(--bone);padding:4px 9px;border-radius:4px;opacity:0;pointer-events:none;transition:.15s}
@@ -58,77 +62,76 @@ h2.wide{max-width:30ch}
 .browser .bar{height:30px;background:#ECE6DC;display:flex;align-items:center;gap:6px;padding:0 12px}
 .browser .bar i{width:9px;height:9px;border-radius:50%;background:#D3C9BB}
 .browser .bar span{margin-left:10px;font-size:11px;color:var(--muted);background:var(--white);padding:2px 12px;border-radius:20px}
+.shot{border-radius:8px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(30,38,32,.6);background:#fff}
 .phone{width:300px;flex:none;border-radius:40px;border:9px solid #161a17;background:#161a17;overflow:hidden;position:relative;box-shadow:0 40px 70px -35px rgba(0,0,0,.6)}
 .phone .scr{height:620px;overflow:hidden;position:relative;background:var(--white);border-radius:31px}
 .phone .scr img{width:100%}
-.phone.sm{width:250px}.phone.sm .scr{height:520px}
 
-.ann{position:relative}
-.ann img{width:100%}
-.pin{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(210,68,44,.25);animation:pulse 2.2s infinite;z-index:3}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 5px rgba(210,68,44,.3)}50%{box-shadow:0 0 0 12px rgba(210,68,44,0)}}
-.scrawl{position:absolute;font-family:var(--hand);font-weight:700;color:var(--red);font-size:24px;line-height:1;z-index:4;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 2px #fff}
 .notes{list-style:none;counter-reset:n;display:flex;flex-direction:column;gap:14px;margin-top:24px}
 .notes li{counter-increment:n;display:grid;grid-template-columns:30px 1fr;gap:12px;font-size:18px;line-height:1.4}
 .notes li::before{content:counter(n);width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
 .notes.good li::before{background:var(--moss)}
+.dark .notes.good li::before{background:var(--leaf)}
 
-.tbl{width:100%;border-collapse:collapse;margin-top:26px;font-size:16px;background:var(--white)}
+.tbl{width:100%;border-collapse:collapse;margin-top:24px;font-size:16px;background:var(--white)}
 .tbl th{text-align:left;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:12px 16px;border-bottom:2px solid var(--ink)}
 .tbl td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
 .tbl td:first-child{font-weight:600}
 .tbl code{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(--sand);padding:2px 6px;border-radius:3px}
 .tbl .bad{color:var(--red);font-weight:700}
 .tbl.imp td{font-size:15px}
-.tbl.imp td:nth-child(2){color:var(--moss);font-weight:600;white-space:nowrap}
 .tbl.imp a{color:var(--muted);font-size:13px;white-space:nowrap}
 
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(244,239,231,.15);margin-top:36px}
-.num{background:var(--ink);padding:28px 26px}
-.num b{font-family:var(--head);font-weight:800;font-size:84px;line-height:1;display:block;letter-spacing:-.03em}
-.num b small{font-size:.45em}
-.num span{display:block;margin-top:10px;font-size:18px;line-height:1.4;color:rgba(244,239,231,.8)}
+/* diagnosis cards */
+.diag{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.dc{display:grid;grid-template-columns:1fr 104px;gap:16px;background:rgba(244,239,231,.06);border:1px solid rgba(244,239,231,.18);border-radius:8px;padding:20px 20px 18px;min-height:236px}
+.dc b{font-family:var(--head);font-weight:800;font-size:68px;line-height:1;display:block;letter-spacing:-.03em;color:var(--bone)}
+.dc b.sm{font-size:38px;line-height:1.05;letter-spacing:-.02em}
+.dc p{margin-top:10px;font-size:17px;line-height:1.4;color:rgba(244,239,231,.85)}
+.dc .th{border-radius:4px;background-size:cover;background-position:center top;background-color:#fff;height:196px}
+.dc .go{display:inline-block;margin-top:12px;font-size:13px;color:var(--yellow);text-decoration:none;font-weight:600}
+.dc .go:hover{text-decoration:underline}
+.dc .own{display:inline-block;margin-top:12px;font-size:13px;color:rgba(244,239,231,.55)}
 
-.longwrap{display:flex;gap:46px;align-items:center}
-.autoscroll img{animation:scrollme 16s ease-in-out infinite alternate}
+/* long page ruler */
+.longwrap{display:flex;gap:40px;align-items:center}
+.autoscroll img{animation:scrollme 18s ease-in-out infinite alternate}
 @keyframes scrollme{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + 620px))}}
-.ruler{position:relative;width:110px;height:620px;flex:none}
+.ruler{position:relative;width:250px;height:620px;flex:none}
 .ruler .strip{position:absolute;left:0;top:0;height:100%;background-position:center top;background-size:100% 100%;background-repeat:no-repeat;border:1px solid var(--line);border-radius:3px}
-.ruler .mk{position:absolute;left:0;width:84px;border-top:2px solid var(--red)}
-.ruler .mk span{position:absolute;left:90px;top:-12px;font-family:var(--hand);font-weight:700;color:var(--red);font-size:24px;white-space:nowrap}
-.ruler .scr-line{position:absolute;left:0;width:40px;border-top:1px dashed rgba(30,38,32,.35)}
-.ruler .scr-line span{position:absolute;left:-22px;top:-8px;font-size:10px;color:var(--muted)}
+.ruler .mk{position:absolute;left:0;width:70px;border-top:2px solid var(--red)}
+.ruler .mk span{position:absolute;left:78px;top:-13px;font-family:var(--hand);font-weight:700;color:var(--red);font-size:23px;white-space:nowrap}
+.ruler .scr-line{position:absolute;left:0;width:36px;border-top:1px dashed rgba(30,38,32,.45)}
+.ruler .scr-line span{position:absolute;left:-24px;top:-8px;font-size:10px;color:var(--muted)}
+.ruler .fold{position:absolute;left:0;width:70px;border-top:2px dashed var(--ink)}
+.ruler .fold span{position:absolute;left:78px;top:-11px;font-size:13px;font-weight:600;white-space:nowrap}
+.fold-tag{position:absolute;left:0;right:0;bottom:0;background:var(--red);color:#fff;font-size:14px;font-weight:700;text-align:center;padding:10px 8px;z-index:2}
 
+/* catalog toggle */
 .mxbar{display:flex;gap:8px;margin:22px 0 10px;align-items:center;flex-wrap:wrap}
 .tog{border:2px solid var(--ink);padding:10px 18px;border-radius:30px;font-size:15px;font-weight:600}
 .tog.on{background:var(--ink);color:var(--bone)}
-.mx{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;position:relative}
-.mx .t{position:relative;aspect-ratio:4/5;background:var(--sand);overflow:hidden;border-radius:3px}
-.mx .t img{width:100%;height:100%;object-fit:cover}
-.mx .t span{position:absolute;left:3px;bottom:3px;right:3px;font-size:10px;background:rgba(255,253,249,.92);padding:2px 4px;border-radius:2px;line-height:1.2}
-.mx .t.out::after{content:"agotado";position:absolute;top:6px;right:-22px;transform:rotate(35deg);background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:2px 24px}
-.mx.org{grid-template-columns:130px repeat(9,1fr)}
-.rowlab,.collab{display:none;font-family:var(--head);font-weight:700;font-size:17px;align-items:center}
-.mx.org .rowlab{display:flex}
-.mx.org .collab{display:flex;font-family:var(--sans);font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:700;color:var(--muted);justify-content:center;text-align:center;padding-bottom:4px}
-.mx.org .t span{display:none}
-.rowlab .sw{width:26px;height:26px;border-radius:50%;margin-right:10px;background-size:cover;flex:none}
+.cview{display:none}.cview.on{display:block}
+.mx{display:grid;grid-template-columns:136px repeat(9,1fr);gap:6px;align-items:center}
+.mx .h{font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:700;color:var(--muted);text-align:center;padding-bottom:2px}
+.mx .rl{display:flex;align-items:center;gap:8px;font-family:var(--head);font-weight:700;font-size:15px}
+.mx .rl i{width:24px;height:24px;border-radius:50%;background-size:cover;flex:none}
+.mx .t{position:relative;aspect-ratio:4/5;background:var(--white);overflow:hidden;border-radius:3px}
+.mx .t img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.mx .t em{position:absolute;left:0;right:0;bottom:0;background:var(--red);color:#fff;font-size:10px;font-style:normal;font-weight:700;text-align:center;padding:2px 0}
 
-.stickers{position:relative;height:380px;margin-top:26px}
-.stk{position:absolute;background:var(--white);padding:16px 20px;border-radius:6px;box-shadow:0 14px 30px -14px rgba(0,0,0,.35);font-size:21px;font-weight:500;max-width:380px}
-.stk small{display:block;font-family:var(--hand);font-size:25px;color:var(--red);margin-top:6px;line-height:1.05;font-weight:700}
+.stk{background:var(--white);padding:16px 20px;border-radius:6px;box-shadow:0 14px 30px -14px rgba(0,0,0,.3);font-size:19px;font-weight:500;line-height:1.35}
+.stk small{display:block;font-family:var(--sans);font-size:15px;color:var(--red);margin-top:8px;line-height:1.35;font-weight:600}
+.stk img{border:1px solid var(--line)}
 
-.flow{display:flex;align-items:stretch;margin-top:32px}
+.flow{display:flex;align-items:stretch;margin-top:28px}
 .fnode{flex:1;background:rgba(244,239,231,.07);border:1px solid rgba(244,239,231,.22);padding:20px;border-radius:6px;font-size:17px;line-height:1.4}
 .fnode b{display:block;font-family:var(--head);font-weight:700;font-size:21px;margin-bottom:6px;color:var(--yellow)}
 .farrow{width:42px;flex:none;display:grid;place-items:center;font-size:26px;color:var(--yellow)}
-.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
-.opt{background:var(--bone);color:var(--ink);padding:22px;border-radius:6px;font-size:16px;line-height:1.4}
-.opt h4{font-family:var(--head);font-weight:700;font-size:23px;margin-bottom:8px}
-.opt .pc div{padding:3px 0}
-.opt .pc .p::before{content:"+ ";color:var(--leaf);font-weight:700}
-.opt .pc .c::before{content:"– ";color:var(--red);font-weight:700}
-.closing{margin-top:22px;font-size:18px;line-height:1.5;max-width:76ch}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.opt{background:var(--bone);color:var(--ink);padding:20px 22px;border-radius:6px;font-size:16px;line-height:1.45}
+.opt h4{font-family:var(--head);font-weight:700;font-size:22px;margin-bottom:8px;line-height:1.15}
+.closing{margin-top:20px;font-size:18px;line-height:1.5;max-width:80ch}
 .dark .closing,.moss .closing{color:rgba(244,239,231,.85)}
 
 .dtabs{display:flex;gap:8px;margin:16px 0 14px;flex-wrap:wrap}
@@ -136,7 +139,7 @@ h2.wide{max-width:30ch}
 .dpane.on{display:grid;grid-template-columns:860px 1fr;gap:44px;align-items:center}
 .mini{aspect-ratio:16/10;position:relative;overflow:hidden;background:var(--bone)}
 .pc2{font-size:17px;line-height:1.45}
-.pc2 h4{font-family:var(--head);font-weight:800;font-size:32px;line-height:1.08;margin-bottom:12px;letter-spacing:-.02em}
+.pc2 h4{font-family:var(--head);font-weight:800;font-size:30px;line-height:1.1;margin-bottom:12px;letter-spacing:-.02em}
 .pc2 .row{padding:9px 0;border-bottom:1px solid var(--line)}
 .pc2 .row b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .verdict{display:inline-block;margin-top:16px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:20px;background:var(--moss);color:var(--bone)}
@@ -177,56 +180,19 @@ h2.wide{max-width:30ch}
 .ba .lab.l{left:14px;background:var(--red);color:#fff}
 .ba .lab.r{right:14px;background:var(--moss);color:var(--bone)}
 .bagrid{display:grid;grid-template-columns:860px 248px 1fr;gap:28px;align-items:center;margin-top:22px}
-.bagrid2{display:grid;grid-template-columns:900px 1fr;gap:40px;align-items:center;margin-top:22px}
 
-.alts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:22px;align-items:start}
-.alt{display:flex;flex-direction:column;align-items:center;gap:14px}
-.alt .phone.sm .scr{height:430px}
-.alt .cap{max-width:300px;font-size:16px;line-height:1.4}
-.alt .cap h4{font-family:var(--head);font-weight:700;font-size:24px;margin-bottom:4px}
-.alt .cap .tagp{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:20px;margin-bottom:8px}
-.stp{font-family:var(--sans);height:100%;display:flex;flex-direction:column;background:var(--bone)}
-.stp .top{padding:16px 16px 10px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
-.stp .top .logo{font-family:var(--head);font-weight:800;letter-spacing:.14em;font-size:14px}
-.stp .dotsb{display:flex;gap:5px;padding:0 16px 12px}
-.stp .dotsb i{flex:1;height:3px;background:var(--line);border-radius:2px}
-.stp .dotsb i.on{background:var(--ink)}
-.stp .body{flex:1;padding:6px 16px;overflow:hidden}
-.stp h5{font-family:var(--head);font-weight:800;font-size:24px;line-height:1.05;margin-bottom:12px}
-.stp .opts2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stp .o{background:var(--white);border:2px solid transparent;border-radius:4px;overflow:hidden;font-size:11.5px;text-align:left;padding:0}
-.stp .o.on{border-color:var(--ink)}
-.stp .o img{aspect-ratio:1;object-fit:cover;width:100%}
-.stp .o div{padding:6px 8px}
-.stp .sz{display:flex;gap:5px;margin-top:10px}
-.stp .sz button{flex:1;height:34px;border:1px solid var(--line);background:var(--white);font-size:12px;border-radius:3px}
-.stp .sz button.on{background:var(--ink);color:var(--bone)}
-.stp .sz button.x{color:#bbb;text-decoration:line-through}
-.stp .foot{padding:12px 16px 16px;border-top:1px solid var(--line);background:var(--white);display:flex;align-items:center;gap:10px}
-.stp .foot b{font-family:var(--head);font-weight:800;font-size:20px}
-.stp .foot small{display:block;font-size:10.5px;color:var(--muted)}
-.stp .foot button{margin-left:auto;background:var(--ink);color:var(--bone);padding:11px 16px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;border-radius:2px}
-.stp .foot button[disabled]{background:#9aa39c}
-.stp .sum{display:flex;flex-direction:column;gap:10px}
-.stp .sum .li{display:flex;gap:10px;align-items:center;background:var(--white);padding:8px;font-size:12.5px}
-.stp .sum .li img{width:46px;height:56px;object-fit:cover}
-.stl{position:relative;height:100%;background:#000}
-.stl>img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.hot{position:absolute;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bone);display:grid;place-items:center;font-size:16px;font-weight:700;box-shadow:0 0 0 6px rgba(255,253,249,.4);animation:pulsew 2s infinite;z-index:2}
-@keyframes pulsew{50%{box-shadow:0 0 0 12px rgba(255,253,249,0)}}
-.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--white);border-radius:18px 18px 0 0;padding:14px 16px 16px;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:3;font-size:12.5px}
-.sheet.on{transform:none}
-.sheet .grab{width:36px;height:4px;background:var(--line);border-radius:2px;margin:0 auto 12px}
-.sheet .row{display:flex;gap:10px;align-items:center}
-.sheet .row img{width:52px;height:64px;object-fit:cover}
-.sheet h6{font-size:14px;font-weight:600}
-.sheet .sz{display:flex;gap:5px;margin:10px 0}
-.sheet .sz button{flex:1;height:32px;border:1px solid var(--line);font-size:12px;border-radius:3px}
-.sheet .sz button.on{background:var(--ink);color:var(--bone)}
-.sheet .add{width:100%;background:var(--ink);color:var(--bone);padding:11px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;border-radius:2px}
-.stl .tagline{position:absolute;left:14px;top:16px;color:var(--ink);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;z-index:2}
+/* arma tu bikini phones */
+.four{display:grid;grid-template-columns:repeat(4,232px);gap:30px;margin-top:22px;align-items:start}
+.four .phone{width:232px;border-width:7px;border-radius:30px}
+.four .phone .scr{height:auto;border-radius:23px}
+.four .cp{display:grid;grid-template-columns:28px 1fr;gap:10px;margin-top:14px;font-size:15px;line-height:1.35}
+.four .cp i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--moss);color:var(--bone);font-weight:700;font-size:13px;display:grid;place-items:center}
+.armgrid{display:grid;grid-template-columns:1048px 1fr;gap:36px;align-items:start}
+.benefit{background:var(--moss);color:var(--bone);border-radius:8px;padding:24px;font-size:18px;line-height:1.45;margin-top:22px}
+.benefit b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);margin-bottom:8px}
 
-.taps{margin-top:34px;display:flex;flex-direction:column;gap:30px}
+/* steps */
+.taps{margin-top:26px;display:flex;flex-direction:column;gap:26px}
 .path .lbl{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:12px;display:flex;gap:14px;align-items:baseline}
 .path .lbl b{font-family:var(--head);font-weight:800;font-size:44px;letter-spacing:-.02em;text-transform:none}
 .steps{display:flex;gap:6px}
@@ -238,27 +204,43 @@ h2.wide{max-width:30ch}
 .path.good .step{background:rgba(94,125,91,.25);border-color:rgba(160,200,150,.5)}
 .path.good .step i{color:#b8dcae}
 
-.gantt{margin-top:30px;display:grid;grid-template-columns:300px repeat(4,1fr);font-size:16px}
-.gantt .h{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);padding:8px 6px;border-bottom:2px solid var(--ink)}
-.gantt .n{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);font-weight:600;line-height:1.3}
-.gantt .c{border-bottom:1px solid var(--line);border-left:1px dashed var(--line);position:relative}
-.gantt .b{position:absolute;top:10px;bottom:10px;border-radius:4px;background:var(--moss);z-index:1}
-.gantt .b.risk{background:var(--red)}
-.gantt .b.you{background:var(--clay)}
-.legend{display:flex;gap:20px;margin-top:16px;font-size:14px;color:var(--muted)}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* technical */
+.tflow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:28px}
+.tn{background:var(--white);border-radius:8px;padding:20px 18px;font-size:16px;line-height:1.45;position:relative;border-top:4px solid var(--moss)}
+.tn i{font-style:normal;font-family:var(--head);font-weight:800;font-size:36px;color:var(--moss);display:block;line-height:1}
+.tn h4{font-family:var(--head);font-weight:700;font-size:20px;margin:8px 0 6px;line-height:1.15}
+.keep{display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:center;margin-top:18px;background:var(--moss);color:var(--bone);border-radius:8px;padding:20px 24px;font-size:17px;line-height:1.45}
+.keep b{font-family:var(--head);font-size:22px}
+.arch{display:grid;grid-template-columns:300px 50px 330px 50px 300px;align-items:center;margin-top:26px}
+.box{background:var(--white);border:2px solid var(--line);border-radius:8px;padding:16px 18px;font-size:15px;line-height:1.4}
+.box h4{font-family:var(--head);font-weight:700;font-size:19px;margin-bottom:4px}
+.box.ink{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.box.ink h4{color:var(--yellow)}
+.box+.box{margin-top:12px}
+.arr{text-align:center;font-size:30px;color:var(--moss);font-weight:700}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:10px 36px;margin-top:22px}
+.rules div{font-size:16px;line-height:1.4;padding-left:22px;position:relative}
+.rules div::before{content:"";position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:50%;background:var(--moss)}
 
-.money{display:grid;grid-template-columns:560px 1fr;gap:70px;align-items:start;margin-top:30px}
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;position:relative}
+.ph4{padding:0 22px 0 0}
+.ph4 .bar{height:10px;background:var(--moss);border-radius:5px;margin-bottom:22px;position:relative}
+.ph4:nth-child(2) .bar{background:var(--leaf)}.ph4:nth-child(3) .bar{background:#7f9a72}.ph4:nth-child(4) .bar{background:var(--clay)}
+.ph4 i{font-style:normal;font-family:var(--head);font-weight:800;font-size:56px;line-height:1;color:var(--moss)}
+.ph4 h4{font-family:var(--head);font-weight:700;font-size:26px;margin:10px 0 8px;line-height:1.1}
+.ph4 p{font-size:17px;line-height:1.45;color:#3a403b}
+
+.money{display:grid;grid-template-columns:520px 1fr;gap:64px;align-items:start;margin-top:24px}
 .bigmoney{font-family:var(--head);font-weight:800;font-size:110px;line-height:1;letter-spacing:-.03em}
-.pie{display:flex;height:64px;border-radius:6px;overflow:hidden;margin:26px 0 8px}
-.pie div{display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;text-align:center;line-height:1.2;padding:0 6px}
+.pie{display:flex;height:72px;border-radius:6px;overflow:hidden;margin:24px 0 8px}
+.pie div{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;font-weight:700;text-align:center;line-height:1.25;padding:0 6px}
 .incl{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
-.incl li{font-size:17px;line-height:1.35;padding:11px 0 11px 28px;border-bottom:1px solid var(--line);position:relative}
-.incl li::before{content:"";position:absolute;left:0;top:15px;width:14px;height:8px;border-left:3px solid var(--moss);border-bottom:3px solid var(--moss);transform:rotate(-45deg)}
+.incl li{font-size:16px;line-height:1.35;padding:10px 0 10px 28px;border-bottom:1px solid var(--line);position:relative}
+.incl li::before{content:"";position:absolute;left:0;top:14px;width:14px;height:8px;border-left:3px solid var(--moss);border-bottom:3px solid var(--moss);transform:rotate(-45deg)}
 .subhead{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:6px}
 
 .ck{display:grid;grid-template-columns:1fr 1fr;gap:4px 40px;margin-top:30px}
-.ck div{display:flex;gap:14px;font-size:18px;line-height:1.35;padding:12px 0;border-bottom:1px solid rgba(244,239,231,.18)}
+.ck div{display:flex;gap:14px;font-size:20px;line-height:1.35;padding:16px 0;border-bottom:1px solid rgba(244,239,231,.18)}
 .ck div::before{content:"";width:22px;height:22px;border:2px solid var(--yellow);border-radius:4px;flex:none}
 
 .cover-bg{position:absolute;inset:0;background-position:60% 35%;background-size:cover;opacity:.45}
@@ -278,222 +260,205 @@ h2.wide{max-width:30ch}
     <div style="max-width:820px">
       <div class="kicker">Propuesta · Tigrilo Swim · tigriloswim.com</div>
       <h1>Diagnóstico y rediseño de la tienda online</h1>
-      <p class="lede" style="font-size:23px">Qué frena las ventas en la web, qué proponemos cambiar y en cuánto tiempo.</p>
+      <p class="lede" style="font-size:23px">Qué dificulta comprar hoy en la web, qué proponemos cambiar y cómo lo vamos a construir en Shopify.</p>
     </div>
     <div class="hint">Desplázate o usa las flechas para avanzar</div>
   </div>
 </section>
 
-<!-- 2 HALLAZGOS -->
-<section class="s" data-t="Hallazgos">
+<!-- 2 DIAGNOSTICO -->
+<section class="s dark" data-t="Diagnóstico">
   <div class="frame">
-    <div class="kicker">Hallazgos</div>
-    <h2 class="wide">Siete hallazgos explican por qué la web vende poco.</h2>
-    <table class="tbl">
-      <tr><th style="width:52%">Lo que encontramos</th><th>Por qué hay que cambiarlo</th></tr>
-      <tr><td>La home mide 10 pantallas en celular y no tiene titular ni botón</td><td>La mayoría de visitas se va antes de ver un producto.</td></tr>
-      <tr><td>La ficha vende solo la pieza que muestra el título, aunque la foto muestra el bikini completo</td><td>Comprar un bikini exige dos búsquedas separadas.</td></tr>
-      <tr><td>99 productos con tipos cruzados, links duplicados y 3 enteros sin fotos</td><td>Los filtros fallan y no se puede comprar por estampado.</td></tr>
-      <tr><td>Casi todas las tallas figuran como disponibles</td><td>Se pueden vender tallas que no hay en stock.</td></tr>
-      <tr><td>El tema es Dawn 7.0.1, de 2022, casi sin personalizar</td><td>Le faltan bloques y filtros de las versiones actuales, y la tienda se ve genérica.</td></tr>
-      <tr><td>Hay mercados para Perú, EE. UU. y Reino Unido, y la ruta en inglés <code>/en-us</code> da error 404</td><td>Las visitas de EE. UU. no ven la tienda en inglés.</td></tr>
-      <tr><td>Shopify Payments está activo, y no está disponible para tiendas registradas en Perú</td><td>Explica por qué no se puede vincular el banco peruano.</td></tr>
-    </table>
-  </div>
-</section>
-
-<!-- 3 NUMEROS -->
-<section class="s dark" data-t="Números">
-  <div class="frame">
-    <div class="kicker">Datos medidos en la web</div>
-    <h2 class="wide">Comprar en la web toma demasiado esfuerzo.</h2>
-    <div class="nums">
-      <div class="num"><b>3%</b><span>de las ventas totales viene de la web.</span></div>
-      <div class="num"><b>99</b><span>productos. Casi todos son 4 estampados en 9 formas.</span></div>
-      <div class="num"><b>10</b><span>pantallas de alto mide la home en celular.</span></div>
-      <div class="num"><b>2.4</b><span>pantallas hasta el primer botón de compra.</span></div>
-      <div class="num"><b>998<small>px</small></b><span>es la posición de "Agregar al carrito" en celular. La pantalla mide 844 px.</span></div>
-      <div class="num"><b>11 <small>→</small> 5</b><span>pasos para comprar un top S y un bottom M, hoy y con la propuesta.</span></div>
+    <div class="kicker">Diagnóstico de la web actual</div>
+    <h2 class="wide">Comprar en la web es más complicado de lo que debería ser.</h2>
+    <div class="diag">
+      <div class="dc"><div><b>3%</b><p>de las ventas totales proviene de la web.</p><span class="own">Dato de Tigrilo</span></div><div class="th" style="background-image:url(img/ev/ev-home-desk.jpg);background-position:30% 20%"></div></div>
+      <div class="dc"><div><b>99</b><p>productos publicados. 39 son de los 4 estampados actuales y 60 de colecciones anteriores.</p><a class="go" href="#datos">Ver evidencia →</a></div><div class="th" style="background-image:url(img/ev/ev-coll-desk.jpg);background-position:28% 30%;background-size:300%"></div></div>
+      <div class="dc"><div><b>10</b><p>pantallas de desplazamiento para recorrer la página de inicio en celular.</p><a class="go" href="#home-mob">Ver evidencia →</a></div><div class="th" style="background-image:url(img/ev/ev-home-mob-full.jpg);background-size:100% 100%"></div></div>
+      <div class="dc"><div><b>2,4</b><p>pantallas hasta encontrar el primer botón de compra.</p><a class="go" href="#home-mob">Ver evidencia →</a></div><div class="th" style="background-image:url(img/ev/ev-home-mob-top.jpg)"></div></div>
+      <div class="dc"><div><b class="sm">Botón fuera de vista</b><p>El cliente debe bajar por la página para encontrar «Agregar al carrito».</p><a class="go" href="#pdp-mob">Ver evidencia →</a></div><div class="th" style="background-image:url(img/ev/ev-pdp-mob-full.jpg);background-size:100% auto;background-position:0 28%"></div></div>
+      <div class="dc"><div><b>11 → 5</b><p>pasos para comprar un bikini con diferentes tallas de top y bottom.</p><a class="go" href="#pasos">Ver el recorrido →</a></div><div class="th" style="background-image:url(img/ev/ev-menu-mob.jpg);background-position:100% 0;background-size:auto 100%"></div></div>
     </div>
   </div>
 </section>
 
-<!-- 4 SCROLL -->
-<section class="s" data-t="Home en celular">
+<!-- 3 HOME CELULAR -->
+<section class="s" data-t="Home en celular" id="home-mob">
   <div class="frame">
-    <div class="split">
+    <div class="split" style="grid-template-columns:520px 1fr">
       <div>
-        <div class="kicker">Home en celular</div>
-        <h2>El primer producto aparece después de 2.4 pantallas.</h2>
-        <p class="lede">Antes del primer botón de compra, la clienta pasa por una foto sin texto, una cinta de frases y la presentación de la marca.</p>
+        <div class="kicker">Página de inicio en celular</div>
+        <h2>El primer botón de compra aparece después de 2,4 pantallas.</h2>
+        <p class="lede">Para llegar al primer botón de compra, el cliente debe pasar por una foto sin texto, una franja de frases y la presentación de la marca.</p>
+        <p class="ev">Medido en tigriloswim.com/es con un celular de 390 × 844 px. La página mide <b>8467 px</b>, unas <b>10 pantallas</b>. El primer botón, «Seleccionar opciones», empieza a <b>2057 px</b>.</p>
       </div>
       <div class="longwrap">
-        <div class="phone"><div class="scr autoscroll"><img src="img/now-home-mob-full.jpg" alt="Home actual en celular"></div></div>
+        <div class="phone"><div class="scr autoscroll"><img src="img/ev/ev-home-mob-full.jpg" alt="Página de inicio actual en celular, completa"></div></div>
         <div class="ruler" id="ruler"></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 5 HERO -->
+<!-- 4 HOME COMPUTADORA -->
 <section class="s sand" data-t="Home en computadora">
   <div class="frame">
-    <div class="split rev">
-      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>tigriloswim.com/es</span></div>
-        <div class="ann"><img src="img/now-home-desk.jpg" alt="Portada actual">
-          <span class="pin" style="left:62%;top:30%">1</span>
-          <span class="pin" style="left:30%;top:62%">2</span>
-          <span class="pin" style="left:43%;top:2.5%">3</span>
-          <div class="scrawl" style="left:36%;top:44%;transform:rotate(-5deg)">sin titular ni botón</div>
-        </div></div>
+    <div class="split rev" style="grid-template-columns:1fr 420px">
+      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>tigriloswim.com/es</span></div><img src="img/ev/ev-home-desk.jpg" alt="Primera pantalla de la página de inicio actual, con tres marcas"></div>
       <div>
-        <div class="kicker">Home en computadora</div>
-        <h2>La primera pantalla no dice qué vende la marca ni a dónde ir.</h2>
+        <div class="kicker">Página de inicio en computadora</div>
+        <h2>La página de inicio no está orientada a la compra.</h2>
         <ol class="notes">
-          <li><span><b>No hay titular.</b> Nada explica qué es Tigrilo.</span></li>
-          <li><span><b>No hay botón.</b> La clienta no tiene un siguiente paso.</span></li>
-          <li><span><b>El menú no muestra bikinis,</b> estampados ni novedades.</span></li>
+          <li><span><b>Banner sin mensaje.</b> No destaca los productos ni las nuevas colecciones.</span></li>
+          <li><span><b>Sin botón de compra.</b> El cliente no puede acceder directamente a los productos desde el banner.</span></li>
+          <li><span><b>Menú poco intuitivo.</b> No permite encontrar fácilmente bikinis, estampados, novedades ni los productos más vendidos.</span></li>
         </ol>
+        <p class="src">Captura de la primera pantalla, 1440 × 900 px. Los números coinciden con las marcas rojas.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 6 MOVIL -->
+<!-- 5 MENU CELULAR -->
 <section class="s" data-t="Menú en celular">
   <div class="frame">
-    <div class="split">
+    <div class="split" style="grid-template-columns:480px 1fr">
       <div>
-        <div class="kicker">Home y menú en celular</div>
-        <h2>En celular, la foto se corta y el menú no lleva a los productos.</h2>
+        <div class="kicker">Menú en celular</div>
+        <h2>Para comprar un bikini hay que entrar a dos secciones distintas.</h2>
         <ol class="notes">
-          <li><span><b>La foto corta a la modelo</b> por la mitad.</span></li>
-          <li><span><b>La cinta de frases</b> ocupa espacio sin ayudar a comprar.</span></li>
-          <li><span><b>El menú incluye Press,</b> pero no una entrada directa a bikinis.</span></li>
+          <li><span><b>Sostenes:</b> aquí están los tops, 29 productos.</span></li>
+          <li><span><b>Calzones:</b> aquí están los bottoms, 45 productos.</span></li>
         </ol>
+        <p class="lede" style="font-size:18px">El menú no tiene una entrada para bikinis, estampados ni novedades. La ruta es Menú › Mujer › Sostenes, y luego otra vez Menú › Mujer › Calzones.</p>
       </div>
-      <div style="display:flex;gap:30px;justify-content:center">
-        <div class="phone"><div class="scr ann"><img src="img/now-home-mob.jpg" alt="Home celular">
-          <span class="pin" style="left:30%;top:24%">1</span><span class="pin" style="left:70%;top:52.5%">2</span></div></div>
-        <div class="phone"><div class="scr ann"><img src="img/now-menu-mob.jpg" alt="Menú celular">
-          <span class="pin" style="left:72%;top:43%">3</span>
-          <div class="scrawl" style="left:14%;top:54%;transform:rotate(-4deg)">sin acceso<br>a bikinis</div></div></div>
-      </div>
+      <div class="shot" style="width:720px;justify-self:center"><img src="img/ev/ev-menu-mob.jpg" alt="Menú actual en celular y submenú Mujer"></div>
     </div>
   </div>
 </section>
 
-<!-- 7 MATRIZ -->
+<!-- 6 CATALOGO -->
 <section class="s sand" data-t="Catálogo">
   <div class="frame">
-    <div class="split" style="grid-template-columns:400px 1fr;gap:50px">
+    <div class="split" style="grid-template-columns:400px 1fr;gap:44px">
       <div>
         <div class="kicker">Catálogo</div>
-        <h2>El catálogo ya está ordenado, pero la web no lo muestra.</h2>
-        <p class="lede">Son 4 estampados en 9 formas. La clienta elige primero el estampado, después la forma y la talla.</p>
-        <div class="mxbar"><button class="tog on" data-mx="mess">Orden actual</button><button class="tog" data-mx="org">Orden por estampado</button></div>
-        <p class="hand" style="font-size:26px;color:var(--red)" id="mxnote">orden alfabético, sin agrupar</p>
+        <h2>La organización del catálogo dificulta la elección de productos.</h2>
+        <p class="lede" style="font-size:18px">Actualmente, los mismos estampados aparecen en distintos modelos y se muestran como productos individuales. Proponemos agrupar los productos por estampado para que el cliente pueda elegir fácilmente el diseño, el modelo y la talla que desea.</p>
+        <div class="mxbar"><button class="tog on" data-cv="now">Orden actual</button><button class="tog" data-cv="new">Orden propuesto</button></div>
+        <p class="hand" style="font-size:26px;color:var(--red)" id="cvnote">Alfabético, sin agrupar.</p>
       </div>
-      <div class="mx" id="mx"></div>
-    </div>
-  </div>
-</section>
-
-<!-- 8 COLECCION -->
-<section class="s" data-t="Ver todo">
-  <div class="frame">
-    <div class="split rev">
-      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>tigriloswim.com/es/collections/shop-all-bikinis</span></div>
-        <div class="ann"><img src="img/now-coll-desk.jpg" alt="Página Ver todo actual">
-          <span class="pin" style="left:62%;top:7%">1</span>
-          <span class="pin" style="left:20%;top:42%">2</span>
-          <span class="pin" style="left:36%;top:83%">3</span>
-          <div class="scrawl" style="left:80.5%;top:26%;transform:rotate(4deg);font-size:22px">90 productos<br>con el mismo<br>botón</div>
-        </div></div>
       <div>
-        <div class="kicker">Página Ver todos los bikinis</div>
-        <h2>Los productos están en orden alfabético, no por colección.</h2>
-        <ol class="notes">
-          <li><span><b>El primero es Amelia,</b> un estampado antiguo, y no la colección nueva.</span></li>
-          <li><span><b>Las fotos mezclan tres estilos</b> sin criterio: prenda sola, estudio y playa.</span></li>
-          <li><span><b>Calzón y Sostén</b> suenan a ropa interior.</span></li>
-        </ol>
+        <div class="cview on" id="cv-now"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>tigriloswim.com/es/collections/shop-all-bikinis</span></div><img src="img/ev/ev-coll-desk.jpg" alt="Página Ver todos los bikinis, ordenada alfabéticamente"></div></div>
+        <div class="cview" id="cv-new"><div class="mx" id="mx"></div><p class="src">Fotos y nombres reales de la tienda. Los 3 enteros sin foto no aparecen.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 9 FICHA -->
-<section class="s sand" data-t="Ficha de producto">
+<!-- 7 FICHA -->
+<section class="s" data-t="Ficha de producto">
   <div class="frame">
-    <div class="split rev">
-      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>…/products/kira-triangle-bikini-top-pre-order</span></div>
-        <div class="ann"><img src="img/now-pdp-desk.jpg" alt="Ficha actual del top KIRA">
-          <span class="pin" style="left:32.6%;top:57.5%">1</span>
-          <div class="scrawl" style="left:1.2%;top:51%;font-size:21px">el bottom<br>no se vende<br>aquí →</div>
-          <span class="pin" style="left:83%;top:51.5%">2</span>
-          <div class="scrawl" style="left:82%;top:58%;font-size:21px">compiten<br>dos botones</div>
-          <span class="pin" style="left:73.5%;top:31.4%">3</span>
-          <div class="scrawl" style="left:76.5%;top:22%;font-size:21px">sin guía<br>de tallas</div>
-        </div></div>
+    <div class="split rev" style="grid-template-columns:780px 1fr">
+      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>…/es/products/kira-triangle-bikini-top-pre-order</span></div><img src="img/ev/ev-pdp-desk.jpg" alt="Ficha actual del top KIRA con cuatro marcas"></div>
       <div>
         <div class="kicker">Ficha de producto · top KIRA</div>
-        <h2>La foto muestra el bikini completo, pero solo se puede comprar el top.</h2>
+        <h2>La foto muestra el bikini completo, pero la página vende solo el top.</h2>
         <ol class="notes">
-          <li><span><b>El bottom que lleva la modelo</b> no se puede agregar desde la ficha.</span></li>
-          <li><span><b>El botón de Shop Pay</b> destaca más que "Agregar al carrito".</span></li>
-          <li><span><b>La guía de tallas no está junto a la talla.</b> Aparece al final y en inglés.</span></li>
+          <li><span><b>La foto muestra top y bottom.</b> El bottom se compra en otra página.</span></li>
+          <li><span><b>El botón de Shop Pay</b> resalta más que «Agregar al carrito».</span></li>
+          <li><span><b>La guía de tallas</b> está al final y en inglés: «Size Chart».</span></li>
+          <li><span><b>El costo de envío</b> se conoce recién en la pantalla de pago.</span></li>
         </ol>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 10 FICHA MOVIL -->
-<section class="s" data-t="Ficha en celular">
+<!-- 8 FICHA CELULAR -->
+<section class="s sand" data-t="Ficha en celular" id="pdp-mob">
   <div class="frame">
-    <div class="split">
+    <div class="split" style="grid-template-columns:520px 1fr">
       <div>
-        <div class="kicker">Ficha de producto en celular</div>
-        <h2>El botón de compra queda fuera de la primera pantalla.</h2>
-        <p class="lede">Está a 998 px en una pantalla de 844. La guía de tallas aparece después del texto sobre Hoja Nueva.</p>
+        <div class="kicker">Ficha de producto en celular · top KIRA</div>
+        <h2>«Agregar al carrito» queda fuera de la primera pantalla.</h2>
+        <p class="lede">El celular muestra 844 px de alto y el botón empieza a 998 px. El cliente debe bajar para encontrarlo. La guía de tallas aparece mucho después, a 2194 px, debajo del texto sobre Hoja Nueva.</p>
+        <p class="ev">A la izquierda, lo que el cliente ve al abrir la ficha. A la derecha, la página completa con cada elemento en su posición real.</p>
       </div>
-      <div style="display:flex;gap:30px;justify-content:center;align-items:flex-start">
-        <div class="phone"><div class="scr"><img src="img/now-pdp-mob.jpg" alt="Ficha celular"></div></div>
+      <div class="longwrap">
+        <div class="phone"><div class="scr"><img src="img/ev/ev-pdp-mob-full.jpg" alt="Primera pantalla de la ficha en celular"><div class="fold-tag">«Agregar al carrito» está más abajo ↓</div></div></div>
         <div class="ruler" id="ruler2"></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 11 DATOS -->
-<section class="s sand" data-t="Datos del catálogo">
+<!-- 9 TALLAS AGOTADAS -->
+<section class="s" data-t="Tallas agotadas">
   <div class="frame">
-    <div class="kicker">Datos del catálogo</div>
-    <h2 class="wide">Los datos de productos tienen errores que impiden filtrar.</h2>
-    <p class="lede">Los corregimos antes de construir la nueva tienda.</p>
-    <table class="tbl">
-      <tr><th style="width:36%">Problema</th><th>Ejemplo real</th></tr>
-      <tr><td class="bad">Bottoms marcados como tops</td><td><code>MARA Tie-on Bottom</code> → tipo "Swimsuit Top"</td></tr>
-      <tr><td class="bad">Links copiados</td><td><code>kira-sleek-bikini-bottom-pre-order-copy</code></td></tr>
-      <tr><td class="bad">Productos sin fotos</td><td>3 enteros publicados sin ninguna imagen</td></tr>
-      <tr><td class="bad">Etiquetas repetidas</td><td><code>amazon</code> <code>amazonas</code> <code>amazonicas</code> <code>amazonico</code></td></tr>
-      <tr><td class="bad">Todo "en stock"</td><td>Casi todas las tallas figuran como disponibles. Hay que verificar el inventario.</td></tr>
-    </table>
+    <div class="kicker">Stock por talla · Calzón Clásico KIRA</div>
+    <h2 class="wide">Las tallas agotadas se ven igual que las disponibles.</h2>
+    <div class="shot" style="margin-top:24px"><img src="img/ev/ev-soldout.jpg" alt="Tres capturas: tallas agotadas sin distinción, botón Agotado y límite de cantidad"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:24px">
+      <p style="font-size:19px;line-height:1.5">De 407 combinaciones de producto y talla, 306 figuran como disponibles. Se muestran todas las tallas, pero el sistema limita la cantidad que se puede comprar según el stock disponible.</p>
+      <div><p style="font-size:19px;line-height:1.5"><b>Recomendación:</b> mostrar claramente las tallas agotadas para evitar confusión.</p>
+      <p class="src">Prueba hecha en la web pública. El cliente solo se entera de que la talla está agotada después de elegirla. La prueba de 50 unidades se hizo en un navegador de prueba y no generó ningún pedido.</p></div>
+    </div>
   </div>
 </section>
 
-<!-- 12 IDIOMA -->
+<!-- 10 DATOS -->
+<section class="s sand" data-t="Datos del catálogo" id="datos">
+  <div class="frame">
+    <div class="kicker">Datos del catálogo</div>
+    <h2 class="wide">Hay errores en los datos de los productos que afectan los filtros.</h2>
+    <div style="display:grid;grid-template-columns:1fr 400px;gap:36px;align-items:start">
+      <table class="tbl">
+        <tr><th style="width:30%">Problema</th><th>Ejemplo real</th></tr>
+        <tr><td class="bad">Tipo de producto cruzado</td><td>Los bottoms MARA amarrable, sleek y clásico figuran como <code>Swimsuit Top</code>. El top triángulo Margarita figura como <code>Swimsuit bottom</code>.</td></tr>
+        <tr><td class="bad">Enlaces copiados</td><td>10 enlaces terminan en «-copy», por ejemplo <code>kira-classic-bikini-bottom-pre-order-copy</code>.</td></tr>
+        <tr><td class="bad">Productos sin fotos</td><td>3 enteros publicados sin ninguna imagen: Full Piece MARA, AZURA y MARGARITA.</td></tr>
+        <tr><td class="bad">Etiquetas repetidas</td><td><code>amazon</code> <code>amazon gear</code> <code>amazon green</code> <code>amazonas</code> <code>amazonicas</code> <code>amazonico</code></td></tr>
+        <tr><td class="bad">Colecciones mezcladas</td><td>De 99 productos, 39 son de los 4 estampados actuales y 60 de colecciones anteriores.</td></tr>
+      </table>
+      <div><div class="shot"><img src="img/ev/ev-nophoto.jpg" alt="Ficha de Ropa de Baño Entera MARA sin ninguna foto"></div>
+        <p class="src">Ropa de Baño Entera MARA: la ficha está publicada pero no tiene foto.</p>
+        <p class="ev" style="margin-top:14px">Los filtros y «Arma tu bikini» dependen de estos datos. Si un bottom figura como top, aparece en el filtro equivocado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 TEXTOS -->
 <section class="s" data-t="Textos">
   <div class="frame">
     <div class="kicker">Textos</div>
-    <h2 class="wide">La tienda mezcla español e inglés y usa términos poco adecuados.</h2>
-    <div class="stickers">
-      <div class="stk" style="left:0;top:10px;transform:rotate(-3deg)">"Recieve 10% Off Your First Order"<small>en inglés y con error ortográfico</small></div>
-      <div class="stk" style="left:470px;top:0;transform:rotate(2deg)">"Sostén Triángulo KIRA"<small>suena a ropa interior</small></div>
-      <div class="stk" style="left:900px;top:30px;transform:rotate(-2deg)">"Calzón Clásico KIRA"<small>suena a ropa interior</small></div>
-      <div class="stk" style="left:90px;top:200px;transform:rotate(2deg)">"Size Chart" · "You may also like"<small>inglés en la versión en español</small></div>
-      <div class="stk" style="left:640px;top:215px;transform:rotate(-2deg)">/en-us → <b>404</b><small>la tienda de EE. UU. no carga</small></div>
+    <h2 class="wide">La tienda mezcla español e inglés y usa nombres distintos para el mismo modelo.</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px;align-items:start">
+      <div class="stk"><img src="img/ev/ev-txt-recieve.jpg" alt="Texto Recieve 10% Off Your First Order"><small>En inglés y con error de ortografía: «Recieve» en lugar de «Receive». Aparece en el pie de todas las páginas.</small></div>
+      <div class="stk"><img src="img/ev/ev-txt-accordion.jpg" alt="Secciones Recycled Materials, Size Chart y Care Instructions"><small>Guía de tallas, materiales y cuidados en inglés, dentro de la versión en español.</small></div>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div class="stk">«Calzón Sleek KIRA» y «Calzón Delgado Amelia»<small>El mismo modelo con dos nombres distintos.</small></div>
+        <div class="stk">«Sostén Triángulo KIRA» y «MARA Bikini Triangular»<small>El mismo modelo, nombrado de dos formas.</small></div>
+        <div class="stk">«Marini Triangle Top» y «Andi Bikini Bra»<small>Nombres en inglés dentro de la tienda en español.</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 PAISES -->
+<section class="s sand" data-t="Países e idiomas">
+  <div class="frame">
+    <div class="split" style="grid-template-columns:500px 1fr">
+      <div>
+        <div class="kicker">Países, monedas e idiomas</div>
+        <h2>La tienda ofrece tres países y dos idiomas.</h2>
+        <p class="lede" style="font-size:18px">En el pie de página se elige Perú (soles), Estados Unidos (dólares) o Reino Unido (dólares), y español o inglés. Al elegir Reino Unido, el top KIRA cuesta $95.00 USD y la página pasa a inglés.</p>
+        <p class="lede" style="font-size:18px"><b>Recomendación:</b> mantener una versión o, como máximo, dos. Perú en soles y una versión internacional en dólares.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:330px 1fr;gap:24px;align-items:start">
+        <div><div class="shot"><img src="img/ev/ev-footer-country.jpg" alt="Selector de país abierto en el pie de página"></div><p class="src">Selector de país, abierto.</p></div>
+        <div><div class="shot"><img src="img/ev/ev-gb-price.jpg" alt="Top KIRA a 95 dólares en el mercado de Reino Unido"></div><p class="src">Top KIRA con Reino Unido elegido.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -502,36 +467,33 @@ h2.wide{max-width:30ch}
 <section class="s dark" data-t="Pagos">
   <div class="frame">
     <div class="kicker">Pagos</div>
-    <h2 class="wide">El banco peruano no se vincula porque la tienda parece registrada en EE. UU.</h2>
+    <h2 class="wide">La configuración actual podría estar impidiendo recibir pagos en una cuenta peruana.</h2>
     <div class="flow">
-      <div class="fnode"><b>Lo que vimos</b>La tienda muestra Shop Pay y Apple Pay.</div>
+      <div class="fnode"><b>¿Qué identificamos?</b>La web muestra métodos de pago como Shop Pay y Apple Pay.</div>
       <div class="farrow">→</div>
-      <div class="fnode"><b>Qué significa</b>Shopify Payments está activo.</div>
-      <div class="farrow">→</div>
-      <div class="fnode"><b>La limitación</b>Shopify Payments no está disponible para tiendas registradas en Perú.</div>
-      <div class="farrow">→</div>
-      <div class="fnode" style="border-color:var(--yellow)"><b>Conclusión</b>La tienda está registrada en EE. UU. y exige un banco de EE. UU.</div>
+      <div class="fnode" style="border-color:var(--yellow)"><b>¿Cuál podría ser el problema?</b>El sistema de pagos podría estar configurado para EE. UU. Esto debe confirmarse en el panel de Shopify.</div>
     </div>
-    <div class="opts">
-      <div class="opt"><h4>A · Mantener la tienda en EE. UU.</h4><div class="pc"><div class="p">Soles para Perú y dólares para EE. UU.</div><div class="p">Es la opción más simple</div><div class="c">Requiere una cuenta bancaria en EE. UU.</div></div></div>
-      <div class="opt"><h4>B · Agregar una pasarela peruana</h4><div class="pc"><div class="p">Acepta Yape y tarjetas peruanas</div><div class="c">Shopify cobra una comisión adicional</div></div></div>
-      <div class="opt"><h4>C · Abrir una tienda para Perú</h4><div class="pc"><div class="p">Simplifica la parte tributaria con SUNAT</div><div class="c">Duplica el trabajo y el inventario</div></div></div>
+    <div class="subhead" style="margin-top:22px;color:rgba(244,239,231,.6)">Posibles soluciones</div>
+    <div class="opts" style="margin-top:8px">
+      <div class="opt"><h4>A · Mantener la configuración actual</h4>Recibir el dinero en una cuenta de EE. UU., si se confirma esa configuración.</div>
+      <div class="opt"><h4>B · Integrar una pasarela peruana</h4>Evaluar Culqi, Izipay o Mercado Pago para recibir pagos en Perú.</div>
+      <div class="opt"><h4>C · Separar las tiendas</h4>Tener una tienda para Perú y otra para ventas internacionales, si fuera necesario.</div>
     </div>
-    <p class="closing">Lo confirmamos en la primera semana, al revisar el panel de Shopify, y recomendamos una opción.</p>
+    <p class="closing"><b>Siguiente paso:</b> evaluar las alternativas de pago, sus comisiones, las monedas disponibles y la compatibilidad con bancos peruanos. La implementación de la alternativa elegida se cotizará por separado.</p>
   </div>
 </section>
 
 <!-- 14 ESTILOS -->
 <section class="s" data-t="Propuesta visual">
   <div class="frame">
-    <div class="kicker">Propuesta visual</div>
+    <div class="kicker good">Propuesta visual</div>
     <h2 class="wide">Proponemos tres estilos y recomendamos la Galería.</h2>
     <div class="dtabs"><button class="tog on" data-d="a">A · Galería</button><button class="tog" data-d="b">B · Río</button><button class="tog" data-d="c">C · Kené</button></div>
     <div class="dpane on" id="d-a">
       <div class="browser"><div class="bar"><i></i><i></i><i></i><span>A · Galería</span></div><div class="mini"><img src="img/new-home-desk-top.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top" alt="Estilo Galería"></div></div>
-      <div class="pc2"><h4>Galería. Fondo neutro para que destaquen los estampados.</h4>
-        <div class="row"><b>A favor</b>Responde al pedido de un diseño limpio y neutro.</div>
-        <div class="row"><b>En contra</b>Depende de buenas fotos, y la marca las tiene.</div>
+      <div class="pc2"><h4>Galería. Un diseño sencillo con colores neutros para que destaquen los estampados.</h4>
+        <div class="row"><b>A favor</b>Los productos son los protagonistas de la web.</div>
+        <div class="row"><b>A tener en cuenta</b>Mantener el mismo estilo de fotos en todo el catálogo.</div>
         <span class="verdict">Recomendado</span></div>
     </div>
     <div class="dpane" id="d-b">
@@ -543,8 +505,8 @@ h2.wide{max-width:30ch}
       </div></div></div>
       <div class="pc2"><h4>Río. Video de campaña a pantalla completa.</h4>
         <div class="row"><b>A favor</b>Alto impacto, en línea con Instagram.</div>
-        <div class="row"><b>En contra</b>Pesado y oscuro en celulares de gama baja.</div>
-        <span class="verdict alt">Usamos el video en la home</span></div>
+        <div class="row"><b>A tener en cuenta</b>Es más pesado y oscuro en celulares de gama baja.</div>
+        <span class="verdict alt">Se puede usar el video en la página de inicio</span></div>
     </div>
     <div class="dpane" id="d-c">
       <div class="browser"><div class="bar"><i></i><i></i><i></i><span>C · Kené</span></div><div class="mini"><div class="ms kene">
@@ -554,8 +516,8 @@ h2.wide{max-width:30ch}
       </div></div></div>
       <div class="pc2"><h4>Kené. Nombres de estampado rellenos con la tela.</h4>
         <div class="row"><b>A favor</b>Muy distintivo.</div>
-        <div class="row"><b>En contra</b>Recargado para una marca que pide algo limpio.</div>
-        <span class="verdict alt">Lo usamos en las páginas de estampado</span></div>
+        <div class="row"><b>A tener en cuenta</b>Es más recargado para una marca que pide algo limpio.</div>
+        <span class="verdict alt">Se puede usar en las páginas de estampado</span></div>
     </div>
   </div>
 </section>
@@ -563,15 +525,15 @@ h2.wide{max-width:30ch}
 <!-- 15 HOME BA -->
 <section class="s sand" data-t="Home propuesta">
   <div class="frame">
-    <div class="kicker">Home · arrastra el control rojo para comparar</div>
-    <h2 class="wide">La nueva home explica la marca y lleva a comprar desde la primera pantalla.</h2>
+    <div class="kicker good">Página de inicio · arrastra el control rojo para comparar</div>
+    <h2 class="wide">La nueva página de inicio lleva a comprar desde la primera pantalla.</h2>
     <div class="bagrid">
-      <div class="ba" style="aspect-ratio:16/10"><img src="img/now-home-desk.jpg" alt="Home actual" style="height:100%;object-fit:cover;object-position:top"><div class="after"><img src="img/new-home-desk-top.jpg" alt="Home propuesta"></div><div class="knob"></div><span class="lab l">Actual</span><span class="lab r">Propuesta</span><input type="range" min="0" max="100" value="50" aria-label="Comparar home"></div>
-      <div class="ba" style="aspect-ratio:390/844"><img src="img/now-home-mob.jpg" alt="Home actual en celular" style="height:100%;object-fit:cover;object-position:top"><div class="after"><img src="img/new-home-mob-top.jpg" alt="Home propuesta en celular"></div><div class="knob"></div><span class="lab l">Actual</span><span class="lab r">Nueva</span><input type="range" min="0" max="100" value="50" aria-label="Comparar home en celular"></div>
+      <div class="ba" style="aspect-ratio:16/10"><img src="img/now-home-desk.jpg" alt="Página de inicio actual" style="height:100%;object-fit:cover;object-position:top"><div class="after"><img src="img/new-home-desk-top.jpg" alt="Página de inicio propuesta"></div><div class="knob"></div><span class="lab l">Actual</span><span class="lab r">Propuesta</span><input type="range" min="0" max="100" value="50" aria-label="Comparar página de inicio"></div>
+      <div class="ba" style="aspect-ratio:390/844"><img src="img/ev/ev-home-mob-top.jpg" alt="Página de inicio actual en celular" style="height:100%;object-fit:cover;object-position:top"><div class="after"><img src="img/new-home-mob-top.jpg" alt="Página de inicio propuesta en celular"></div><div class="knob"></div><span class="lab l">Actual</span><span class="lab r">Nueva</span><input type="range" min="0" max="100" value="50" aria-label="Comparar página de inicio en celular"></div>
       <div>
         <ol class="notes good" style="margin-top:0">
-          <li><span>Titular que dice qué es la marca.</span></li>
-          <li><span>Dos botones: comprar y armar tu bikini.</span></li>
+          <li><span>Un mensaje claro sobre la marca y la colección.</span></li>
+          <li><span>Dos botones: comprar y «Arma tu bikini». Este último lleva al catálogo, donde empieza el proceso.</span></li>
           <li><span>Productos desde la segunda pantalla.</span></li>
         </ol>
         <p class="ev"><b>57%</b> del tiempo de lectura ocurre en la primera pantalla y 74% en las dos primeras. <a href="https://www.nngroup.com/articles/scrolling-and-attention/" target="_blank" rel="noopener">NN/g, 2018</a></p>
@@ -585,10 +547,10 @@ h2.wide{max-width:30ch}
   <div class="frame">
     <div class="split" style="grid-template-columns:460px 1fr">
       <div>
-        <div class="kicker">Página por estampado</div>
+        <div class="kicker good">Página por estampado</div>
         <h2>Cada estampado tiene una página con todas sus piezas.</h2>
-        <p class="lede">Tops, bottoms, enteros y conjuntos de KIRA en un solo lugar, con filtros por talla y forma. Los anuncios llevan directo a esta página.</p>
-        <p class="ev">En pruebas de usuario, los listados mediocres tuvieron <b>67% a 90%</b> de abandono al buscar un producto. Con mejores filtros, 17% a 33%. <a href="https://baymard.com/research/ecommerce-product-lists" target="_blank" rel="noopener">Baymard Institute</a></p>
+        <p class="lede">Tops, bottoms y enteros de KIRA en un solo lugar, con filtros por talla y modelo.</p>
+        <p class="ev">Según Baymard Institute, entre el <b>67% y el 90%</b> de los usuarios abandonaron la búsqueda de un producto en catálogos mal organizados. Con mejores filtros y una organización más clara, el abandono se redujo a entre el <b>17% y el 33%</b>. <a href="https://baymard.com/research/ecommerce-product-lists" target="_blank" rel="noopener">Baymard Institute</a></p>
       </div>
       <div class="browser" style="height:720px"><div class="bar"><i></i><i></i><i></i><span>tigriloswim.com/es/collections/kira</span></div><img src="img/new-coll-desk.jpg" alt="Página de estampado KIRA"></div>
     </div>
@@ -598,20 +560,19 @@ h2.wide{max-width:30ch}
 <!-- 17 ARMA -->
 <section class="s sand" data-t="Arma tu bikini">
   <div class="frame">
-    <div class="kicker">Arma tu bikini</div>
-    <h2 class="wide">Tres formas de comprar top y bottom en tallas distintas.</h2>
-    <div class="alts">
-      <div class="alt">
-        <div class="phone sm"><div class="scr"><img src="img/new-pdp-mob-top.jpg" alt="Arma tu bikini en la ficha"></div></div>
-        <div class="cap"><span class="tagp" style="background:var(--moss);color:var(--bone)">Base</span><h4>A · En la ficha</h4>Top y bottom en la misma página, cada uno con su talla, y un solo botón.</div>
+    <div class="kicker good">Arma tu bikini</div>
+    <h2 class="wide">Elige y combina tu bikini en una sola página.</h2>
+    <div class="armgrid">
+      <div class="four">
+        <div><div class="phone"><div class="scr"><img src="img/mk/mk-ph1.jpg" alt="Paso 1: estampado KIRA elegido"></div></div><div class="cp"><i>1</i><span>Elige el estampado.</span></div></div>
+        <div><div class="phone"><div class="scr"><img src="img/mk/mk-ph2.jpg" alt="Paso 2: top triángulo talla S"></div></div><div class="cp"><i>2</i><span>Selecciona el modelo y la talla del top.</span></div></div>
+        <div><div class="phone"><div class="scr"><img src="img/mk/mk-ph3.jpg" alt="Paso 3: bottom amarrable talla M"></div></div><div class="cp"><i>3</i><span>Selecciona el modelo y la talla del bottom.</span></div></div>
+        <div><div class="phone"><div class="scr"><img src="img/mk/mk-ph4.jpg" alt="Paso 4: resumen con total de S/ 370"></div></div><div class="cp"><i>4</i><span>Agrega ambas prendas al carrito con un solo botón.</span></div></div>
       </div>
-      <div class="alt">
-        <div class="phone sm"><div class="scr" id="stepper"></div></div>
-        <div class="cap"><span class="tagp" style="background:var(--clay)">Complemento · pruébalo</span><h4>B · Paso a paso</h4>Estampado, top y bottom en cuatro pasos. Para el botón de la home.</div>
-      </div>
-      <div class="alt">
-        <div class="phone sm"><div class="scr" id="stl"></div></div>
-        <div class="cap"><span class="tagp" style="background:var(--yellow)">Complemento · pruébalo</span><h4>C · Compra el look</h4>La clienta toca la prenda en la foto y elige su talla.</div>
+      <div>
+        <p class="lede" style="margin-top:22px;font-size:18px">El cliente podrá seleccionar el estampado, el modelo y la talla de cada prenda sin tener que buscar el top y el bottom por separado.</p>
+        <div class="benefit"><b>Beneficio</b>Comprar un bikini completo será más fácil, incluso cuando el cliente necesite tallas diferentes.</div>
+        <p class="src">Ejemplo: top triángulo S a S/ 185 y bottom amarrable M a S/ 185. Total S/ 370. Mockup ilustrativo: las tallas agotadas se tomarán del inventario real.</p>
       </div>
     </div>
   </div>
@@ -620,33 +581,37 @@ h2.wide{max-width:30ch}
 <!-- 18 FICHA BA -->
 <section class="s" data-t="Ficha propuesta">
   <div class="frame">
-    <div class="kicker">Ficha de producto · arrastra el control rojo</div>
-    <h2 class="wide">La nueva ficha vende el bikini completo.</h2>
-    <div class="bagrid2">
-      <div class="ba" style="aspect-ratio:16/10"><img src="img/now-pdp-desk.jpg" alt="Ficha actual" style="height:100%;object-fit:cover;object-position:top"><div class="after"><img src="img/new-pdp-desk-top.jpg" alt="Ficha propuesta"></div><div class="knob"></div><span class="lab l">Actual</span><span class="lab r">Propuesta</span><input type="range" min="0" max="100" value="50" aria-label="Comparar ficha"></div>
+    <div class="kicker good">Ficha de producto · antes y después · arrastra el control rojo</div>
+    <h2 class="wide">Todo lo necesario para comprar un bikini en una sola página.</h2>
+    <div style="display:grid;grid-template-columns:700px 1fr;gap:44px;align-items:center;margin-top:16px">
+      <div class="ba" style="aspect-ratio:1440/1274"><img src="img/ev/ba-pdp-now.jpg" alt="Ficha actual completa" style="height:100%;object-fit:cover;object-position:top"><div class="after"><img src="img/mk/mk-pdp.jpg" alt="Ficha propuesta completa"></div><div class="knob"></div><span class="lab l">Actual</span><span class="lab r">Propuesta</span><input type="range" min="0" max="100" value="50" aria-label="Comparar ficha de producto"></div>
       <div>
-        <ol class="notes good" style="margin-top:0">
-          <li><span><b>Top y bottom</b> con talla independiente.</span></li>
-          <li><span><b>Las tallas agotadas</b> se ven antes de elegir.</span></li>
-          <li><span><b>Un solo botón</b> principal.</span></li>
-          <li><span><b>La guía de tallas</b> junto al selector.</span></li>
+        <ol class="notes good" style="margin-top:0;gap:11px">
+          <li><span><b>Estampados:</b> opciones visibles desde la misma página.</span></li>
+          <li><span><b>Top y bottom:</b> modelos y tallas independientes.</span></li>
+          <li><span><b>Stock:</b> tallas agotadas identificadas y deshabilitadas.</span></li>
+          <li><span><b>Guía de tallas:</b> junto a la selección de cada prenda.</span></li>
+          <li><span><b>Precio total:</b> visible antes de agregar al carrito.</span></li>
+          <li><span><b>Un solo botón:</b> para agregar ambas prendas al carrito.</span></li>
         </ol>
-        <p class="ev">La duda sobre la talla es una causa frecuente de abandono en moda. En pruebas, <b>39%</b> descubrió en la ficha que su talla no estaba disponible. <a href="https://baymard.com/research-articles/apparel-size-information" target="_blank" rel="noopener">Baymard Institute</a></p>
+        <p class="ev">También se podrá comprar solo el top o solo el bottom. La compra combinada y el control de stock por prenda se validan en Shopify antes de construirlos.</p>
+        <p class="ev" style="margin-top:10px">En pruebas de usuario en tiendas de ropa, el <b>39%</b> descubrió recién en la ficha que su talla no estaba disponible y tuvo que buscar de nuevo. <a href="https://baymard.com/blog/apparel-put-size-filter-near-top-and-expand-for-sidebar-filtering" target="_blank" rel="noopener">Baymard Institute</a></p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- 19 PASOS -->
-<section class="s dark" data-t="11 vs 5 pasos">
+<section class="s dark" data-t="11 a 5 pasos" id="pasos">
   <div class="frame">
-    <div class="kicker">Recorrido de compra desde Instagram · top S y bottom M</div>
-    <h2 class="wide">Comprar un bikini pasa de 11 pasos a 5.</h2>
+    <div class="kicker">Recorrido de compra · top S y bottom M</div>
+    <h2 class="wide">Comprar un bikini: de 11 a 5 pasos.</h2>
+    <p class="lede" style="font-size:18px;max-width:80ch">Antes: el cliente busca el top y el bottom por separado, elige las tallas y recién al final ve el costo del envío.</p>
     <div class="taps">
-      <div class="path bad"><div class="lbl"><b>11</b> actual</div><div class="steps">
-        <div class="step"><i>1</i>Foto sin texto</div><div class="step pain"><i>2</i>Baja buscando productos</div><div class="step"><i>3</i>Menú, Mujer</div><div class="step"><i>4</i>Sostenes</div><div class="step pain"><i>5</i>Busca KIRA entre 40 tops</div><div class="step"><i>6</i>Elige S y agrega</div><div class="step"><i>7</i>Vuelve al menú, Calzones</div><div class="step pain"><i>8</i>Busca KIRA entre 60 bottoms</div><div class="step pain"><i>9</i>La M está agotada</div><div class="step"><i>10</i>Elige otro y agrega</div><div class="step"><i>11</i>Ve el envío al final</div></div></div>
-      <div class="path good"><div class="lbl"><b>5</b> propuesta</div><div class="steps">
-        <div class="step"><i>1</i>El anuncio abre KIRA</div><div class="step"><i>2</i>Top y bottom juntos</div><div class="step"><i>3</i>S arriba, M abajo</div><div class="step"><i>4</i>Agrega y ve el envío</div><div class="step"><i>5</i>Paga en su moneda</div>
+      <div class="path bad"><div class="lbl"><b>11</b> hoy, comprobado en la web</div><div class="steps">
+        <div class="step"><i>1</i>Ve una foto sin texto</div><div class="step pain"><i>2</i>Baja buscando productos</div><div class="step"><i>3</i>Menú › Mujer</div><div class="step"><i>4</i>Sostenes</div><div class="step pain"><i>5</i>Busca KIRA entre 29 tops</div><div class="step"><i>6</i>Elige S y agrega</div><div class="step"><i>7</i>Menú › Mujer › Calzones</div><div class="step pain"><i>8</i>Busca KIRA entre 45 bottoms</div><div class="step pain"><i>9</i>El clásico M figura agotado recién al elegirlo</div><div class="step"><i>10</i>Elige amarrable M y agrega</div><div class="step"><i>11</i>Ve el envío recién en el pago</div></div></div>
+      <div class="path good"><div class="lbl"><b>5</b> con la propuesta <span class="tag" style="margin-left:6px">Ilustrativo · pendiente de validación</span></div><div class="steps">
+        <div class="step"><i>1</i>Entra al catálogo</div><div class="step"><i>2</i>Elige el estampado y entra al producto</div><div class="step"><i>3</i>Selecciona el modelo y la talla de cada prenda</div><div class="step"><i>4</i>Agrega ambas prendas al carrito y revisa el envío</div><div class="step"><i>5</i>Realiza el pago</div>
         <div class="step" style="visibility:hidden"></div><div class="step" style="visibility:hidden"></div><div class="step" style="visibility:hidden"></div><div class="step" style="visibility:hidden"></div><div class="step" style="visibility:hidden"></div><div class="step" style="visibility:hidden"></div></div></div>
     </div>
   </div>
@@ -655,118 +620,166 @@ h2.wide{max-width:30ch}
 <!-- 20 CARRITO -->
 <section class="s sand" data-t="Carrito">
   <div class="frame">
-    <div class="split" style="grid-template-columns:480px 1fr">
+    <div class="split" style="grid-template-columns:460px 1fr;gap:50px">
       <div>
-        <div class="kicker">Carrito</div>
-        <h2>El carrito muestra el conjunto y el envío antes de pagar.</h2>
+        <div class="kicker good">Carrito</div>
+        <h2>Revisa tu compra antes de pagar.</h2>
         <ol class="notes good">
-          <li><span><b>El conjunto aparece agrupado</b> y cada talla se cambia ahí.</span></li>
-          <li><span><b>Envío y cambios</b> visibles antes del pago.</span></li>
-          <li><span><b>Sin contadores de urgencia</b> ni avisos de stock falsos.</span></li>
+          <li><span>El cliente ve el top y el bottom juntos, con sus tallas y precios.</span></li>
+          <li><span>Puede cambiar las tallas desde el carrito, según disponibilidad.</span></li>
+          <li><span>Puede consultar el costo de envío y las condiciones de cambios antes de pagar.</span></li>
+          <li><span>El precio total se muestra antes de continuar al pago.</span></li>
         </ol>
-        <p class="ev"><b>40%</b> de quienes abandonan un carrito lo hacen por costos extra como el envío. <a href="https://baymard.com/lists/cart-abandonment-rate" target="_blank" rel="noopener">Baymard Institute</a></p>
+        <p class="ev"><b>40%</b> de quienes abandonan un carrito lo hacen por costos extra, como el envío. <a href="https://baymard.com/lists/cart-abandonment-rate" target="_blank" rel="noopener">Baymard Institute</a></p>
       </div>
-      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Bolsa</span></div><img src="img/new-cart-desk.jpg" alt="Carrito propuesto"></div>
+      <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Tu bolsa</span></div><img src="img/mk/mk-cart.jpg" alt="Carrito propuesto con el bikini KIRA"></div>
+        <p class="src">Montos ilustrativos: subtotal S/ 370, envío estimado S/ 15, total S/ 385. Sin contadores de urgencia ni avisos falsos de stock.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 21 IMPACTO -->
-<section class="s" data-t="Impacto esperado">
+<!-- 21 MEJORAS -->
+<section class="s" data-t="Qué buscamos mejorar">
   <div class="frame">
-    <div class="kicker">Impacto esperado</div>
-    <h2 class="wide">Cada cambio apunta a una métrica concreta.</h2>
+    <div class="kicker good">Objetivos</div>
+    <h2 class="wide">¿Qué buscamos mejorar con la nueva web?</h2>
     <table class="tbl imp">
-      <tr><th style="width:28%">Cambio</th><th style="width:16%">Métrica</th><th>Evidencia</th></tr>
-      <tr><td>Home con titular, botones y productos arriba</td><td>Clics a productos</td><td>57% del tiempo de lectura ocurre en la primera pantalla. <a href="https://www.nngroup.com/articles/scrolling-and-attention/" target="_blank" rel="noopener">NN/g, 2018</a></td></tr>
-      <tr><td>Páginas por estampado con filtros</td><td>Productos vistos</td><td>Listados mediocres: 67% a 90% de abandono. Con buenos filtros: 17% a 33%. <a href="https://baymard.com/research/ecommerce-product-lists" target="_blank" rel="noopener">Baymard</a></td></tr>
-      <tr><td>Arma tu bikini en la ficha</td><td>Valor del pedido</td><td>Cálculo directo. Hoy la ficha vende una pieza de S/ 185. Con el set, el bikini completo de S/ 370.</td></tr>
-      <tr><td>Guía de tallas y tallas agotadas visibles</td><td>Agregados al carrito</td><td>39% descubrió en la ficha que su talla no estaba disponible. <a href="https://baymard.com/research-articles/apparel-size-information" target="_blank" rel="noopener">Baymard</a></td></tr>
-      <tr><td>Envío y cambios visibles antes de pagar</td><td>Abandono del carrito</td><td>40% abandona por costos extra como el envío. <a href="https://baymard.com/lists/cart-abandonment-rate" target="_blank" rel="noopener">Baymard</a></td></tr>
-      <tr><td>Un solo idioma por página</td><td>Ventas en EE. UU.</td><td>76% prefiere comprar con información en su idioma. <a href="https://csa-research.com/Blogs-Events/CSA-in-the-Media/Press-Releases/Consumers-Prefer-their-Own-Language" target="_blank" rel="noopener">CSA Research, 2020</a></td></tr>
-      <tr><td>Tema actual y más liviano</td><td>Conversión en celular</td><td>0.1 s menos de carga subió la conversión en retail 8.4%. <a href="https://www.deloitte.com/ie/en/services/consulting/research/milliseconds-make-millions.html" target="_blank" rel="noopener">Deloitte y Google, 2020</a></td></tr>
+      <tr><th style="width:24%">Mejora</th><th style="width:28%">Qué buscamos lograr</th><th>Por qué</th></tr>
+      <tr><td>Página de inicio más clara</td><td>Que más clientes encuentren los productos.</td><td>57% del tiempo de lectura ocurre en la primera pantalla. <a href="https://www.nngroup.com/articles/scrolling-and-attention/" target="_blank" rel="noopener">NN/g, 2018</a></td></tr>
+      <tr><td>Catálogo por estampado y con filtros</td><td>Que encuentren lo que buscan.</td><td>Con catálogos mal organizados, entre 67% y 90% abandonó la búsqueda. Con mejor organización, entre 17% y 33%. <a href="https://baymard.com/research/ecommerce-product-lists" target="_blank" rel="noopener">Baymard</a></td></tr>
+      <tr><td>Arma tu bikini</td><td>Facilitar la compra de ambas prendas.</td><td>Un bikini completo suma S/ 185 + S/ 185 = S/ 370. No significa que el valor promedio de los pedidos se duplique.</td></tr>
+      <tr><td>Tallas disponibles y guía</td><td>Que el cliente elija su talla con confianza.</td><td>39% descubrió recién en la ficha que su talla no estaba disponible. <a href="https://baymard.com/blog/apparel-put-size-filter-near-top-and-expand-for-sidebar-filtering" target="_blank" rel="noopener">Baymard</a></td></tr>
+      <tr><td>Envío y cambios claros</td><td>Menos carritos abandonados.</td><td>40% abandona por costos extra, como el envío. <a href="https://baymard.com/lists/cart-abandonment-rate" target="_blank" rel="noopener">Baymard</a></td></tr>
+      <tr><td>Web en español e inglés</td><td>Vender mejor fuera del Perú.</td><td>76% prefiere comprar con información en su idioma. <a href="https://csa-research.com/Blogs-Events/CSA-in-the-Media/Press-Releases/Consumers-Prefer-their-Own-Language" target="_blank" rel="noopener">CSA Research, 2020</a></td></tr>
+      <tr><td>Web más rápida en celular</td><td>Que menos visitas se vayan mientras carga.</td><td>0,1 s menos de carga subió la conversión en retail 8,4%. <a href="https://web.dev/case-studies/milliseconds-make-millions" target="_blank" rel="noopener">Deloitte y Google, 2020</a></td></tr>
     </table>
-    <p class="closing" style="font-size:16px;color:var(--muted)">Son resultados de estudios generales. El impacto en Tigrilo se mide contra los datos de los 90 días previos al lanzamiento.</p>
+    <p class="src" style="font-size:14px">Las cifras corresponden a estudios generales sobre tiendas online. No son resultados garantizados para Tigrilo. El seguimiento de métricas y la medición continua no forman parte de esta propuesta económica.</p>
   </div>
 </section>
 
-<!-- 22 CRONOGRAMA -->
-<section class="s sand" data-t="Cronograma">
+<!-- 22 TECNICO 1 -->
+<section class="s sand" data-t="Cómo lo construimos">
   <div class="frame">
-    <div class="kicker">Cronograma</div>
-    <h2 class="wide">Tres semanas desde que recibimos los accesos.</h2>
-    <div class="gantt" id="gantt"></div>
-    <div class="legend"><span><i style="background:var(--clay)"></i>Tigrilo</span><span><i style="background:var(--moss)"></i>Nuestro equipo</span><span><i style="background:var(--red)"></i>Depende de la opción de pagos</span></div>
-    <p class="closing" style="font-size:17px">Trabajamos sobre una copia de la tienda. La web actual sigue vendiendo hasta el lanzamiento.</p>
+    <div class="kicker good">Cómo lo construimos · 1 de 3</div>
+    <h2 class="wide">La nueva web se construye dentro de la misma tienda Shopify, sin dejar de vender.</h2>
+    <div class="tflow">
+      <div class="tn"><i>1</i><h4>Copia de trabajo</h4>Duplicamos el diseño actual de la tienda. La web que ven los clientes sigue vendiendo. La copia solo la vemos nosotros.</div>
+      <div class="tn"><i>2</i><h4>Base actualizada</h4>La tienda usa Dawn 7.0.1, un diseño gratuito de Shopify de 2022. Pasamos a la versión actual, que trae mejores filtros y es más rápida.</div>
+      <div class="tn"><i>3</i><h4>Diseño en bloques</h4>Cada parte del diseño aprobado se construye como un bloque que Tigrilo puede editar desde Shopify, sin programar: fotos, textos y botones.</div>
+      <div class="tn"><i>4</i><h4>Vista previa privada</h4>Les compartimos un enlace para revisar la nueva web con productos y precios reales antes de publicarla.</div>
+      <div class="tn"><i>5</i><h4>Publicación</h4>Con su aprobación, la nueva web se publica con un clic. Si algo falla, se vuelve a la versión anterior en minutos.</div>
+    </div>
+    <div class="keep"><b>Lo que no cambia</b><span>Productos, pedidos, clientes, dominio y cuenta de Shopify siguen siendo los mismos. No cambiamos de plataforma ni se pierde información. Solo cambia cómo se ve y cómo funciona la tienda.</span></div>
   </div>
 </section>
 
-<!-- 23 INVERSION -->
-<section class="s" data-t="Inversión">
+<!-- 23 TECNICO 2 -->
+<section class="s" data-t="Cómo funciona Arma tu bikini">
   <div class="frame">
-    <div class="kicker">Inversión</div>
-    <h2 class="wide">Un solo pago total, dividido en tres hitos.</h2>
-    <div class="money">
+    <div class="kicker good">Cómo lo construimos · 2 de 3</div>
+    <h2 class="wide">Cómo funciona «Arma tu bikini» por dentro.</h2>
+    <div class="arch">
+      <div><div class="box"><h4>Top triángulo KIRA</h4>Producto propio en Shopify, con su precio y su stock por talla.</div><div class="box"><h4>Bottom amarrable KIRA</h4>Producto propio en Shopify, con su precio y su stock por talla.</div></div>
+      <div class="arr">→</div>
+      <div class="box ink"><h4>Página del estampado KIRA</h4>Junta las prendas que llevan la etiqueta KIRA. Muestra el stock de cada talla y desactiva las agotadas. El cliente elige el modelo y la talla de cada prenda.</div>
+      <div class="arr">→</div>
+      <div><div class="box"><h4>Carrito de Shopify</h4>Un solo botón agrega las dos prendas, como dos productos.</div><div class="box"><h4>Pago y stock</h4>El pago es el de siempre. Shopify descuenta el stock de cada prenda por separado.</div></div>
+    </div>
+    <div class="rules">
+      <div>El top y el bottom siguen siendo productos separados. Así el inventario se lleva bien, talla por talla.</div>
+      <div>Si el cliente desmarca una prenda, compra solo la otra.</div>
+      <div>Para juntar las piezas, cada producto lleva su estampado y su tipo (top o bottom). Por eso primero ordenamos los datos del catálogo.</div>
+      <div>Se construye dentro del diseño de la tienda, con el carrito estándar de Shopify. No requiere una aplicación de pago mensual.</div>
+      <div>Funciona igual en celular y en computadora.</div>
+      <div>Antes de construirlo, lo validamos en la copia de trabajo con productos reales.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 24 TECNICO 3 -->
+<section class="s sand" data-t="Integraciones">
+  <div class="frame">
+    <div class="kicker good">Cómo lo construimos · 3 de 3</div>
+    <h2 class="wide">Configuración e integraciones.</h2>
+    <table class="tbl">
+      <tr><th style="width:18%">Parte</th><th style="width:44%">Qué hacemos</th><th style="width:22%">Con qué</th><th>Costo para Tigrilo</th></tr>
+      <tr><td>Catálogo</td><td>Corregimos tipos, enlaces, fotos y etiquetas. Agrupamos los productos por estampado.</td><td>Panel de Shopify</td><td>Incluido</td></tr>
+      <tr><td>Filtros</td><td>Filtros por estampado, modelo y talla en el catálogo.</td><td>Search &amp; Discovery, app gratuita de Shopify</td><td>Gratis</td></tr>
+      <tr><td>Idiomas</td><td>Web en español e inglés, con los textos revisados.</td><td>Translate &amp; Adapt, app gratuita de Shopify</td><td>Gratis</td></tr>
+      <tr><td>Países y monedas</td><td>Perú en soles y una versión internacional en dólares, según compatibilidad.</td><td>Shopify Markets</td><td>Incluido en Shopify</td></tr>
+      <tr><td>Envío y cambios</td><td>Costo de envío y condiciones de cambio visibles antes de pagar.</td><td>Configuración de envíos de Shopify</td><td>Incluido</td></tr>
+      <tr><td>Velocidad</td><td>Fotos optimizadas y menos código innecesario, para que cargue rápido en celular.</td><td>Diseño actualizado</td><td>Incluido</td></tr>
+      <tr><td>Pagos</td><td>Evaluamos Culqi, Izipay y Mercado Pago: comisiones, monedas y bancos peruanos.</td><td>Según la opción elegida</td><td>La integración se cotiza aparte</td></tr>
+    </table>
+    <p class="src" style="font-size:14px">Al terminar, capacitamos al equipo de Tigrilo para cambiar fotos, textos, precios y productos sin ayuda.</p>
+  </div>
+</section>
+
+<!-- 25 PLAN -->
+<section class="s" data-t="Plan de trabajo">
+  <div class="frame">
+    <div class="kicker good">Plan de trabajo</div>
+    <h2 class="wide">El proyecto avanza en cuatro fases.</h2>
+    <div class="phases">
+      <div class="ph4"><div class="bar"></div><i>1</i><h4>Revisión y planificación</h4><p>Revisión de Shopify, catálogo, accesos y materiales.</p></div>
+      <div class="ph4"><div class="bar"></div><i>2</i><h4>Diseño y aprobación</h4><p>Definición de la estructura, diseño visual y experiencia de compra.</p></div>
+      <div class="ph4"><div class="bar"></div><i>3</i><h4>Desarrollo de la web</h4><p>Implementación del diseño y las funcionalidades aprobadas.</p></div>
+      <div class="ph4"><div class="bar"></div><i>4</i><h4>Pruebas y lanzamiento</h4><p>Validación del funcionamiento de la tienda antes de su publicación.</p></div>
+    </div>
+    <p class="closing" style="margin-top:44px;font-size:17px;color:var(--muted)">El cronograma definitivo se establecerá una vez aprobado el alcance del proyecto y recibidos los accesos y materiales necesarios.</p>
+  </div>
+</section>
+
+<!-- 26 PROPUESTA ECONOMICA -->
+<section class="s sand" data-t="Propuesta económica">
+  <div class="frame">
+    <div class="kicker good">Propuesta económica</div>
+    <div class="money" style="margin-top:6px">
       <div>
         <div class="bigmoney">S/ 6,940</div>
-        <div class="pie"><div style="flex:50;background:var(--moss);color:var(--bone)">50%<br>al iniciar</div><div style="flex:30;background:var(--leaf);color:var(--bone)">30% al aprobar el diseño</div><div style="flex:20;background:var(--clay)">20% al lanzar</div></div>
-        <p class="closing" style="font-size:16px;color:var(--muted);margin-top:16px">Fase 2, cotizada aparte: reseñas con fotos, avisos de reposición, WhatsApp y SEO en dos idiomas.</p>
+        <p class="lede" style="font-size:19px">Inversión total por el rediseño y mejora de la tienda online.</p>
+        <div class="pie"><div style="flex:50;background:var(--moss);color:var(--bone)">50% al iniciar el proyecto<span style="font-weight:500">S/ 3,470</span></div><div style="flex:50;background:var(--clay)">50% a la entrega del proyecto<span style="font-weight:500">S/ 3,470</span></div></div>
+        <div class="subhead" style="margin-top:26px">Servicios adicionales</div>
+        <p style="font-size:16px;line-height:1.5;color:#3a403b">Se cotizan por separado: la integración de una nueva pasarela de pago, funcionalidades fuera del alcance acordado y el mantenimiento mensual después de la entrega.</p>
       </div>
       <div>
-        <div class="subhead">Incluye</div>
+        <div class="subhead">¿Qué incluye?</div>
         <ul class="incl">
-          <li>Diseño de home, estampados, ficha y carrito</li>
-          <li>Arma tu bikini en la ficha</li>
-          <li>Migración a un tema actual de Shopify</li>
-          <li>Limpieza del catálogo de 99 productos</li>
-          <li>Mercados de Perú y EE. UU. con precios fijos</li>
-          <li>Diagnóstico y configuración de pagos</li>
-          <li>Textos en español e inglés</li>
-          <li>Medición con Meta y Google Analytics</li>
-          <li>Pruebas en celular y computadora</li>
-          <li>Capacitación para administrar la tienda</li>
+          <li>Rediseño y desarrollo de la tienda online</li>
+          <li>Actualización de la estructura y funcionalidades de la web</li>
+          <li>Reorganización del catálogo de productos</li>
+          <li>Mejora de la navegación y los filtros de búsqueda</li>
+          <li>Desarrollo de la funcionalidad «Arma tu bikini»</li>
+          <li>Optimización del carrito y proceso de compra</li>
+          <li>Configuración de idiomas y monedas, según compatibilidad</li>
+          <li>Evaluación de alternativas de pago</li>
+          <li>Adaptación del diseño a celular y computadora</li>
+          <li>Pruebas de funcionamiento y capacitación para administrar la tienda</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 24 NECESITAMOS -->
-<section class="s dark" data-t="Lo que necesitamos">
+<!-- 27 NECESITAMOS -->
+<section class="s dark" data-t="Qué necesitamos">
   <div class="frame">
     <div class="kicker">Para empezar</div>
-    <h2 class="wide">Lo que necesitamos de Tigrilo.</h2>
+    <h2 class="wide">¿Qué necesitamos de Tigrilo?</h2>
     <div class="ck">
-      <div>Acceso de colaborador en Shopify</div>
-      <div>Cuenta de Claude conectada a la tienda, para integraciones y coordinación directa</div>
-      <div>Precios en soles y en dólares</div>
-      <div>País de registro de la tienda y banco de cobro</div>
-      <div>Políticas de envío y cambios</div>
-      <div>Accesos a Meta y Google Analytics</div>
-      <div>Videos de campaña de 6 a 12 segundos</div>
-      <div>Manual de marca</div>
-      <div>¿El stock se controla por talla?</div>
-      <div>¿Los estampados llevan nombres de felinos rescatados?</div>
+      <div>Acceso de colaborador a Shopify</div>
+      <div>Fotografías, videos y manual de marca</div>
+      <div>Catálogo actualizado, precios y stock</div>
+      <div>Información sobre pagos, envíos y cambios</div>
     </div>
   </div>
 </section>
 
-<!-- 25 CIERRE -->
-<section class="s moss" data-t="Siguiente paso">
-  <div class="frame">
-    <div class="kicker">Siguiente paso</div>
-    <h1 style="max-width:22ch">Aprobar la propuesta y compartir los accesos.</h1>
-    <p class="lede">Empezamos el día en que recibimos el acceso a Shopify. Este diagnóstico se hizo con la web pública, y algunos puntos se confirman al revisar el panel.</p>
-  </div>
-</section>
-
 <script>
-const C='img/cdn/';
-const W=f=>C+f;
 const root=document.documentElement;
-function setK(){root.style.setProperty('--k',Math.min(document.documentElement.clientWidth/1600,document.documentElement.clientHeight/900))}
+const K=()=>Math.min(root.clientWidth/1600,root.clientHeight/900);
+function setK(){root.style.setProperty('--k',K())}
 setK();addEventListener('resize',setK);
-const K=()=>Math.min(document.documentElement.clientWidth/1600,document.documentElement.clientHeight/900);
 const S=[...document.querySelectorAll('.s')];
 const dots=document.getElementById('dots');
 S.forEach((s,i)=>{s.id=s.id||'s'+(i+1);const a=document.createElement('a');a.href='#'+s.id;a.setAttribute('aria-label',s.dataset.t||'');a.innerHTML='<span>'+(s.dataset.t||'')+'</span>';dots.appendChild(a)});
@@ -777,84 +790,26 @@ let tgt=null,tgtT=0;
 function go(d){const base=(tgt!==null&&Date.now()-tgtT<900)?tgt:cur();tgt=Math.max(0,Math.min(S.length-1,base+d));tgtT=Date.now();S[tgt].scrollIntoView()}
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}});
 
-function ruler(id,img,H,marks,screen){const r=document.getElementById(id);let h=`<div class="strip" style="background-image:url(${img});width:${Math.round(620*390/H)}px"></div>`;
+/* Rulers: page heights and element positions measured in the browser at 390 x 844 px */
+function ruler(id,img,H,marks,screen,fold){const r=document.getElementById(id);let h=`<div class="strip" style="background-image:url(${img});width:${Math.max(24,Math.round(620*390/H))}px"></div>`;
  for(let y=screen;y<H;y+=screen){h+=`<div class="scr-line" style="top:${y/H*100}%"><span>${Math.round(y/screen)}</span></div>`}
+ if(fold)h+=`<div class="fold" style="top:${screen/H*100}%"><span>fin de la primera pantalla</span></div>`;
  marks.forEach(([y,t])=>h+=`<div class="mk" style="top:${y/H*100}%"><span>${t}</span></div>`);r.innerHTML=h}
-ruler('ruler','img/now-home-mob-full.jpg',8303,[[515,'texto "nosotras"'],[1344,'texto Hoja Nueva'],[2057,'primer botón de compra'],[8303,'fin']],844);
-ruler('ruler2','img/now-pdp-mob-full.jpg',3334,[[757,'precio'],[998,'agregar al carrito'],[1514,'texto Hoja Nueva'],[2179,'guía de tallas']],844);
+ruler('ruler','img/ev/ev-home-mob-full.jpg',8467,[[515,'Sobre nosotras'],[1344,'Tigrilo x Hoja Nueva'],[2057,'primer botón de compra'],[8467,'fin de la página']],844);
+ruler('ruler2','img/ev/ev-pdp-mob-full.jpg',3334,[[998,'Agregar al carrito'],[1518,'texto Hoja Nueva'],[2194,'guía de tallas'],[3334,'fin de la página']],844,true);
 
-const SH=['Triángulo','Bandeau','Clásico','Sleek','Amarrable','Fruncido','Un hombro','Con nudos','Sport'];
-const PR={
- KIRA:['1._USA_2025_2184.jpg','1.USA2025_0267.jpg','1._USA_2025_2146.jpg','1._USA_2025_2197.jpg','1._USA_2025_2030.jpg','1.USA2025_0267.jpg','1._USA_2025_1444.jpg','1._USA_2025_0588.jpg','1._USA_2025_2442.jpg'],
- MARA:['1.USA2025_1737.jpg','Foto_17-09-24_12_29_32.jpg','1._USA_2025_1783.jpg','1._USA_2025_1652_e2507b7c-355f-4e0b-8c9f-0bbf0550e86f.jpg','1._USA_2025_1637_152f59bf-365f-4c4a-8657-c7c27473c6df.jpg','1._USA_2025_0557.jpg','1._USA_2025_2241.jpg','1._USA_2025_0002.jpg','1._USA_2025_2521.jpg'],
- AZURA:['1._USA_2025_1311.jpg','1._USA_2025_1220.jpg','1._USA_2025_1293.jpg','1._USA_2025_1532.jpg','1._USA_2025_1482.jpg','1._USA_2025_1220.jpg','1._USA_2025_2050.jpg','1._USA_2025_0376.jpg','1._USA_2025_2357.jpg'],
- MARGARITA:['1.USA2025_1035.jpg','1._USA_2025_0815.jpg','1.USA2025_0983.jpg','1.USA2025_1093.jpg','1.USA2025_1020.jpg','Foto_17-09-24_13_04_11.jpg','1._USA_2025_1808.jpg','1._USA_2025_0077.jpg','1._USA_2025_2579.jpg']};
-const OUT={'KIRA-Clásico':1,'AZURA-Clásico':1};
-const SPN={'Triángulo':'Sostén Triángulo','Bandeau':'Sostén Bandeau','Clásico':'Calzón Clásico','Sleek':'Calzón Delgado','Amarrable':'Calzón Amarrable','Fruncido':'Calzón Recogido','Un hombro':'Ropa de Baño de un hombro','Con nudos':'Ropa de Baño con Nudos','Sport':'SPORT One-Piece (Pre-Order)'};
-const tiles=[];Object.keys(PR).forEach(p=>SH.forEach((s,i)=>tiles.push({p,s,img:PR[p][i],name:SPN[s]+' '+p})));
-const mess=[...tiles].sort((a,b)=>a.name.localeCompare(b.name,'es'));
-const mx=document.getElementById('mx');
-function sw(p){return `img/swatch-${p.toLowerCase()}.jpg`}
-mx.innerHTML=tiles.map((t,i)=>`<div class="t ${OUT[t.p+'-'+t.s]?'out':''}" data-i="${i}"><img src="${W(t.img)}" alt=""><span>${t.name}</span></div>`).join('')+
- Object.keys(PR).map(p=>`<div class="rowlab" data-row="${p}"><span class="sw" style="background-image:url(${sw(p)})"></span>${p}</div>`).join('')+SH.map(s=>`<div class="collab" data-col="${s}">${s}</div>`).join('');
-const el=i=>mx.querySelector(`.t[data-i="${i}"]`);
-function layout(mode){
- const first=new Map();mx.querySelectorAll('.t').forEach(n=>first.set(n,n.getBoundingClientRect()));
- mx.classList.toggle('org',mode==='org');
- if(mode==='org'){
-  mx.querySelectorAll('.collab').forEach((c,j)=>{c.style.gridRow=1;c.style.gridColumn=j+2});
-  Object.keys(PR).forEach((p,r)=>{const n=mx.querySelector(`[data-row="${p}"]`);n.style.gridRow=r+2;n.style.gridColumn=1});
-  tiles.forEach((t,i)=>{const n=el(i);n.style.gridRow=Object.keys(PR).indexOf(t.p)+2;n.style.gridColumn=SH.indexOf(t.s)+2;n.style.order=''});
- }else{mess.forEach((t,k)=>{const n=el(tiles.indexOf(t));n.style.gridRow='';n.style.gridColumn='';n.style.order=k})}
- const k=K();
- mx.querySelectorAll('.t').forEach(n=>{const a=first.get(n),b=n.getBoundingClientRect();if(!a||!b.width)return;const dx=(a.left-b.left)/k,dy=(a.top-b.top)/k,sx=a.width/b.width;n.animate([{transform:`translate(${dx}px,${dy}px) scale(${sx})`},{transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'})});
- document.getElementById('mxnote').textContent=mode==='org'?'4 estampados × 9 formas':'orden alfabético, sin agrupar';
-}
-layout('mess');
-document.querySelectorAll('[data-mx]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-mx]').forEach(x=>x.classList.toggle('on',x===b));layout(b.dataset.mx)});
+/* Catalog: real products of the 4 current prints, read from the store */
+const GRID={"MARA|Amarrable": ["img/cat/mara-amarrable.jpg", "Calzón Amarrable MARA", []], "MARA|Sleek": ["img/cat/mara-sleek.jpg", "Calzón Sleek Mara", []], "MARA|Clásico": ["img/cat/mara-clasico.jpg", "MARA Calzón Clásico", []], "MARA|Triángulo": ["img/cat/mara-triangulo.jpg", "MARA Bikini Triangular", []], "MARGARITA|Triángulo": ["img/cat/margarita-triangulo.jpg", "Sostén Triángulo MARGARITA", []], "MARGARITA|Sleek": ["img/cat/margarita-sleek.jpg", "Calzón Sleek MARGARITA", []], "MARGARITA|Clásico": ["img/cat/margarita-clasico.jpg", "Calzón Clásico MARGARITA", []], "MARGARITA|Amarrable": ["img/cat/margarita-amarrable.jpg", "Calzón Amarrable Margarita", []], "KIRA|Sleek": ["img/cat/kira-sleek.jpg", "Calzón Sleek KIRA", []], "KIRA|Clásico": ["img/cat/kira-clasico.jpg", "Calzón Clásico KIRA", ["S", "M"]], "KIRA|Amarrable": ["img/cat/kira-amarrable.jpg", "Calzón Amarrable KIRA", []], "KIRA|Triángulo": ["img/cat/kira-triangulo.jpg", "Sostén Triángulo KIRA", []], "AZURA|Amarrable": ["img/cat/azura-amarrable.jpg", "Calzón Amarrable AZURA", []], "AZURA|Clásico": ["img/cat/azura-clasico.jpg", "Calzón Clásico AZURA", ["M"]], "AZURA|Sleek": ["img/cat/azura-sleek.jpg", "Calzón Sleek AZURA", []], "AZURA|Triángulo": ["img/cat/azura-triangulo.jpg", "Sostén Triángulo AZURA", []], "MARGARITA|Sport": ["img/cat/margarita-sport.jpg", "Ropa de Baño MARGARITA SPORT (Pre-Orden)", []], "MARA|Sport": ["img/cat/mara-sport.jpg", "Ropa de Baño MARA SPORT (Pre-Orden)", []], "KIRA|Sport": ["img/cat/kira-sport.jpg", "Ropa de Baño KIRA SPORT (Pre-Orden)", []], "AZURA|Con nudos": ["img/cat/azura-con-nudos.jpg", "Ropa de Baño con Nudos AZURA", []], "MARA|Con nudos": ["img/cat/mara-con-nudos.jpg", "Ropa de Baño con Nudos MARA", []], "MARGARITA|Con nudos": ["img/cat/margarita-con-nudos.jpg", "Ropa de Baño con Nudos MARGARITA", []], "KIRA|Con nudos": ["img/cat/kira-con-nudos.jpg", "Ropa de Baño con nudos KIRA", []], "AZURA|Sport": ["img/cat/azura-sport.jpg", "Ropa de Baño AZURA SPORT (Pre-Orden)", []], "MARGARITA|Un hombro": ["img/cat/margarita-un-hombro.jpg", "Ropa de Baño de un hombro MARGARITA", []], "MARA|Un hombro": ["img/cat/mara-un-hombro.jpg", "Ropa de Baño de un hombro MARA", []], "KIRA|Un hombro": ["img/cat/kira-un-hombro.jpg", "Ropa de Baño de un hombro KIRA", []], "AZURA|Un hombro": ["img/cat/azura-un-hombro.jpg", "Ropa de Baño de un hombro AZURA", []], "AZURA|Bandeau": ["img/cat/azura-bandeau.jpg", "Sostén Bandeau Amarrable AZURA", []], "AZURA|Recogido": ["img/cat/azura-recogido.jpg", "Calzón Recogido AZURA", []], "MARA|Bandeau": ["img/cat/mara-bandeau.jpg", "Sostén Bandeau Amarrable MARA", []], "MARA|Recogido": ["img/cat/mara-recogido.jpg", "Calzón Recogido MARA", []], "MARGARITA|Recogido": ["img/cat/margarita-recogido.jpg", "Calzón Recogido Margarita", []], "MARGARITA|Bandeau": ["img/cat/margarita-bandeau.jpg", "Sostén Bandeau Amarrable Margarita", []], "KIRA|Recogido": ["img/cat/kira-recogido.jpg", "Calzón Recogido KIRA", []], "KIRA|Bandeau": ["img/cat/kira-bandeau.jpg", "Sostén Bandeau Amarrable KIRA", []]};
+const PRN=['KIRA','MARA','AZURA','MARGARITA'];
+const MOD=['Triángulo','Bandeau','Clásico','Sleek','Amarrable','Recogido','Con nudos','Un hombro','Sport'];
+let mh='<div></div>'+MOD.map(m=>`<div class="h">${m}</div>`).join('');
+PRN.forEach(p=>{mh+=`<div class="rl"><i style="background-image:url(img/swatch-${p.toLowerCase()}.jpg)"></i>${p}</div>`;
+ MOD.forEach(m=>{const g=GRID[p+'|'+m];mh+=g?`<div class="t" title="${g[1]}"><img src="${g[0]}" alt="${g[1]}" loading="lazy">${g[2].length?`<em>${g[2].join(' y ')} agotada${g[2].length>1?'s':''}</em>`:''}</div>`:'<div></div>'})});
+document.getElementById('mx').innerHTML=mh;
+document.querySelectorAll('[data-cv]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-cv]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.cview').forEach(v=>v.classList.toggle('on',v.id==='cv-'+b.dataset.cv));document.getElementById('cvnote').textContent=b.dataset.cv==='new'?'Por estampado, con opciones de modelo y talla.':'Alfabético, sin agrupar.'});
 
 document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.dpane').forEach(p=>p.classList.toggle('on',p.id==='d-'+b.dataset.d))});
-document.getElementById('keneNames').innerHTML=['KIRA','MARA','AZURA','MARGARITA'].map(p=>`<div style="background-image:url(${sw(p)})">${p}</div>`).join('')+'<small>Compra por estampado · 9 formas cada uno</small>';
+document.getElementById('keneNames').innerHTML=PRN.map(p=>`<div style="background-image:url(img/swatch-${p.toLowerCase()}.jpg)">${p}</div>`).join('')+'<small>Compra por estampado</small>';
 
 document.querySelectorAll('.ba input').forEach(r=>r.oninput=()=>r.parentElement.style.setProperty('--x',r.value+'%'));
-
-const ST={step:0,print:'KIRA',top:null,ts:null,bot:null,bs:null};
-const TOPS=[['Triángulo',185,0],['Bandeau',190,1]],BOTS=[['Clásico',165,2],['Sleek',165,3],['Amarrable',185,4],['Fruncido',190,5]];
-function stepper(){
- const P=PR[ST.print];let body='',ok=false,price=0;
- if(ST.top!==null)price+=TOPS[ST.top][1];if(ST.bot!==null)price+=BOTS[ST.bot][1];
- if(ST.step===0){body=`<h5>¿Qué estampado te gusta?</h5><div class="opts2">${Object.keys(PR).map(p=>`<button class="o ${p===ST.print?'on':''}" data-sp="${p}"><img src="${sw(p)}" alt=""><div>${p}</div></button>`).join('')}</div>`;ok=true}
- if(ST.step===1){body=`<h5>Elige tu top</h5><div class="opts2">${TOPS.map((t,i)=>`<button class="o ${ST.top===i?'on':''}" data-st="${i}"><img src="${W(P[t[2]])}" alt=""><div>${t[0]} · S/ ${t[1]}</div></button>`).join('')}</div><div class="sz">${['XS','S','M','L','XL'].map(s=>`<button data-ts="${s}" class="${ST.ts===s?'on':''}">${s}</button>`).join('')}</div>`;ok=ST.top!==null&&ST.ts}
- if(ST.step===2){const sold=ST.print==='KIRA'?['S','M']:ST.print==='AZURA'?['M']:[];body=`<h5>Ahora el bottom</h5><div class="opts2">${BOTS.map((t,i)=>`<button class="o ${ST.bot===i?'on':''}" data-sb="${i}"><img src="${W(P[t[2]])}" alt=""><div>${t[0]} · S/ ${t[1]}</div></button>`).join('')}</div><div class="sz">${['XS','S','M','L','XL'].map(s=>{const x=ST.bot===0&&sold.includes(s);return `<button data-bs="${s}" class="${x?'x':''} ${ST.bs===s?'on':''}">${s}</button>`}).join('')}</div>`;ok=ST.bot!==null&&ST.bs}
- if(ST.step===3){body=`<h5>Tu bikini ${ST.print}</h5><div class="sum"><div class="li"><img src="${W(P[TOPS[ST.top][2]])}" alt=""><div>Top ${TOPS[ST.top][0].toLowerCase()}<br><small>Talla ${ST.ts}</small></div></div><div class="li"><img src="${W(P[BOTS[ST.bot][2]])}" alt=""><div>Bottom ${BOTS[ST.bot][0].toLowerCase()}<br><small>Talla ${ST.bs}</small></div></div></div>`;ok=true}
- const lab=['Siguiente','Siguiente','Ver mi bikini','Agregar · S/ '+price][ST.step];
- document.getElementById('stepper').innerHTML=`<div class="stp"><div class="top"><span class="logo">TIGRILO</span><span>${ST.step>0?'<button data-back>← Atrás</button>':'Arma tu bikini'}</span></div><div class="dotsb">${[0,1,2,3].map(i=>`<i class="${i<=ST.step?'on':''}"></i>`).join('')}</div><div class="body">${body}</div><div class="foot"><div><small>${ST.step+1} de 4</small><b>S/ ${price}</b></div><button data-next ${ok?'':'disabled'}>${lab}</button></div></div>`;
-}
-document.getElementById('stepper').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.sp){ST.print=d.sp;ST.top=ST.ts=ST.bot=ST.bs=null}
- if(d.st!==undefined)ST.top=+d.st;if(d.ts)ST.ts=d.ts;if(d.sb!==undefined){ST.bot=+d.sb;ST.bs=null}
- if(d.bs&&!b.classList.contains('x'))ST.bs=d.bs;
- if(b.hasAttribute('data-back'))ST.step--;
- if(b.hasAttribute('data-next')){if(ST.step===3){b.textContent='Agregado';setTimeout(()=>{Object.assign(ST,{step:0,top:null,ts:null,bot:null,bs:null});stepper()},1400);return}ST.step++}
- stepper()});
-stepper();
-
-const LOOK={t:{n:'Top triángulo Kai Kené',p:185,img:'KAI_BIKINI_FRONT.jpg'},b:{n:'Bottom amarrable Kai Kené',p:185,img:'2._PERU_2025_0196.jpg'}};
-let lk=null,lsz=null;
-function stl(){
- const it=lk?LOOK[lk]:null;
- document.getElementById('stl').innerHTML=`<div class="stl"><img src="${W('2._PERU_2025_0177.jpg')}" alt="Look Kai Kené"><span class="tagline">Compra el look · Kai Kené</span>
- <button class="hot" style="left:52%;top:40%" data-h="t" aria-label="Ver top">+</button><button class="hot" style="left:55%;top:70%" data-h="b" aria-label="Ver bottom">+</button>
- <div class="sheet ${it?'on':''}">${it?`<div class="grab"></div><div class="row"><img src="${W(it.img)}" alt=""><div><h6>${it.n}</h6>S/ ${it.p} · reversible</div><button data-close style="margin-left:auto;font-size:18px" aria-label="Cerrar">×</button></div><div class="sz">${['XS','S','M','L','XL'].map(s=>`<button data-z="${s}" class="${lsz===s?'on':''}">${s}</button>`).join('')}</div><button class="add" data-addl>${lsz?'Agregar talla '+lsz:'Elige tu talla'}</button>`:''}</div></div>`;
-}
-document.getElementById('stl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.h){lk=b.dataset.h;lsz=null}if(b.dataset.z)lsz=b.dataset.z;if(b.hasAttribute('data-close'))lk=null;
- if(b.hasAttribute('data-addl')&&lsz){b.textContent='Agregado';setTimeout(()=>{lk=null;stl()},1200);return}
- stl()});
-stl();
-
-const G=[['Accesos y materiales',0,1,'you'],['Revisión de la tienda y pagos',1,1.5,''],['Limpieza del catálogo',1,2,''],['Diseño final y aprobación',1.3,2,''],['Construcción de la tienda',2,3.5,''],['Mercados y pagos',2.4,3.3,'risk'],['Textos y medición',3,3.6,''],['Pruebas y lanzamiento',3.5,4,'']];
-let gh='<div class="h"></div>'+['Antes de empezar','Semana 1','Semana 2','Semana 3'].map(w=>`<div class="h">${w}</div>`).join('');
-G.forEach(([n,a,b,cls])=>{gh+=`<div class="n">${n}</div>`;for(let w=0;w<4;w++){let bar='';if(w===Math.floor(a)){bar=`<div class="b ${cls}" style="left:${(a-w)*100}%;width:calc(${(b-a)*100}% + ${Math.floor(b-a-0.001)}px)"></div>`}gh+=`<div class="c">${bar}</div>`}});
-document.getElementById('gantt').innerHTML=gh;
 </script>
