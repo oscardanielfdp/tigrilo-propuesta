@@ -45,15 +45,15 @@
   <div class="alt" data-t="t-ca" data-l="A" data-n="Probador" data-ref="el «Edit your set» de SIR" data-try="Prueba las flechas"></div>
   <div class="alt" data-t="t-cb" data-l="B" data-n="Lámina" data-ref="las láminas de tu atlas" data-try="Toca un estampado y una forma"></div>
   <div class="alt" data-t="t-cc" data-l="C" data-n="Mesa" data-ref="los flat lay de Tropic of C" data-try="Toca un top y un bottom"></div>
-  <div class="alt" data-t="t-cd" data-l="D" data-n="Galería" data-ref="el Arma tu bikini de la propuesta" data-try="Cambia estampado, forma y talla"></div>
+  <div class="alt" data-t="t-cd" data-l="D" data-n="Galería" data-ref="el Arma tu bikini de la propuesta" data-try="Mezcla estampados arriba y abajo"></div>
 </section>
 
 <section class="sec" id="s3">
   <header class="sh"><span class="n">03</span><h2>Ficha de producto</h2><p>La página de cada pieza.</p><div class="bd-tabs"></div></header>
-  <div class="alt" data-t="t-pa" data-l="A" data-n="Estudio" data-ref="Rat &amp; Boa y SIR" data-try="Abre la guía de tallas"></div>
-  <div class="alt" data-t="t-pb" data-l="B" data-n="Atlas" data-ref="tu diario de campo" data-try="Toca las fotos pequeñas"></div>
-  <div class="alt" data-t="t-pc" data-l="C" data-n="Costa" data-ref="Monday" data-try="Desliza las fotos"></div>
-  <div class="alt" data-t="t-pd" data-l="D" data-n="Galería" data-ref="la ficha de la propuesta" data-try="Abre los desplegables"></div>
+  <div class="alt" data-t="t-pa" data-l="A" data-n="Estudio" data-ref="Rat &amp; Boa y SIR" data-try="Cambia el estampado"></div>
+  <div class="alt" data-t="t-pb" data-l="B" data-n="Atlas" data-ref="tu diario de campo" data-try="Cambia el estampado"></div>
+  <div class="alt" data-t="t-pc" data-l="C" data-n="Costa" data-ref="Monday" data-try="Cambia el estampado"></div>
+  <div class="alt" data-t="t-pd" data-l="D" data-n="Galería" data-ref="la ficha de la propuesta" data-try="Cambia el estampado"></div>
 </section>
 
 <section class="sec" id="s4">
@@ -118,7 +118,6 @@
       <figure class="f1"><img src="img/photos/andi-crouch.jpg" alt=""><figcaption><b>Fig. 1</b>Andi</figcaption></figure>
       <figure class="f2"><img src="img/photos/andi-couple.jpg" alt=""><figcaption><b>Fig. 2</b>Agua Dulce · 2024</figcaption></figure>
       <span class="hb-num">III</span>
-      <div class="hb-note">celebrando nuestras raíces<svg viewBox="0 0 60 40" fill="none" stroke="#8a3b2a" stroke-width="1.6"><path d="M4 6c14 2 30 10 40 26"/><path d="m38 30 6 3 1-7"/></svg></div>
     </div>
   </section>
   <section class="hb-atlas"><span class="mono" style="color:#6d5b45">El atlas · 2022 a 2027</span>
@@ -201,30 +200,30 @@
 </div></template>
 
 <!-- 03 A -->
-<template id="t-pa"><div class="page pa">
+<template id="t-pa"><div class="page pa" data-pp="triangulo" data-p0="marini">
   <div class="navslot" data-v="a" data-count="0"></div>
   <div class="crumb">Bikinis · Tops · Agua Dulce</div>
   <div class="pa-wrap">
     <div class="pa-gal">
-      <div class="fl"><img src="img/products/marini-triangulo.webp" alt=""></div>
-      <div><img src="img/photos/marini-couple.jpg" alt="" style="object-position:62% 30%"></div>
-      <div><img src="img/photos/marini-chair.jpg" alt="" style="object-position:50% 40%"></div>
+      <div class="fl"><img data-c="triangulo" src="img/products/marini-triangulo.webp" alt=""></div>
+      <div><img data-f="0" src="img/photos/marini-couple.jpg" alt=""></div>
+      <div><img data-f="1" src="img/photos/marini-chair.jpg" alt=""></div>
       <div class="ph-slot"><span>Espalda del top</span><small>Va en el shooting del 10</small></div>
     </div>
     <div class="pa-buy">
       <span class="cl">Agua Dulce · 2024</span>
-      <h1>Sostén triángulo Marini</h1>
+      <h1 data-tx="Sostén triángulo {P}">Sostén triángulo Marini</h1>
       <div class="pr">S/ 185</div>
-      <div class="pa-h"><span>Estampado · Marini</span></div>
-      <div class="swg"><i style="background-image:url(img/products/andi-sleek.webp)"></i><i class="on" style="background-image:url(img/products/marini-sleek.webp)"></i><i style="background-image:url(img/products/lola-sleek.webp)"></i><i style="background-image:url(img/products/inti-sleek.webp)"></i><i style="background-image:url(img/products/carusha-sleek.webp)"></i></div>
+      <div class="pa-h"><span data-tx="Estampado · {P}">Estampado · Marini</span></div>
+      <div class="swg psw"></div>
       <div class="pa-h"><span>Talla</span><a data-open="pa-panel">Guía de tallas</a></div>
       <div class="szg"><button class="sz">XS</button><button class="sz on">S</button><button class="sz">M</button><button class="sz out">L</button><button class="sz">XL</button></div>
       <button class="btn-a">Agregar a la bolsa</button>
       <div class="pa-ship"><span>Envío gratis en Lima</span><span>La modelo usa S</span></div>
       <div class="pa-set"><h4>Completa el set</h4><div class="row">
-        <div><img src="img/products/marini-clasico.webp" alt=""><span>Clásico</span></div><div><img src="img/products/marini-sleek.webp" alt=""><span>Sleek</span></div><div><img src="img/products/marini-recogido.webp" alt=""><span>Recogido</span></div><div><img src="img/products/marini-amarrable.webp" alt=""><span>Amarrable</span></div></div></div>
+        <div><img data-c="clasico" src="img/products/marini-clasico.webp" alt=""><span>Clásico</span></div><div><img data-c="sleek" src="img/products/marini-sleek.webp" alt=""><span>Sleek</span></div><div><img data-c="recogido" src="img/products/marini-recogido.webp" alt=""><span>Recogido</span></div><div><img data-c="amarrable" src="img/products/marini-amarrable.webp" alt=""><span>Amarrable</span></div></div></div>
       <div class="acc">
-        <details open><summary>Detalles</summary><p>Inspirado en la biodiversidad marina del Perú y técnicas de teñido shibori.</p></details>
+        <details open><summary>Detalles</summary><p data-desc>Inspirado en la biodiversidad marina del Perú y técnicas de teñido shibori.</p></details>
         <details><summary>Tela y composición</summary><p>Hecho con botellas recicladas y confeccionado por mujeres en Perú.</p></details>
         <details><summary>Cuidado</summary><p>Lavar a mano en agua fría. Secar a la sombra.</p></details>
         <details><summary>Envíos y cambios</summary><p>Envíos a todo el Perú. Gratis en Lima.</p></details>
@@ -243,22 +242,23 @@
 </aside></template>
 
 <!-- 03 B -->
-<template id="t-pb"><div class="page pb">
+<template id="t-pb"><div class="page pb" data-pp="triangulo" data-p0="carusha">
   <div class="navslot" data-v="b"></div>
   <div class="pb-wrap">
     <div data-main=".pb-main img">
-      <figure class="pb-main"><img src="img/photos/carusha-couple.jpg" alt=""><figcaption><span>Nº 0135 · Carusha</span><span>Agua Dulce · 2024</span></figcaption></figure>
-      <div class="thumbs"><img class="on" src="img/photos/carusha-couple.jpg" alt=""><img class="fl" src="img/products/carusha-triangulo.webp" alt=""><img src="img/photos/art-jovita.jpg" alt=""><span class="ph-thumb">Espalda<br>en el shooting</span></div>
+      <figure class="pb-main"><img data-f="0" src="img/photos/carusha-couple.jpg" alt=""><figcaption><span data-tx="Nº 0135 · {P}">Nº 0135 · Carusha</span><span>Agua Dulce · 2024</span></figcaption></figure>
+      <div class="thumbs"><img class="on" data-f="0" src="img/photos/carusha-couple.jpg" alt=""><img class="fl" data-c="triangulo" src="img/products/carusha-triangulo.webp" alt=""><img data-f="1" src="img/photos/carusha-flat.jpg" alt=""><img data-only="carusha" src="img/photos/art-jovita.jpg" alt=""><span class="ph-thumb">Espalda<br>en el shooting</span></div>
     </div>
     <div class="pb-info">
       <span class="mono">Espécimen Nº 0135 · Lámina III · Agua Dulce</span>
-      <h1>Triángulo Carusha</h1>
-      <p class="it">Celebrando el Kené Shipibo</p>
+      <h1 data-tx="Triángulo {P}">Triángulo Carusha</h1>
+      <p class="it" data-tx="{N}">Kené Shipibo con Jovita Maynas</p>
+      <div class="swg psw pb-sw"></div>
       <div class="pr">S/ 185</div>
       <div class="szg"><button class="sz">XS</button><button class="sz on">S</button><button class="sz out">M</button><button class="sz">L</button><button class="sz">XL</button></div>
       <div class="pb-meters"><span>Sujeción</span><span class="mt"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span>Cobertura</span><span class="mt"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
       <a class="btn-b">Agregar a la bolsa</a>
-      <div class="pb-story"><span class="tape"></span><img src="img/photos/ink.jpg" alt=""><div><h4>Historia de esta pieza</h4><p>Estampado Kené Shipibo diseñado por Jovita Maynas. Pucallpa, Perú.</p>
+      <div class="pb-story" data-only="carusha"><span class="tape"></span><img src="img/photos/ink.jpg" alt=""><div><h4>Historia de esta pieza</h4><p>Estampado Kené Shipibo diseñado por Jovita Maynas. Pucallpa, Perú.</p>
         <dl><dt>Diseño</dt><dd>Jovita Maynas · Pucallpa</dd><dt>Confección</dt><dd>Lima, Perú</dd><dt>Tela</dt><dd>Botellas recicladas</dd></dl></div></div>
       <div class="pb-std">
         <div><svg viewBox="0 0 32 32" fill="none" stroke-width="1.3"><path d="M16 4c6 5 9 10 9 15a9 9 0 0 1-18 0c0-5 3-10 9-15Z"/><path d="M16 12v16"/></svg>Hecho en Perú</div>
@@ -270,19 +270,20 @@
 </div></template>
 
 <!-- 03 C -->
-<template id="t-pc"><div class="page pc dark">
+<template id="t-pc"><div class="page pc dark" data-pp="sosten" data-p0="andi">
   <div class="navslot" data-v="c"></div>
   <div class="pc-strip">
-    <figure><img src="img/photos/andi-kayak-2.jpg" alt=""><span class="tagx">La modelo usa S</span></figure>
-    <div class="fl"><img src="img/products/andi-sosten.webp" alt=""></div>
-    <figure><img src="img/photos/hero-andi-kayak.jpg" alt=""></figure>
-    <figure><img src="img/photos/andi-couple.jpg" alt=""></figure>
-    <figure><img src="img/photos/andi-crouch.jpg" alt=""></figure>
+    <figure><img data-f="0" src="img/photos/andi-kayak-2.jpg" alt=""><span class="tagx">La modelo usa S</span></figure>
+    <div class="fl"><img data-c="sosten" src="img/products/andi-sosten.webp" alt=""></div>
+    <figure><img data-f="1" src="img/photos/hero-andi-kayak.jpg" alt=""></figure>
+    <figure><img data-f="3" src="img/photos/andi-couple.jpg" alt=""></figure>
+    <figure><img data-f="2" src="img/photos/andi-crouch.jpg" alt=""></figure>
   </div>
   <div class="pc-body">
     <div>
-      <h1>Andi</h1>
-      <p class="sub">Sostén · Celebrando nuestras raíces</p>
+      <h1 data-tx="{P}">Andi</h1>
+      <p class="sub" data-tx="Sostén · {N}">Sostén · Celebrando nuestras raíces</p>
+      <div class="swg psw pc-sw"></div>
       <div class="pr">S/ 195</div>
       <div class="szg"><button class="sz">XS</button><button class="sz on">S</button><button class="sz">M</button><button class="sz">L</button><button class="sz out">XL</button></div>
       <button class="btn-c">Agregar · S/ 195</button>
@@ -290,10 +291,10 @@
     </div>
     <div class="pc-fit">
       <h4>Así le queda</h4>
-      <div class="m"><img src="img/photos/andi-kayak-2.jpg" alt=""><div><b>Modelo · 1,70 m</b><br>Usa talla S en top y bottom</div></div>
+      <div class="m"><img data-f="0" src="img/photos/andi-kayak-2.jpg" alt=""><div><b>Modelo · 1,70 m</b><br>Usa talla S en top y bottom</div></div>
       <div class="pc-scale"><i></i></div><div class="pc-sl"><span>Ajustado</span><span>Fiel a la talla</span><span>Holgado</span></div>
       <div class="pc-combo"><h5>Combínalo con</h5><div class="row">
-        <div><img src="img/products/andi-amarrable.webp" alt="">Amarrable · S/ 165</div><div><img src="img/products/andi-sleek.webp" alt="">Sleek · S/ 185</div><div><img src="img/products/short-andi.webp" alt="">Short para él</div></div></div>
+        <div><img data-c="amarrable" src="img/products/andi-amarrable.webp" alt="">Amarrable · S/ 165</div><div><img data-c="sleek" src="img/products/andi-sleek.webp" alt="">Sleek · S/ 185</div><div><img data-c="short" src="img/products/short-andi.webp" alt="">Short para él</div></div></div>
     </div>
   </div>
 </div></template>
@@ -464,7 +465,7 @@
     <div class="cd-info">
       <span class="gcrumb">Arma tu bikini</span>
       <h1 class="cd-name"></h1><p class="cd-sub"></p>
-      <span class="gcap">Estampado</span><div class="cd-sw"></div>
+      <span class="gcap">El mismo estampado en las dos piezas</span><div class="cd-sw"></div>
       <div class="cd-blk" data-k="t"></div>
       <div class="cd-blk" data-k="b"></div>
       <label class="cd-only"><input type="checkbox"> Solo quiero el top</label>
@@ -475,23 +476,23 @@
 </div></template>
 
 <!-- 03 D -->
-<template id="t-pd"><div class="page gd">
+<template id="t-pd"><div class="page gd" data-pp="sosten" data-p0="andi">
   <div class="navslot" data-v="d"></div>
   <div class="pd-wrap">
     <div class="pd-gal">
-      <div class="big"><img src="img/photos/andi-kayak-2.jpg" alt=""></div>
-      <div><img src="img/photos/hero-andi-kayak.jpg" alt=""></div>
-      <div class="fl"><img src="img/products/andi-sosten.webp" alt=""></div>
-      <div><img src="img/photos/andi-crouch.jpg" alt=""></div>
+      <div class="big"><img data-f="0" src="img/photos/andi-kayak-2.jpg" alt=""></div>
+      <div><img data-f="1" src="img/photos/hero-andi-kayak.jpg" alt=""></div>
+      <div class="fl"><img data-c="sosten" src="img/products/andi-sosten.webp" alt=""></div>
+      <div><img data-f="2" src="img/photos/andi-crouch.jpg" alt=""></div>
       <div class="ph-slot"><span>Espalda del top</span><small>Va en el shooting del 10</small></div>
     </div>
     <div class="pd-info">
       <span class="gcrumb">Bikinis / Agua Dulce</span>
-      <h1>Andi</h1>
-      <p class="sub">Sostén · Celebrando nuestras raíces</p>
+      <h1 data-tx="{P}">Andi</h1>
+      <p class="sub" data-tx="Sostén · {N}">Sostén · Celebrando nuestras raíces</p>
       <div class="pr">S/ 195</div>
-      <span class="gcap">Estampado · Andi</span>
-      <div class="swg gsw"><i class="on" style="background-image:url(img/products/andi-sleek.webp)"></i><i style="background-image:url(img/products/marini-sleek.webp)"></i><i style="background-image:url(img/products/lola-sleek.webp)"></i><i style="background-image:url(img/products/inti-sleek.webp)"></i><i style="background-image:url(img/products/carusha-sleek.webp)"></i></div>
+      <span class="gcap" data-tx="Estampado · {P}">Estampado · Andi</span>
+      <div class="swg gsw psw"></div>
       <span class="gcap">Talla</span>
       <div class="szg"><button class="sz">XS</button><button class="sz on">S</button><button class="sz">M</button><button class="sz">L</button><button class="sz out">XL</button></div>
       <button class="btn-d full">Agregar al carrito</button>
@@ -499,7 +500,7 @@
       <div class="gacc">
         <details><summary>Materiales y cuidado</summary><p>Hecho con botellas recicladas. Lavar a mano en agua fría y secar a la sombra.</p></details>
         <details><summary>Ajuste y medidas de la modelo</summary><p>La modelo usa talla S.</p></details>
-        <details><summary>Historia del estampado</summary><p>Andi · Celebrando nuestras raíces. Colección Agua Dulce, un homenaje al folklore y color peruano.</p></details>
+        <details><summary>Historia del estampado</summary><p data-desc>Andi · Celebrando nuestras raíces. Colección Agua Dulce, un homenaje al folklore y color peruano.</p></details>
         <details><summary>Envíos y cambios</summary><p>Envíos a todo el Perú. Gratis en Lima.</p></details>
       </div>
     </div>

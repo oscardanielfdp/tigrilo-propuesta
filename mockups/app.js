@@ -11,6 +11,15 @@ const PRINTS = {
   carusha: { name: 'Carusha', hex: '#2fa3a0', plate: '#cde7e3', model: 'carusha-couple',  note: 'Kené Shipibo con Jovita Maynas' }
 };
 const ORDER = ['andi', 'marini', 'lola', 'inti', 'carusha'];
+const PHOTOS = { andi: ['andi-kayak-2', 'hero-andi-kayak', 'andi-crouch', 'andi-couple'], marini: ['marini-couple', 'marini-chair'], lola: ['lola-couple'], inti: ['inti-umbrella'], carusha: ['carusha-couple', 'carusha-flat'] };
+const SHORTS = ['andi', 'carusha', 'inti'];
+const DESC = {
+  andi: 'Celebrando nuestras raíces. Colección Agua Dulce, un homenaje al folklore y color peruano.',
+  marini: 'Inspirado en la biodiversidad marina del Perú y técnicas de teñido shibori.',
+  lola: 'Colección Agua Dulce, un homenaje al folklore y color peruano.',
+  inti: 'Colección Agua Dulce, un homenaje al folklore y color peruano.',
+  carusha: 'Estampado Kené Shipibo diseñado por Jovita Maynas. Pucallpa, Perú.'
+};
 
 const SHAPES = {
   triangulo: { n: 'Triángulo', kind: 'top', price: 185, a: 2, b: 2, d: 'Tiras regulables y copa removible' },
@@ -204,33 +213,69 @@ function colsC(root) {
 
 /* ---------- Combinator D: la ficha de la propuesta ---------- */
 function combD(root) {
-  const st = { p: 'andi', ts: 'sosten', bs: 'amarrable', size: { t: 'S', b: 'M' }, only: false };
-  const fix = () => { if (!STOCK[st.p].includes(st.ts)) st.ts = STOCK[st.p].find(s => SHAPES[s].kind === 'top'); if (!STOCK[st.p].includes(st.bs)) st.bs = STOCK[st.p].find(s => SHAPES[s].kind === 'bot'); };
+  const st = { tp: 'andi', bp: 'andi', ts: 'sosten', bs: 'amarrable', size: { t: 'S', b: 'M' }, only: false };
+  const fix = () => {
+    if (!STOCK[st.tp].includes(st.ts)) st.ts = STOCK[st.tp].find(s => SHAPES[s].kind === 'top');
+    if (!STOCK[st.bp].includes(st.bs)) st.bs = STOCK[st.bp].find(s => SHAPES[s].kind === 'bot');
+  };
+  const sws = (cur, k) => ORDER.map(p => `<button class="${p === cur ? 'on' : ''}" data-p="${p}"${k ? ` data-k="${k}"` : ''} title="${PRINTS[p].name}" style="background-image:url(${P(p + '-sleek')})"></button>`).join('');
   function blk(k) {
-    const sh = k === 't' ? st.ts : st.bs, id = st.p + '-' + sh, so = soldOut(id), kind = k === 't' ? 'top' : 'bot';
-    return `<div class="hd"><img src="${P(id)}" alt=""><div><small>${k === 't' ? '1 · Top' : '2 · Bottom'}</small><b>${SHAPES[sh].n} ${PRINTS[st.p].name}</b></div><span>${soles(SHAPES[sh].price)}</span></div>
-      <div class="pills">${STOCK[st.p].filter(s => SHAPES[s].kind === kind).map(s => `<button class="${s === sh ? 'on' : ''}" data-k="${k}" data-s="${s}">${SHAPES[s].n}</button>`).join('')}</div>
+    const pp = k === 't' ? st.tp : st.bp, sh = k === 't' ? st.ts : st.bs, id = pp + '-' + sh, so = soldOut(id), kind = k === 't' ? 'top' : 'bot';
+    return `<div class="hd"><img src="${P(id)}" alt=""><div><small>${k === 't' ? '1 · Top' : '2 · Bottom'}</small><b>${SHAPES[sh].n} ${PRINTS[pp].name}</b></div><span>${soles(SHAPES[sh].price)}</span></div>
+      <div class="bsw">${sws(pp, k)}</div>
+      <div class="pills">${STOCK[pp].filter(s => SHAPES[s].kind === kind).map(s => `<button class="${s === sh ? 'on' : ''}" data-k="${k}" data-s="${s}">${SHAPES[s].n}</button>`).join('')}</div>
       <div class="szs">${SIZES.map(z => `<button class="sz ${st.size[k] === z ? 'on' : ''} ${so === z ? 'out' : ''}" data-k="${k}" data-z="${z}">${z}</button>`).join('')}</div>`;
   }
   function draw() {
     fix();
-    const T = SHAPES[st.ts], B = SHAPES[st.bs], pr = PRINTS[st.p];
-    root.querySelector('.cd-name').textContent = pr.name;
-    root.querySelector('.cd-sub').textContent = pr.note;
-    root.querySelector('.cd-sw').innerHTML = ORDER.map(p => `<button class="${p === st.p ? 'on' : ''}" data-p="${p}" title="${PRINTS[p].name}" style="background-image:url(${P(p + '-sleek')})"></button>`).join('');
-    root.querySelector('.cd-stack').innerHTML = `<img src="${P(st.p + '-' + st.ts)}" alt=""><img class="${st.only ? 'off' : ''}" src="${P(st.p + '-' + st.bs)}" alt="">`;
-    root.querySelector('.cd-model').innerHTML = `<img src="${F(pr.model)}" alt=""><span>En modelo</span>`;
+    const T = SHAPES[st.ts], B = SHAPES[st.bs], same = st.tp === st.bp || st.only;
+    root.querySelector('.cd-name').textContent = same ? PRINTS[st.tp].name : PRINTS[st.tp].name + ' + ' + PRINTS[st.bp].name;
+    root.querySelector('.cd-sub').textContent = same ? PRINTS[st.tp].note : 'Mix & match';
+    root.querySelector('.cd-sw').innerHTML = sws(st.tp === st.bp ? st.tp : '', '');
+    root.querySelector('.cd-stack').innerHTML = `<img src="${P(st.tp + '-' + st.ts)}" alt=""><img class="${st.only ? 'off' : ''}" src="${P(st.bp + '-' + st.bs)}" alt="">`;
+    root.querySelector('.cd-model').innerHTML = `<img src="${F(PRINTS[st.tp].model)}" alt=""><span>En modelo</span>`;
     root.querySelector('[data-k="t"].cd-blk').innerHTML = blk('t');
     const b = root.querySelector('[data-k="b"].cd-blk'); b.innerHTML = blk('b'); b.classList.toggle('off', st.only);
     const tot = T.price + (st.only ? 0 : B.price);
     root.querySelector('.cd-tot').innerHTML = `<span>Total (${st.only ? '1 pieza' : '2 piezas'})</span><b>${soles(tot)}</b>`;
   }
   root.addEventListener('click', e => {
-    const sw = e.target.closest('.cd-sw button'); if (sw) { st.p = sw.dataset.p; return draw(); }
+    const sw = e.target.closest('.cd-sw button'); if (sw) { st.tp = st.bp = sw.dataset.p; return draw(); }
+    const bs = e.target.closest('.bsw button'); if (bs) { st[bs.dataset.k === 't' ? 'tp' : 'bp'] = bs.dataset.p; return draw(); }
     const pl = e.target.closest('.pills button'); if (pl) { st[pl.dataset.k === 't' ? 'ts' : 'bs'] = pl.dataset.s; return draw(); }
     const z = e.target.closest('.szs .sz'); if (z && !z.classList.contains('out')) { st.size[z.dataset.k] = z.dataset.z; return draw(); }
   });
   root.querySelector('.cd-only input').addEventListener('change', e => { st.only = e.target.checked; draw(); });
+  draw();
+}
+
+/* Product pages: pick a print, the photos and cutouts follow */
+function prodSwitch(root) {
+  const shape = root.dataset.pp; let p = root.dataset.p0;
+  function draw() {
+    const pr = PRINTS[p];
+    root.querySelectorAll('.psw').forEach(w => { w.innerHTML = ORDER.map(q => { const ok = STOCK[q].includes(shape); return `<i class="${q === p ? 'on' : ''} ${ok ? '' : 'out'}" data-p="${q}" title="${PRINTS[q].name}${ok ? '' : ' · no viene en esta forma'}" style="background-image:url(${P(q + '-sleek')})"></i>`; }).join(''); });
+    root.querySelectorAll('[data-tx]').forEach(e => { e.textContent = e.dataset.tx.replace('{P}', pr.name).replace('{N}', pr.note); });
+    root.querySelectorAll('[data-desc]').forEach(e => { e.textContent = DESC[p]; });
+    root.querySelectorAll('[data-f]').forEach(img => {
+      const f = PHOTOS[p][+img.dataset.f];
+      if (img.closest('.thumbs')) { img.style.display = f ? '' : 'none'; if (f) img.src = F(f); return; }
+      const box = img.closest('figure') || img.parentElement;
+      box.classList.toggle('nofoto', !f); if (f) img.src = F(f);
+    });
+    root.querySelectorAll('[data-c]').forEach(img => {
+      const s = img.dataset.c, ok = s === 'short' ? SHORTS.includes(p) : STOCK[p].includes(s);
+      (img.closest('.fl') || img.parentElement).style.display = ok ? '' : 'none';
+      if (ok) img.src = P(s === 'short' ? 'short-' + p : p + '-' + s);
+    });
+    root.querySelectorAll('[data-only]').forEach(e => { e.style.display = e.dataset.only === p ? '' : 'none'; });
+    root.querySelectorAll('.thumbs img').forEach((t, i) => t.classList.toggle('on', i === 0));
+  }
+  root.addEventListener('click', e => {
+    const i = e.target.closest('.psw i'); if (!i) return;
+    e.stopPropagation(); if (i.classList.contains('out')) return;
+    p = i.dataset.p; draw();
+  });
   draw();
 }
 
@@ -250,6 +295,7 @@ function render(alt) {
     const c = scr.querySelector('[data-comb]');
     if (c) ({ a: combA, b: combB, c: combC, d: combD })[c.dataset.comb](c);
     const lc = scr.querySelector('.lc'); if (lc) colsC(lc);
+    const pp = scr.querySelector('[data-pp]'); if (pp) prodSwitch(pp);
   });
 }
 function show(sec, L) {

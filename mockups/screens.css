@@ -829,3 +829,19 @@
 
 .lc-panel .lc-y{margin:26px 0 14px}
 @container (max-width:600px){.lc-panel .lc-y{margin:20px 0 10px}}
+
+/* Final pass 2026-12-04: print pickers, Atlas mobile logo */
+.nofoto{position:relative;background:#efebe4}
+.nofoto img{visibility:hidden}
+.nofoto::after{content:'Foto por hacer';position:absolute;inset:0;display:grid;place-items:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a857a}
+.swg i.out{opacity:.3;cursor:not-allowed;box-shadow:0 0 0 1px var(--line)}
+.pb-sw{margin:14px 0 2px}.pc-sw{margin:12px 0 4px}.pc-sw i{box-shadow:0 0 0 1px rgba(23,51,40,.25)}
+.cd-blk .bsw{display:flex;gap:8px;margin-bottom:12px}
+.cd-blk .bsw button{width:26px;height:26px;border-radius:50%;background-size:900%;background-position:50% 45%;box-shadow:0 0 0 2px var(--gpaper),0 0 0 3px var(--gline)}
+.cd-blk .bsw button.on{box-shadow:0 0 0 2px var(--gpaper),0 0 0 4px var(--gink)}
+.gd .cd-name{overflow-wrap:anywhere}
+@container (max-width:600px){
+  .nv-b{position:relative}
+  .nv-b .nv-logo{position:absolute;left:50%;transform:translateX(-50%);flex:none}
+  .gd .cd-name{font-size:40px}
+}
