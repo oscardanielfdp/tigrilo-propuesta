@@ -42,7 +42,8 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 .meta .ref{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#8a857a;line-height:1.7}
 .meta .try{display:inline-block;margin-top:10px;font-size:12.5px;background:#1c1c1a;color:#fff;border-radius:20px;padding:5px 12px}
 
-.desk{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 0 #e2ded5,0 30px 60px -30px rgba(40,30,10,.35)}
+.alt>*{min-width:0}
+.desk{width:100%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 0 #e2ded5,0 30px 60px -30px rgba(40,30,10,.35)}
 .bar{height:32px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#ebe9e4;border-bottom:1px solid #e0ddd6}
 .bar i{width:10px;height:10px;border-radius:50%;background:#d5d1c8}
 .bar span{margin:0 auto;font-size:11px;color:#8a857a;background:#f7f6f3;border-radius:6px;padding:3px 60px}
@@ -70,5 +71,7 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   .cover,.sec,.end,.note{padding-left:18px;padding-right:18px}
   .sec-h .n{font-size:54px}
   .alt{grid-template-columns:1fr}
+  .meta{display:block}.meta .L{font-size:56px}
+  .alt>div:nth-child(2){order:3}
   .mob{width:min(300px,82vw);margin:0 auto}
 }
