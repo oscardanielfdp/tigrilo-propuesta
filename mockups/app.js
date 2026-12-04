@@ -4,9 +4,9 @@ const P = n => IMG + 'products/' + n + '.webp';
 const F = n => IMG + 'photos/' + n + '.jpg';
 
 const PRINTS = {
-  andi:    { name: 'Andi',    hex: '#e2685c', plate: '#f4d9cf', model: 'hero-andi-kayak', note: 'Zigzag andino' },
+  andi:    { name: 'Andi',    hex: '#e2685c', plate: '#f4d9cf', model: 'hero-andi-kayak', note: 'Celebrando nuestras raíces' },
   marini:  { name: 'Marini',  hex: '#59b9bd', plate: '#d3ebe9', model: 'marini-couple',   note: 'Biodiversidad marina y shibori' },
-  lola:    { name: 'Lola',    hex: '#e6594f', plate: '#f6d6d0', model: 'lola-couple',     note: 'Coral de verano' },
+  lola:    { name: 'Lola',    hex: '#e6594f', plate: '#f6d6d0', model: 'lola-couple',     note: 'Coral' },
   inti:    { name: 'Inti',    hex: '#e9a83a', plate: '#f5e3b9', model: 'inti-umbrella',   note: 'Amarillo Inti' },
   carusha: { name: 'Carusha', hex: '#2fa3a0', plate: '#cde7e3', model: 'carusha-couple',  note: 'Kené Shipibo con Jovita Maynas' }
 };
@@ -60,7 +60,9 @@ const NAV = {
     <div class="nv-r"><a class="nv-t">ES · S/</a><span class="nv-t nv-bagt">Bolsa (${count})</span><span class="nv-bag nv-bagi">${IC.bag}</span></div></nav>`,
   c: (count = 0) => `<nav class="nv nv-c"><div class="nv-l"><span class="nv-burger">${IC.menu}</span><a>Tienda</a><a>Colecciones</a><a>Hombre</a></div>
     <div class="nv-logo">TIGRILO<small>SWIM</small></div>
-    <div class="nv-r"><a class="nv-t">Nuestra historia</a><span>${IC.search}</span><span class="nv-bag">${IC.bag}<b>${count}</b></span></div></nav>`
+    <div class="nv-r"><a class="nv-t">Nuestra historia</a><span>${IC.search}</span><span class="nv-bag">${IC.bag}<b>${count}</b></span></div></nav>`,
+  d: (count = 0) => `<div class="nv-ann">Envíos a todo el Perú</div><nav class="nv nv-d"><div class="nv-l"><span class="nv-burger">${IC.menu}</span><div class="nv-logo">TIGRILO</div><a>Estampados</a><a>Bikinis</a><a>Enteros</a><a>Arma tu bikini</a><a>Hombre</a><a>Historia</a></div>
+    <div class="nv-r"><a class="nv-t nv-cur">PE · S/</a><a class="nv-t">Buscar</a><span class="nv-t">Bolsa (${count})</span><span class="nv-bag nv-bagi">${IC.bag}</span></div></nav>`
 };
 
 /* ---------- Combinator A: probador with arrows ---------- */
@@ -150,7 +152,7 @@ function combC(root) {
     const line = (x, k) => x ? `<div class="cc-sel"><img src="${x.img}" alt=""><div><small>${k}</small><b>${SHAPES[x.shape].n} · ${PRINTS[x.print].name}</b><select><option>Talla S</option><option>Talla M</option><option>Talla L</option></select></div><span>${soles(x.price)}</span></div>` : `<div class="cc-sel empty"><small>${k}</small><b>Toca una pieza en la mesa</b></div>`;
     root.querySelector('.cc-panel').innerHTML = `<h4>Tu set</h4>${line(T, 'Top')}${line(B, 'Bottom')}
       <div class="cc-tot"><span>Total</span><b>${soles((T ? T.price : 0) + (B ? B.price : 0))}</b></div>
-      <button class="btn-c">Agregar el set</button><p class="cc-note">Puedes mezclar: elige el top en un estampado y el bottom en otro.</p>`;
+      <button class="btn-c">Agregar el set</button><p class="cc-note">Puedes elegir el top en un estampado y el bottom en otro.</p>`;
   }
   root.addEventListener('click', e => {
     const t = e.target.closest('.cc-tab'); if (t) { st.p = t.dataset.p; return draw(); }
@@ -176,12 +178,12 @@ function bindCommon(scr) {
 
 /* Collections C: timeline slider */
 const COLS = [
-  { n: 'Alma', y: 2022, c: '#4f8580', t: 'Fundación', img: 'ink', d: 'Diseños pintados a mano con tinta natural de caoba, sin trazos de lápiz.' },
-  { n: 'Chicha', y: 2023, c: '#1f2c4c', t: 'Interrupción cultural', img: 'beads', d: 'Selva urbana, música y pigmentos fluorescentes. Colección por documentar este verano.' },
-  { n: 'Agua Dulce', y: 2024, c: '#d9733a', t: 'Luz', img: 'inti-umbrella', d: 'Costa, sierra y selva que se encuentran a través de la luz del sol y el agua.' },
-  { n: 'Risas del Cielo', y: 2025, c: '#c99a2e', t: 'Transformación', img: 'hammock', d: 'Dedicada a sus amigas del alma, tan distintas como las mariposas.' },
-  { n: 'Hoja Nueva', y: 2026, c: '#5b6b38', t: 'Madurez', img: 'amazon-green', d: 'Tigrilo x Hoja Nueva. La prenda que protege lo que la inspira.' },
-  { n: 'Cacao', y: 2027, c: '#6a4330', t: 'Regeneración', img: null, d: 'Próximamente. Escaneos, vainas y color de la tierra.' }
+  { n: 'Alma', y: 2022, c: '#4f8580', t: 'Fundación', img: 'ink', d: 'Pintado a mano con tinta natural de caoba, sin trazos de lápiz.' },
+  { n: 'Chicha', y: 2023, c: '#1f2c4c', t: 'Interrupción cultural', img: 'beads', d: 'Selva urbana, música y color fluorescente.' },
+  { n: 'Agua Dulce', y: 2024, c: '#d9733a', t: 'Luz', img: 'inti-umbrella', d: 'Un homenaje al folklore y color peruano.' },
+  { n: 'Risas del Cielo', y: 2025, c: '#c99a2e', t: 'Transformación', img: 'hammock', d: 'Dedicada a mis amigas del alma, distintas como las mariposas.' },
+  { n: 'Hoja Nueva', y: 2026, c: '#5b6b38', t: 'Madurez', img: 'amazon-green', d: 'Cada traje de baño apoya la rehabilitación de felinos silvestres rescatados del tráfico ilegal.' },
+  { n: 'Cacao', y: 2027, c: '#6a4330', t: 'Regeneración', img: null, d: 'Próximamente.' }
 ];
 function colsC(root) {
   let i = 2;
@@ -200,29 +202,73 @@ function colsC(root) {
   draw();
 }
 
-/* ---------- Build frames ---------- */
-function build() {
-  document.querySelectorAll('.alt').forEach(alt => {
-    const tpl = document.getElementById(alt.dataset.t);
-    const desc = alt.innerHTML, d = alt.dataset;
-    alt.innerHTML = `<div class="meta"><div class="L">${d.l}</div><h3>${d.n}</h3>${desc}<div class="ref">Se inspira en<br>${d.ref}</div>${d.try ? `<span class="try">${d.try}</span>` : ''}</div>
-      <div><p class="lbl">Computadora</p><div class="desk"><div class="bar"><i></i><i></i><i></i><span>tigriloswim.com</span></div><div class="scr"></div></div></div>
-      <div><p class="lbl">Celular</p><div class="mob"><div class="mob-in"><div class="scr"></div></div></div></div>`;
-    const html = tpl.innerHTML.replace(/__X__/g, IC.x).replace(/__L__/g, IC.l).replace(/__R__/g, IC.r).replace(/__CHECK__/g, IC.check);
-    alt.querySelectorAll('.scr').forEach(scr => {
-      scr.innerHTML = html;
-      scr.querySelectorAll('.navslot').forEach(n => { n.outerHTML = NAV[n.dataset.v](+n.dataset.count || 0); });
-      bindCommon(scr);
-      const c = scr.querySelector('[data-comb]');
-      if (c) ({ a: combA, b: combB, c: combC })[c.dataset.comb](c);
-      const lc = scr.querySelector('.lc'); if (lc) colsC(lc);
-    });
+/* ---------- Combinator D: la ficha de la propuesta ---------- */
+function combD(root) {
+  const st = { p: 'andi', ts: 'sosten', bs: 'amarrable', size: { t: 'S', b: 'M' }, only: false };
+  const fix = () => { if (!STOCK[st.p].includes(st.ts)) st.ts = STOCK[st.p].find(s => SHAPES[s].kind === 'top'); if (!STOCK[st.p].includes(st.bs)) st.bs = STOCK[st.p].find(s => SHAPES[s].kind === 'bot'); };
+  function blk(k) {
+    const sh = k === 't' ? st.ts : st.bs, id = st.p + '-' + sh, so = soldOut(id), kind = k === 't' ? 'top' : 'bot';
+    return `<div class="hd"><img src="${P(id)}" alt=""><div><small>${k === 't' ? '1 · Top' : '2 · Bottom'}</small><b>${SHAPES[sh].n} ${PRINTS[st.p].name}</b></div><span>${soles(SHAPES[sh].price)}</span></div>
+      <div class="pills">${STOCK[st.p].filter(s => SHAPES[s].kind === kind).map(s => `<button class="${s === sh ? 'on' : ''}" data-k="${k}" data-s="${s}">${SHAPES[s].n}</button>`).join('')}</div>
+      <div class="szs">${SIZES.map(z => `<button class="sz ${st.size[k] === z ? 'on' : ''} ${so === z ? 'out' : ''}" data-k="${k}" data-z="${z}">${z}</button>`).join('')}</div>`;
+  }
+  function draw() {
+    fix();
+    const T = SHAPES[st.ts], B = SHAPES[st.bs], pr = PRINTS[st.p];
+    root.querySelector('.cd-name').textContent = pr.name;
+    root.querySelector('.cd-sub').textContent = pr.note;
+    root.querySelector('.cd-sw').innerHTML = ORDER.map(p => `<button class="${p === st.p ? 'on' : ''}" data-p="${p}" title="${PRINTS[p].name}" style="background-image:url(${P(p + '-sleek')})"></button>`).join('');
+    root.querySelector('.cd-stack').innerHTML = `<img src="${P(st.p + '-' + st.ts)}" alt=""><img class="${st.only ? 'off' : ''}" src="${P(st.p + '-' + st.bs)}" alt="">`;
+    root.querySelector('.cd-model').innerHTML = `<img src="${F(pr.model)}" alt=""><span>En modelo</span>`;
+    root.querySelector('[data-k="t"].cd-blk').innerHTML = blk('t');
+    const b = root.querySelector('[data-k="b"].cd-blk'); b.innerHTML = blk('b'); b.classList.toggle('off', st.only);
+    const tot = T.price + (st.only ? 0 : B.price);
+    root.querySelector('.cd-tot').innerHTML = `<span>Total (${st.only ? '1 pieza' : '2 piezas'})</span><b>${soles(tot)}</b>`;
+  }
+  root.addEventListener('click', e => {
+    const sw = e.target.closest('.cd-sw button'); if (sw) { st.p = sw.dataset.p; return draw(); }
+    const pl = e.target.closest('.pills button'); if (pl) { st[pl.dataset.k === 't' ? 'ts' : 'bs'] = pl.dataset.s; return draw(); }
+    const z = e.target.closest('.szs .sz'); if (z && !z.classList.contains('out')) { st.size[z.dataset.k] = z.dataset.z; return draw(); }
   });
+  root.querySelector('.cd-only input').addEventListener('change', e => { st.only = e.target.checked; draw(); });
+  draw();
+}
+
+/* ---------- Build: one alternative per section, built the first time it is shown ---------- */
+function render(alt) {
+  if (alt.dataset.built) return;
+  alt.dataset.built = 1;
+  const d = alt.dataset, tpl = document.getElementById(d.t);
+  alt.innerHTML = `<div class="cap"><span><b>${d.l} · ${d.n}.</b> Inspiración: ${d.ref}.</span>${d.try ? `<span class="try">${d.try}</span>` : ''}</div>
+    <div class="stage"><div><div class="desk"><div class="bar"><i></i><i></i><i></i><span>tigriloswim.com</span></div><div class="scr"></div></div></div>
+    <div class="ph"><div class="mob"><div class="mob-in"><div class="scr"></div></div></div></div></div>`;
+  const html = tpl.innerHTML.replace(/__X__/g, IC.x).replace(/__L__/g, IC.l).replace(/__R__/g, IC.r).replace(/__CHECK__/g, IC.check);
+  alt.querySelectorAll('.scr').forEach(scr => {
+    scr.innerHTML = html;
+    scr.querySelectorAll('.navslot').forEach(n => { n.outerHTML = NAV[n.dataset.v](+n.dataset.count || 0); });
+    bindCommon(scr);
+    const c = scr.querySelector('[data-comb]');
+    if (c) ({ a: combA, b: combB, c: combC, d: combD })[c.dataset.comb](c);
+    const lc = scr.querySelector('.lc'); if (lc) colsC(lc);
+  });
+}
+function show(sec, L) {
+  sec.querySelectorAll('.alt').forEach(a => { const on = a.dataset.l === L; if (on) render(a); a.classList.toggle('on', on); });
+  sec.querySelectorAll('.bd-tabs button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
   fit();
 }
+function build() {
+  document.querySelectorAll('.sec').forEach(sec => {
+    const alts = [...sec.querySelectorAll('.alt')];
+    sec.querySelector('.bd-tabs').innerHTML = alts.map(a => `<button data-l="${a.dataset.l}"><i>${a.dataset.l}</i>${a.dataset.n}</button>`).join('');
+    sec.querySelector('.bd-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(sec, b.dataset.l); });
+    show(sec, 'A');
+  });
+  document.querySelectorAll('[data-all]').forEach(b => b.addEventListener('click', () => document.querySelectorAll('.sec').forEach(sec => show(sec, b.dataset.all))));
+}
 function fit() {
-  document.querySelectorAll('.desk .scr').forEach(s => s.style.zoom = s.parentElement.clientWidth / 1440);
-  document.querySelectorAll('.mob .scr').forEach(s => s.style.zoom = s.parentElement.clientWidth / 390);
+  document.querySelectorAll('.alt.on .desk .scr').forEach(s => s.style.zoom = s.parentElement.clientWidth / 1440);
+  document.querySelectorAll('.alt.on .mob .scr').forEach(s => s.style.zoom = s.parentElement.clientWidth / 390);
 }
 window.addEventListener('resize', fit);
 document.addEventListener('DOMContentLoaded', build);
