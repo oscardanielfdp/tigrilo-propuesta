@@ -1,7 +1,7 @@
 /* Guide: keeps the device frame scaled, mirrors the prototype's notes in the side panel. */
 const $ = s => document.querySelector(s);
 const site = $('#site'), frame = $('#frame'), vp = $('#vp');
-const TITLES = { inicio: 'Inicio', coleccion: 'Colección', estampado: 'Página por estampado', ficha: 'Ficha de producto', carrito: 'Carrito', historia: 'Historia', tiendas: 'Dónde encontrarnos' };
+const TITLES = { inicio: 'Inicio', bikinis: 'Bikinis y colecciones', ficha: 'Ficha del set', carrito: 'Carrito', historia: 'Historia', tiendas: 'Dónde encontrarnos' };
 let dev = 'desk', active = -1;
 
 function fit() {
@@ -21,7 +21,6 @@ addEventListener('resize', fit);
 
 function send(m) { site.contentWindow && site.contentWindow.postMessage(m, '*'); }
 
-$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) send({ t: 'go', route: b.dataset.r }); });
 $('#dev').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; dev = b.dataset.d; [...$('#dev').children].forEach(x => x.classList.toggle('on', x === b)); fit(); });
 $('#notesTg').addEventListener('change', e => send({ t: 'notes', on: e.target.checked }));
 $('#nl').addEventListener('click', e => { const li = e.target.closest('li'); if (!li) return; if (!$('#notesTg').checked) { $('#notesTg').checked = true; send({ t: 'notes', on: true }); } send({ t: 'focus', i: +li.dataset.i }); mark(+li.dataset.i); if (innerWidth <= 1100) frame.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
@@ -34,9 +33,8 @@ function mark(i) { active = i; [...$('#nl').children].forEach(li => li.classList
 addEventListener('message', e => {
   const m = e.data || {};
   if (m.t === 'route') {
-    const key = m.route.split('-')[0];
+    const key = m.route;
     $('#pTitle').textContent = TITLES[key] || 'Inicio';
-    [...$('#tabs').children].forEach(b => b.classList.toggle('on', b.dataset.r.split('-')[0] === key));
     $('#nl').innerHTML = m.notes.map(([t, x], i) => `<li data-i="${i}"><i>${i + 1}</i><div><b>${t}</b><p>${x}</p></div></li>`).join('');
     send({ t: 'notes', on: $('#notesTg').checked });
     active = -1;
