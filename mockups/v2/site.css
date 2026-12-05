@@ -414,3 +414,93 @@ body:not(.notes) #pins{display:none}
   .szr{flex-wrap:wrap}.szr .gl{flex-basis:100%;margin:6px 0 0;align-self:flex-start;flex-grow:0}
 }
 .hdr nav{align-items:center}
+
+/* v2.2: Arma tu bikini and Hombre back in the menu, collections and prints as filters inside Bikinis, product photo first */
+.hdr nav{gap:26px}
+.ctabs button{border:1px solid var(--line);border-radius:40px;padding:7px 16px;font-size:13.5px;background:#fff;transition:background .2s,color .2s}
+.ctabs button:hover{border-color:var(--ink)}
+.ctabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pswr{display:flex;flex-wrap:wrap;gap:16px 36px;margin:28px 0 0}
+.sg{display:flex;flex-direction:column;gap:9px}
+.sgl{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.sws{display:flex;gap:4px}
+.sw2{display:flex;flex-direction:column;align-items:center;gap:7px;width:64px;font-size:11.5px;line-height:1.2;color:var(--ink);text-align:center}
+.sw2 i{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:box-shadow .2s,transform .2s}
+.sw2:hover i{box-shadow:0 0 0 2px #fff,0 0 0 3px #b9c2bb}
+.sw2.on i{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
+.sw2.on span{font-weight:600}
+.sw2.none{opacity:.32}
+.bar .in .cnt{margin-left:auto;font-size:13px;color:var(--mut)}
+.bar .chip{border:1px solid var(--ink);border-radius:40px;padding:6px 14px;font-size:13px}
+.chap{display:flex;align-items:flex-end;gap:36px;padding:64px 0 18px;border-bottom:1px solid var(--line)}
+.chap .cap{display:block;margin-bottom:8px}
+.chap h2{font-family:var(--disp);font-weight:400;font-size:56px;line-height:1}
+.chap p{color:var(--mut);max-width:440px;font-size:14.5px;padding-bottom:4px}
+.chap button{margin-left:auto;padding-bottom:4px;white-space:nowrap}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px;padding-top:28px}
+.pg .edit{grid-column:1/span 2}
+.pg.flip .edit{grid-column:3/span 2}
+.card .tile img.a{object-fit:cover;object-position:50% 50%}
+.card .tile.cut img.a{object-fit:contain;padding:12%}
+.card .tile img.b{object-position:50% 18%}
+.pcard .im img.ph{object-position:50% 50%}
+.stage .pc .pcrop{height:100%;aspect-ratio:5/4;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--line)}
+.stage .pc .pcrop img{width:100%;height:100%;object-fit:cover;max-width:none}
+.stage .pc .pcrop.off{opacity:.25}
+.stage .mod.prod{object-position:50% 50%}
+.thumbs button img[style]{object-position:50% 50%}
+.psgs{display:flex;flex-wrap:wrap;gap:12px 26px;margin-bottom:18px}
+.psg small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.psgs .psw{margin-bottom:0}
+.psw.men a{border-radius:50%}
+.steps{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:20px;font-size:14px;color:var(--mut)}
+.steps b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:11.5px;font-weight:600;margin-right:8px}
+.press2{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.press2 .cap{display:block;margin-bottom:22px}
+.logos{display:flex;align-items:center;gap:46px;flex-wrap:wrap;min-height:60px}
+.logos img{height:26px;width:auto;max-width:190px;object-fit:contain;filter:brightness(0);opacity:.7}
+.logos img.sq{height:58px}
+.logos img.hn{height:40px}
+.empty .btn{margin-top:14px}
+@media(max-width:820px){
+  .pswr{flex-wrap:nowrap;overflow-x:auto;margin:20px -18px 0;padding:0 18px 6px;gap:24px;scrollbar-width:none}
+  .sg{flex:none}
+  .sw2{width:56px;font-size:11px}.sw2 i{width:40px;height:40px}
+  .chap{flex-direction:column;align-items:flex-start;gap:8px;padding:44px 0 14px}
+  .chap h2{font-size:42px}.chap button{margin-left:0}
+  .pg{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px;padding-top:20px}
+  .pg .edit,.pg.flip .edit{grid-column:1/-1;grid-row:auto!important;aspect-ratio:4/5}
+  .press2{grid-template-columns:1fr;gap:30px}.logos{gap:26px 30px}.logos img{height:20px;max-width:150px}.logos img.sq{height:46px}.logos img.hn{height:32px}
+  .steps{flex-direction:column;gap:8px}
+  .bar .in .cnt{display:none}
+  .psgs{gap:10px 18px}
+}
+
+/* v2.2 tuning: products reach the first screen, set tile, set photos on the home */
+.shopv .chead{padding-top:30px}
+#shopHead .chead h1{font-size:60px;margin:6px 0 4px}
+#shopHead .ctabs{margin-top:18px}
+#shopHead .pswr{flex-wrap:nowrap;gap:22px;margin-top:18px}
+#shopHead .sws{gap:2px}
+#shopHead .sw2{width:51px;font-size:11px;gap:6px}
+#shopHead .sw2 i{width:38px;height:38px}
+#shopHead .sg{gap:7px}
+#shopHead+.bar{margin-top:18px}
+#colBody>.chap:first-child{padding-top:34px}
+.settile{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;background:var(--studio);padding:28px;min-height:100%}
+.settile i{width:64px;height:64px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.settile b{font-family:var(--disp);font-weight:400;font-size:32px;line-height:1}
+.settile span{font-size:13.5px;color:var(--mut);line-height:1.45}
+.settile em{font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.settile:hover em{color:var(--mut)}
+.pcard .im img.set{object-position:50% 22%}
+.pcard .im img.cut{object-position:50% 50%}
+.psgs{margin-top:10px}
+@media(max-width:820px){
+  #shopHead .chead h1{font-size:44px}
+  #shopHead .pswr{margin:16px -18px 0;padding:0 18px 6px}
+  #shopHead .sw2{width:50px}
+  .settile{padding:18px;gap:8px}.settile i{width:44px;height:44px}.settile b{font-size:24px}.settile span{font-size:12px}
+}
+.ctabs button{white-space:nowrap;flex:none}
+.settile i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
