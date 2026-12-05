@@ -413,16 +413,18 @@ function layoutPins() {
   layer.innerHTML = '';
   if (!notesOn) return;
   const list = NOTES[route] || [];
+  const sideOpen = !!$('.side.on');
+  layer.style.zIndex = sideOpen ? 92 : 55;
   list.forEach(([sel, title, text], i) => {
     const el = $$(sel).find(x => x.offsetParent !== null || x.closest('.side.on'));
-    if (!el) return;
+    if (!el || (sideOpen && !el.closest('.side.on'))) return;
     const r = el.getBoundingClientRect();
     if (!r.width && !r.height) return;
     const fixed = !!el.closest('.side');
     const small = r.height < 48;
     const out = r.left > 34, bleed = r.left < 4;
-    const x = Math.min(Math.max(out ? r.left - 16 : bleed ? r.left + 18 : r.right - 6, 14), innerWidth - 18);
-    const y = (out && small ? r.top + r.height / 2 : out || bleed ? r.top + 18 : r.top - 4) + (fixed ? 0 : scrollY);
+    const x = fixed ? r.left - 10 : Math.min(Math.max(out ? r.left - 16 : bleed ? r.left + 18 : r.right - 6, 14), innerWidth - 18);
+    const y = fixed ? r.top + Math.min(18, r.height / 2) : (out && small ? r.top + r.height / 2 : out || bleed ? r.top + 18 : r.top - 4) + (fixed ? 0 : scrollY);
     const pin = document.createElement('div');
     pin.className = 'pin'; pin.textContent = i + 1; pin.dataset.i = i;
     pin.style.left = x + 'px'; pin.style.top = y + 'px';
