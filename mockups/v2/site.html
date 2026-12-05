@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tigrilo Swim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="ann">Envíos a todo el Perú</div>
+<header class="hdr">
+  <div class="in">
+    <button class="burger" data-act="menu" aria-label="Menú">&#9776;</button>
+    <a class="logo" href="#inicio">TIGRILO</a>
+    <nav>
+      <a href="#coleccion" data-nav="coleccion">Bikinis</a>
+      <a href="#estampado-andi" data-nav="estampado">Estampados</a>
+      <a href="#ficha" data-nav="ficha">Arma tu bikini</a>
+      <a href="#coleccion" data-nav="col2">Colecciones</a>
+      <a href="#historia" data-nav="historia">Historia</a>
+      <a href="#tiendas" data-nav="tiendas">Tiendas</a>
+    </nav>
+    <div class="r"><span class="cur">PE · S/</span><a class="srch">Buscar</a><a data-act="cart" class="bag">Bolsa (<span id="cc">0</span>)</a></div>
+  </div>
+  <div class="mnav" id="mnav">
+    <a href="#coleccion">Bikinis</a><a href="#estampado-andi">Estampados</a><a href="#ficha">Arma tu bikini</a><a href="#historia">Historia</a><a href="#tiendas">Tiendas</a>
+    <span class="cur">PE · S/</span>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="g">
+      <div><span class="logo">TIGRILO</span><p style="margin-top:12px;max-width:290px;color:#6b7a70">Todos nuestros bikinis están hechos con materiales reciclados y confeccionados por mujeres en Perú.</p></div>
+      <div><h5>Tienda</h5><ul><li><a href="#coleccion">Bikinis</a></li><li><a href="#estampado-andi">Estampados</a></li><li><a href="#ficha">Arma tu bikini</a></li><li><a href="#coleccion">Hombre</a></li></ul></div>
+      <div><h5>Ayuda</h5><ul><li><a data-act="guide">Guía de tallas</a></li><li>Envíos y cambios</li><li>Contacto y WhatsApp</li></ul></div>
+      <div><h5>Tigrilo</h5><ul><li><a href="#historia">Nuestra historia</a></li><li><a href="#historia">Notas del estudio</a></li><li><a href="#tiendas">Dónde encontrarnos</a></li></ul></div>
+    </div>
+    <div class="bt"><span>© 2026 Tigrilo Swim</span><span>Perú · S/</span></div>
+  </div>
+</footer>
+
+<div class="dim" id="dim" data-act="close"></div>
+<aside class="side" id="guide">
+  <header><h3>Guía de tallas</h3><button class="x" data-act="close">&times;</button></header>
+  <div class="bd" id="guideBd"></div>
+</aside>
+<aside class="side" id="cart">
+  <header><h3>Tu bolsa</h3><button class="x" data-act="close">&times;</button></header>
+  <div class="bd" id="cartBd"></div>
+  <div class="cfoot" id="cartFt"></div>
+</aside>
+<div class="modal" id="vmodal"><button class="x" data-act="vclose">&times;</button><div class="box"><img id="vposter" alt=""><p>Aquí va tu video.<br>Se carga solo cuando lo tocan.</p></div></div>
+<div class="toast" id="toast"></div>
+<div id="pins"></div>
+<script src="site.js"></script>
+</body>
+</html>

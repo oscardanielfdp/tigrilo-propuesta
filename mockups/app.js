@@ -222,7 +222,6 @@ function combD(root) {
   function blk(k) {
     const pp = k === 't' ? st.tp : st.bp, sh = k === 't' ? st.ts : st.bs, id = pp + '-' + sh, so = soldOut(id), kind = k === 't' ? 'top' : 'bot';
     return `<div class="hd"><img src="${P(id)}" alt=""><div><small>${k === 't' ? '1 · Top' : '2 · Bottom'}</small><b>${SHAPES[sh].n} ${PRINTS[pp].name}</b></div><span>${soles(SHAPES[sh].price)}</span></div>
-      <div class="bsw">${sws(pp, k)}</div>
       <div class="pills">${STOCK[pp].filter(s => SHAPES[s].kind === kind).map(s => `<button class="${s === sh ? 'on' : ''}" data-k="${k}" data-s="${s}">${SHAPES[s].n}</button>`).join('')}</div>
       <div class="szs">${SIZES.map(z => `<button class="sz ${st.size[k] === z ? 'on' : ''} ${so === z ? 'out' : ''}" data-k="${k}" data-z="${z}">${z}</button>`).join('')}</div>`;
   }
@@ -241,7 +240,6 @@ function combD(root) {
   }
   root.addEventListener('click', e => {
     const sw = e.target.closest('.cd-sw button'); if (sw) { st.tp = st.bp = sw.dataset.p; return draw(); }
-    const bs = e.target.closest('.bsw button'); if (bs) { st[bs.dataset.k === 't' ? 'tp' : 'bp'] = bs.dataset.p; return draw(); }
     const pl = e.target.closest('.pills button'); if (pl) { st[pl.dataset.k === 't' ? 'ts' : 'bs'] = pl.dataset.s; return draw(); }
     const z = e.target.closest('.szs .sz'); if (z && !z.classList.contains('out')) { st.size[z.dataset.k] = z.dataset.z; return draw(); }
   });

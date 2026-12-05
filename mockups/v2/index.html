@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tigrilo · Prueba funcional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="wm">TIGRILO</span><span class="tag">Prueba funcional · v2</span></div>
+  <nav class="tabs" id="tabs">
+    <button data-r="inicio" class="on">Inicio</button><button data-r="coleccion">Colección</button><button data-r="estampado-andi">Estampado</button><button data-r="ficha">Ficha</button><button data-r="carrito">Carrito</button><button data-r="historia">Historia</button><button data-r="tiendas">Tiendas</button>
+  </nav>
+  <div class="ctl">
+    <div class="sw2" id="dev"><button data-d="desk" class="on">Escritorio</button><button data-d="mob">Celular</button></div>
+    <label class="tg"><input type="checkbox" id="notesTg" checked><span></span>Notas</label>
+  </div>
+</header>
+
+<div class="intro">
+  <p><b>Carito, esta es la primera prueba funcional de tu web.</b> Todo se puede tocar. Los puntos naranjas son nuestras notas, tócalos o léelos al costado.</p>
+  <p class="soft">Colores y tipografías son provisionales hasta que nos mandes los tuyos.</p>
+</div>
+
+<main class="lay">
+  <section class="stage" id="stage">
+    <div class="frame desk" id="frame">
+      <div class="bbar"><i></i><i></i><i></i><span>tigriloswim.com</span></div>
+      <div class="vp" id="vp"><iframe id="site" src="site.html?notes=1" title="Prueba de la web de Tigrilo"></iframe></div>
+    </div>
+  </section>
+  <aside class="panel">
+    <div class="pcard">
+      <h2 id="pTitle">Inicio</h2>
+      <ol class="nl" id="nl"></ol>
+    </div>
+    <button class="admin" data-admin>
+      <b>Cómo lo manejas en Shopify</b>
+      <span>Lo único que llenas al subir un producto. El resto se arma solo.</span>
+    </button>
+    <details class="need" open>
+      <summary>Lo que necesitamos de ti</summary>
+      <ul>
+        <li>Tus códigos de color y tipografías</li>
+        <li>Videos de campaña para la portada y la historia</li>
+        <li>Logos de prensa y alianzas</li>
+        <li>Medidas reales de tu guía de tallas</li>
+        <li>Fotos del shooting del 10, con fondo gris claro</li>
+        <li>Direcciones y horarios de tus tiendas</li>
+      </ul>
+    </details>
+  </aside>
+</main>
+
+<div class="am" id="am">
+  <div class="amb">
+    <button class="amx" data-amclose>&times;</button>
+    <p class="amk">Así se ve en tu Shopify (simplificado)</p>
+    <h3>Al subir un producto llenas esto. Nada más.</h3>
+    <div class="adm">
+      <div class="col">
+        <div class="box"><label>Título</label><div class="f">Sostén con aro Andi</div></div>
+        <div class="box"><label>Fotos</label><div class="ph"><img src="../img/products/andi-sosten.webp" alt=""><img src="../img/photos/hero-andi-kayak.jpg" alt=""><img src="../img/photos/andi-kayak-2.jpg" alt=""><span>+</span></div></div>
+        <div class="box"><label>Tallas y stock</label><div class="st"><span>XS <b>4</b></span><span>S <b>6</b></span><span>M <b>0</b></span><span>L <b>3</b></span><span>XL <b>2</b></span></div><small>Si pones 0, la talla sale tachada sola.</small></div>
+        <div class="box"><label>Precio</label><div class="f">S/ 195</div></div>
+      </div>
+      <div class="col">
+        <div class="box hl"><label>Estampado</label><div class="f dd">Andi</div><label>Pieza</label><div class="f dd">Top</div><label>Forma</label><div class="f dd">Sostén con aro</div><small>Con estos tres, la ficha, Arma tu bikini, los filtros y la página del estampado se arman solos.</small></div>
+        <div class="box"><label>Guía de tallas</label><div class="f dd">Tops</div></div>
+        <div class="box"><label>Composición</label><div class="f">Botellas recicladas</div><label>Cuidado</label><div class="f">Lavar a mano en agua fría</div><small>Se traducen al inglés en el mismo panel.</small></div>
+      </div>
+    </div>
+    <p class="amf">Textos, fotos, videos y el orden de las secciones de la portada los cambias desde el editor visual, sin código. En la capacitación subes un producto tú sola, de principio a fin.</p>
+  </div>
+</div>
+<script src="guide.js"></script>
+</body>
+</html>

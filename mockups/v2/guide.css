@@ -1,0 +1,85 @@
+/* Guide around the prototype: tabs, device switch, notes panel, Shopify admin sketch. */
+*{box-sizing:border-box}
+body{margin:0;background:#f1efea;color:#1d2420;font-family:'Figtree',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;height:60px;padding:0 24px;background:rgba(241,239,234,.95);backdrop-filter:blur(8px);border-bottom:1px solid #e0ddd5}
+.brand{display:flex;align-items:baseline;gap:12px;white-space:nowrap}
+.wm{font-family:'Italiana',serif;font-size:22px;letter-spacing:.2em;color:#1f3a2c}
+.tag{font-size:12px;color:#7d786d}
+.tabs{display:flex;gap:2px;background:#e6e3db;border-radius:40px;padding:3px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.tabs button{padding:7px 15px;border-radius:40px;font-size:13px;white-space:nowrap;color:#5b574e}
+.tabs button.on{background:#1f3a2c;color:#fff}
+.ctl{display:flex;align-items:center;gap:16px}
+.sw2{display:flex;border:1px solid #d7d3c9;border-radius:30px;padding:2px}
+.sw2 button{padding:5px 12px;border-radius:30px;font-size:12.5px}
+.sw2 button.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.tg{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;user-select:none}
+.tg input{display:none}
+.tg span{width:34px;height:20px;border-radius:20px;background:#cfcbc1;position:relative;transition:background .2s}
+.tg span::after{content:'';position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.tg input:checked+span{background:#c4553b}
+.tg input:checked+span::after{transform:translateX(14px)}
+.intro{max-width:1800px;margin:0 auto;padding:16px 24px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px}
+.intro p{margin:0;color:#4a473f}.intro b{color:#1d2420;font-weight:600}
+.intro .soft{color:#8a857a;font-size:13px}
+.lay{max-width:1800px;margin:0 auto;padding:14px 24px 30px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.stage{min-width:0;display:flex;justify-content:center}
+.frame{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 0 #e0ddd5,0 30px 60px -30px rgba(40,30,10,.35);width:100%}
+.bbar{height:28px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#ebe9e4;border-bottom:1px solid #e0ddd5}
+.bbar i{width:9px;height:9px;border-radius:50%;background:#d5d1c8}
+.bbar span{margin:0 auto;font-size:11px;color:#8a857a;background:#f7f6f3;border-radius:6px;padding:2px 60px}
+.vp{position:relative;overflow:hidden}
+.vp iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.frame.mob{width:auto;background:#141412;border-radius:46px;padding:10px}
+.frame.mob .bbar{display:none}
+.frame.mob .vp{border-radius:36px}
+.panel{position:sticky;top:76px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 92px);overflow:auto;scrollbar-width:thin}
+.pcard{background:#fff;border-radius:12px;padding:18px 18px 8px}
+.pcard h2{margin:0 0 10px;font-family:'Italiana',serif;font-weight:400;font-size:28px;color:#1f3a2c}
+.nl{list-style:none;margin:0;padding:0;counter-reset:n}
+.nl li{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:10px 6px;border-top:1px solid #efece6;cursor:pointer;border-radius:8px;transition:background .2s}
+.nl li:hover,.nl li.on{background:#f7efe9}
+.nl li i{width:22px;height:22px;border-radius:50%;background:#c4553b;color:#fff;font-style:normal;font-size:12px;font-weight:600;display:grid;place-items:center}
+.nl b{display:block;font-size:13.5px;font-weight:600;margin-bottom:2px}
+.nl p{margin:0;font-size:13px;line-height:1.45;color:#4a473f}
+.admin{display:block;text-align:left;background:#1f3a2c;color:#fff;border-radius:12px;padding:16px 18px}
+.admin b{display:block;font-size:14.5px;font-weight:600;margin-bottom:3px}
+.admin span{font-size:12.5px;opacity:.8}
+.admin::after{content:'Ver →';display:block;margin-top:10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.need{background:#fff;border-radius:12px;padding:14px 18px}
+.need summary{cursor:pointer;font-weight:600;font-size:14px}
+.need ul{margin:10px 0 4px;padding-left:18px;font-size:13px;line-height:1.7;color:#4a473f}
+.am{position:fixed;inset:0;z-index:50;background:rgba(20,24,21,.55);display:none;align-items:center;justify-content:center;padding:24px}
+.am.on{display:flex}
+.amb{position:relative;width:min(920px,100%);max-height:92vh;overflow:auto;background:#f1f1f1;border-radius:14px;padding:26px 28px 24px}
+.amx{position:absolute;right:18px;top:12px;font-size:28px;color:#555}
+.amk{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#7d786d}
+.amb h3{margin:6px 0 18px;font-size:22px;font-weight:600;color:#1d2420}
+.adm{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.adm .col{display:flex;flex-direction:column;gap:12px}
+.box{background:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.box.hl{outline:2px solid #c4553b;outline-offset:-2px}
+.box label{display:block;font-size:12.5px;font-weight:600;color:#303030;margin:8px 0 5px}
+.box label:first-child{margin-top:0}
+.f{border:1px solid #c9c9c9;border-radius:8px;padding:8px 10px;font-size:13.5px;background:#fff}
+.f.dd{position:relative}.f.dd::after{content:'▾';position:absolute;right:10px;color:#777}
+.box small{display:block;margin-top:8px;font-size:12px;color:#616161;line-height:1.4}
+.ph{display:flex;gap:8px}
+.ph img{width:58px;height:58px;object-fit:cover;border-radius:8px;border:1px solid #e3e3e3;background:#eeedea}
+.ph span{width:58px;height:58px;border:1px dashed #b5b5b5;border-radius:8px;display:grid;place-items:center;color:#777;font-size:20px}
+.st{display:flex;gap:6px;flex-wrap:wrap}
+.st span{border:1px solid #c9c9c9;border-radius:8px;padding:6px 10px;font-size:13px}
+.st b{font-weight:600;margin-left:4px}
+.amf{margin:16px 0 0;font-size:13.5px;color:#4a473f;line-height:1.5}
+@media (max-width:1100px){
+  .lay{grid-template-columns:1fr}
+  .panel{position:static;max-height:none}
+  .tabs{margin:0}
+  .top{flex-wrap:wrap;height:auto;padding:10px 16px;gap:10px}
+  .brand{order:1}.ctl{order:2;margin-left:auto}.tabs{order:3;width:100%}
+}
+@media (max-width:700px){
+  .intro,.lay{padding-left:12px;padding-right:12px}
+  .sw2{display:none}
+  .adm{grid-template-columns:1fr}
+}
