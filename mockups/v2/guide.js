@@ -1,7 +1,7 @@
 /* Guide: keeps the device frame scaled, mirrors the prototype's notes in the side panel. */
 const $ = s => document.querySelector(s);
 const site = $('#site'), frame = $('#frame'), vp = $('#vp');
-const TITLES = { inicio: 'Inicio', bikinis: 'Bikinis', arma: 'Arma tu bikini', hombre: 'Hombre', ficha: 'Ficha del set', carrito: 'Carrito', historia: 'Historia', tiendas: 'Dónde encontrarnos' };
+const TITLES = { inicio: 'Inicio', bikinis: 'Bikinis', colecciones: 'Colecciones', arma: 'Arma tu bikini', hombre: 'Hombre', ficha: 'Ficha de producto', carrito: 'Carrito', historia: 'Historia', tiendas: 'Dónde encontrarnos' };
 let dev = 'desk', active = -1;
 
 function fit() {

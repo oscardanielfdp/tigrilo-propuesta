@@ -13,19 +13,20 @@
 <div class="ann">Envíos a todo el Perú</div>
 <header class="hdr">
   <div class="in">
-    <button class="burger" data-act="menu" aria-label="Menú">&#9776;</button>
+    <button class="burger" data-act="menu" aria-label="Menú" aria-expanded="false" aria-controls="mnav">&#9776;</button>
     <a class="logo" href="#inicio">TIGRILO</a>
     <nav>
       <a href="#bikinis" data-nav="bikinis">Bikinis</a>
+      <a href="#colecciones" data-nav="colecciones">Colecciones</a>
       <a href="#arma" data-nav="arma">Arma tu bikini</a>
       <a href="#hombre" data-nav="hombre">Hombre</a>
       <a href="#historia" data-nav="historia">Historia</a>
       <a href="#tiendas" data-nav="tiendas">Tiendas</a>
     </nav>
-    <div class="r"><span class="cur">PE · S/</span><a class="srch">Buscar</a><a data-act="cart" class="bag">Bolsa (<span id="cc">0</span>)</a></div>
+    <div class="r"><span class="cur">PE · S/</span><a class="srch" role="button">Buscar</a><a data-act="cart" class="bag" role="button">Bolsa (<span id="cc">0</span>)</a></div>
   </div>
   <div class="mnav" id="mnav">
-    <a href="#bikinis">Bikinis</a><a href="#arma">Arma tu bikini</a><a href="#hombre">Hombre</a><a href="#historia">Historia</a><a href="#tiendas">Tiendas</a>
+    <a href="#bikinis">Bikinis</a><a href="#colecciones">Colecciones</a><a href="#arma">Arma tu bikini</a><a href="#hombre">Hombre</a><a href="#historia">Historia</a><a href="#tiendas">Tiendas</a>
     <span class="cur">PE · S/</span>
   </div>
 </header>
@@ -35,9 +36,9 @@
 <footer class="foot">
   <div class="wrap">
     <div class="g">
-      <div><span class="logo">TIGRILO</span><p style="margin-top:12px;max-width:290px;color:#6b7a70">Todos nuestros bikinis están hechos con materiales reciclados y confeccionados por mujeres en Perú.</p></div>
-      <div><h5>Tienda</h5><ul><li><a href="#bikinis">Bikinis</a></li><li><a href="#arma">Arma tu bikini</a></li><li><a href="#hombre">Hombre</a></li><li><a href="#bikinis/hoja-nueva">Hoja Nueva</a></li></ul></div>
-      <div><h5>Ayuda</h5><ul><li><a data-act="guide">Guía de tallas</a></li><li>Envíos y cambios</li><li>Contacto y WhatsApp</li></ul></div>
+      <div><span class="logo">TIGRILO</span><p class="fl0">Todos nuestros bikinis están hechos con materiales reciclados y confeccionados por mujeres en Perú.</p></div>
+      <div><h5>Tienda</h5><ul><li><a href="#bikinis">Bikinis</a></li><li><a href="#colecciones">Colecciones</a></li><li><a href="#arma">Arma tu bikini</a></li><li><a href="#hombre">Hombre</a></li></ul></div>
+      <div><h5>Ayuda</h5><ul><li><a data-act="guide" role="button">Guía de tallas</a></li><li>Envíos y cambios</li><li>Contacto y WhatsApp</li></ul></div>
       <div><h5>Tigrilo</h5><ul><li><a href="#historia">Nuestra historia</a></li><li><a href="#historia">Notas del estudio</a></li><li><a href="#tiendas">Dónde encontrarnos</a></li></ul></div>
     </div>
     <div class="bt"><span>© 2026 Tigrilo Swim</span><span>Perú · S/</span></div>
@@ -46,15 +47,15 @@
 
 <div class="dim" id="dim" data-act="close"></div>
 <aside class="side" id="guide">
-  <header><h3>Guía de tallas</h3><button class="x" data-act="close">&times;</button></header>
+  <header><h3>Guía de tallas</h3><button class="x" data-act="close" aria-label="Cerrar">&times;</button></header>
   <div class="bd" id="guideBd"></div>
 </aside>
 <aside class="side" id="cart">
-  <header><h3>Tu bolsa</h3><button class="x" data-act="close">&times;</button></header>
+  <header><h3>Tu bolsa</h3><button class="x" data-act="close" aria-label="Cerrar">&times;</button></header>
   <div class="bd" id="cartBd"></div>
   <div class="cfoot" id="cartFt"></div>
 </aside>
-<div class="modal" id="vmodal"><button class="x" data-act="vclose">&times;</button><div class="box"><img id="vposter" alt=""><p>Aquí va tu video.<br>Se carga solo cuando lo tocan.</p></div></div>
+<div class="modal" id="vmodal"><button class="x" data-act="vclose" aria-label="Cerrar video">&times;</button><div class="box"><p>Aquí va tu video.<br>Se carga solo cuando lo tocan.</p></div></div>
 <div class="toast" id="toast"></div>
 <div id="pins"></div>
 <script src="data.js"></script>
