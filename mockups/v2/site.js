@@ -53,8 +53,7 @@ const cname = h => h === 'cacao' ? 'Cacao' : colOf(h).n;
 
 /* colour filter: one short list we propose, each print in one or two colours */
 const COLORS = [['verde', 'Verde', '#6f9a3a'], ['azul', 'Azul', '#2f5e8f'], ['turquesa', 'Turquesa', '#2aa3a0'], ['rosa', 'Rosa', '#e8728a'], ['naranja', 'Naranja', '#ee7a3a'], ['amarillo', 'Amarillo', '#f0b542'], ['tierra', 'Tierra', '#6b4a3a'], ['blanco', 'Blanco', '#f3f1ec']];
-const PCOLOR = { almendra: ['verde'], amelia: ['azul'], andi: ['rosa', 'verde'], azura: ['azul'], illari: ['naranja', 'rosa'], inti: ['amarillo'], kaikene: ['turquesa', 'tierra'], kira: ['verde'], kusi: ['turquesa', 'tierra'], leah: ['tierra', 'turquesa'], lima: ['verde'], lola: ['rosa'], mara: ['turquesa'], margarita: ['blanco'], marini: ['turquesa', 'naranja'], nahla: ['verde', 'turquesa'], ninakene: ['naranja', 'rosa'], sami: ['verde'], tamarakene: ['verde'], thalia: ['naranja', 'rosa'], tita: ['azul'], usai: ['azul', 'blanco'] };
-const cfVariant = () => (/[?&]cf=b/.test(location.search) || window.CF === 'b') ? 'b' : 'a';
+const PCOLOR = { almendra: ['verde'], amelia: ['azul'], andi: ['rosa'], azura: ['azul'], illari: ['naranja'], inti: ['amarillo'], kaikene: ['tierra'], kira: ['verde'], kusi: ['tierra'], leah: ['turquesa'], lima: ['verde'], lola: ['rosa'], mara: ['turquesa'], margarita: ['blanco'], marini: ['turquesa'], nahla: ['turquesa'], ninakene: ['naranja'], sami: ['verde'], tamarakene: ['verde'], thalia: ['naranja'], tita: ['azul'], usai: ['azul'] };
 
 /* collabs: in Shopify this is the Vendor field, already used for Adventure Seeker */
 const COLLAB = x => x.col === 'hombre' ? 'Adventure Seeker' : '';
@@ -84,7 +83,7 @@ const NOTES = {
     ['.chead h1', 'La tienda', 'Todos los bikinis de mujer en una página, ordenados por colección y por estampado. Cada estampado abre con una foto grande en modelo.'],
     ['.bar .pz', 'Pieza', 'Todo, Tops, Bottoms o Enteros.'],
     ['.dd:first-child .ddb', 'Estilo', 'La forma: triángulo, bandeau, amarrable, tiro alto. Solo salen las que existen en la pieza elegida.'],
-    ['.dds .dd + .dd .ddb', 'Color', 'Ocho colores. Hay dos versiones para comparar: con los estampados de cada color o solo con palabras. Se cambia arriba, en «Filtro de color».'],
+    ['.dds .dd + .dd .ddb', 'Color', 'Ocho colores, cada uno con los estampados que lo llevan. Cada estampado está en su color principal, así no se repite.'],
     ['.bar .cnt', 'Cuántas piezas', 'Cuenta lo que queda con los filtros y deja quitarlos de un toque.'],
     ['.chap', 'Por colección', 'La página va por capítulos con el nombre y la temporada de cada colección. «Ver solo» deja esa colección, que se quita con la x de arriba.'],
     ['.pg .edit', 'Foto en modelo', 'Una sola foto grande en modelo por estampado. El resto son fotos del producto. Lleva a la ficha del set.'],
@@ -125,7 +124,7 @@ const NOTES = {
   ],
   carrito: [
     ['#cartBd .grp', 'El set junto', 'El set se ve junto. Se puede cambiar talla y cantidad aquí mismo.'],
-    ['#cartBd .up', 'Complemento', 'Un complemento sugerido. Aquí, un short de la colección de hombre.'],
+    ['#cartBd .ups', 'Te puede servir', 'Las sugerencias salen de lo que hay en la bolsa. Un top pide el bottom del mismo estampado y un bottom pide el top. Luego viene el pareo. Un short de hombre pide otro short y, más adelante, algo de Para aventuras. Cuando tengamos todos los productos definidos, cada uno tendrá sus complementos.'],
     ['#cartFt p', 'Envío', 'El envío lo calcula el checkout de Shopify con la dirección. No hace falta pedir distrito antes. Aquí solo se avisa.'],
     ['#cartFt .btn', 'Códigos', 'Los códigos de descuento van en el checkout. Ya vienen con Shopify.']
   ],
@@ -320,13 +319,40 @@ function addToCart(x, size, set = '') {
   if (ex) ex.qty++; else cart.push({ id: x.id, size, qty: 1, set });
   renderCart();
 }
+/* Cart suggestions come from relations between product types, not from a fixed product.
+   A top asks for the bottom of the same print and the other way round, then the pareo. A one-piece asks for the pareo.
+   A men's short asks for another short and, later, Para aventuras. In Shopify this is the free Search & Discovery app:
+   "Complementary products" per product (or by rule per type), read in the bag with the recommendations API. */
+const COMPLETE = {
+  top: [{ k: 'samePrint', kind: 'bot', why: 'Completa el set' }, { k: 'soon', what: 'pareo' }],
+  bot: [{ k: 'samePrint', kind: 'top', why: 'Completa el set' }, { k: 'soon', what: 'pareo' }],
+  one: [{ k: 'soon', what: 'pareo' }],
+  short: [{ k: 'otherPrint', kind: 'short', why: 'Otro estampado para él' }, { k: 'soon', what: 'aventuras' }],
+};
+const SOON = { pareo: { t: 'Pareo', n: 'Pareo Tigrilo × Fringe Mod', why: 'Completa tu look' }, aventuras: { t: 'Selva', n: 'Bloqueador y repelente', why: 'Para aventuras' } };
+function suggestions() {
+  const inCart = new Set(cart.map(c => c.id)), seen = new Set(), out = [];
+  cart.forEach(c => { const x = byId[c.id]; (COMPLETE[x.kind] || []).forEach(r => {
+    if (r.k === 'samePrint') {
+      if (cart.some(o => byId[o.id].p === x.p && byId[o.id].kind === r.kind)) return;
+      const y = PRODS.find(y => y.p === x.p && y.kind === r.kind && !inCart.has(y.id) && !seen.has(y.id));
+      if (y) { seen.add(y.id); out.push({ y, why: r.why + ' ' + x.pn, set: c.set }); }
+    }
+    if (r.k === 'otherPrint') {
+      const y = PRODS.find(y => y.kind === r.kind && y.p !== x.p && !inCart.has(y.id) && !seen.has(y.id) && !cart.some(o => byId[o.id].p === y.p));
+      if (y) { seen.add(y.id); out.push({ y, why: r.why }); }
+    }
+    if (r.k === 'soon' && !seen.has(r.what)) { seen.add(r.what); out.push({ soon: SOON[r.what] }); }
+  }); });
+  return [...out.filter(o => o.y), ...out.filter(o => o.soon)].slice(0, 2);
+}
 const thumbOf = x => x.cut ? `<img class="ct" src="${P(x.cut)}" alt="">` : `<img class="cc" src="${prodImg(x).src}" alt="">`;
 function renderCart() {
   $('#cc').textContent = cart.reduce((a, c) => a + c.qty, 0);
   const bd = $('#cartBd'), ft = $('#cartFt');
   if (!cart.length) { bd.innerHTML = '<p class="empty">Tu bolsa está vacía.</p>'; ft.innerHTML = ''; return; }
   const groups = {}; cart.forEach((c, i) => { (groups[c.set || 'Piezas sueltas'] = groups[c.set || 'Piezas sueltas'] || []).push([c, i]); });
-  const up = PRODS.find(y => y.kind === 'short' && !cart.some(c => c.id === y.id));
+  const sug = suggestions();
   bd.innerHTML = Object.entries(groups).map(([g, list]) => `<div class="grp">${g}</div>` + list.map(([c, i]) => { const x = byId[c.id]; return `
     <div class="cit"><div class="t">${thumbOf(x)}</div>
       <div><b>${pname(x)}</b>
@@ -334,7 +360,9 @@ function renderCart() {
         <span class="qty"><button data-q="${i}:-1" aria-label="Quitar uno">−</button><span>${c.qty}</span><button data-q="${i}:1" aria-label="Agregar uno">+</button></span>
         <a class="rm" data-rm="${i}">Quitar</a></div>
       <span>${soles(x.price * c.qty)}</span></div>`; }).join('')).join('') +
-    (up ? `<div class="up"><img src="${prodImg(up).src}" alt=""><p>${pname(up)}<small>Para ellos · ${soles(up.price)}</small></p><button data-up="${up.id}">Agregar</button></div>` : '');
+    (sug.length ? `<div class="ups"><div class="grp">Te puede servir</div>${sug.map(o => o.y
+      ? `<div class="up"><img src="${prodImg(o.y).src}" alt=""><p>${pname(o.y)}<small>${o.why} · ${soles(o.y.price)}</small></p><button data-up="${o.y.id}" data-upset="${o.set || ''}">Agregar</button></div>`
+      : `<div class="up soon"><span class="ph" aria-hidden="true">${o.soon.t}</span><p>${o.soon.n}<small>${o.soon.why}</small></p><em>Pronto</em></div>`).join('')}</div>` : '');
   const sub = cart.reduce((a, c) => a + byId[c.id].price * c.qty, 0);
   ft.innerHTML = `<div class="l"><span>Subtotal</span><span>${soles(sub)}</span></div><div class="l t"><span>Total</span><span>${soles(sub)}</span></div>
     <p>Envío gratis en Lima. En otras ciudades se calcula con tu dirección al pagar.</p><button class="btn full" data-act="pay">Ir a pagar</button>`;
@@ -344,7 +372,7 @@ $('#cart').addEventListener('click', e => {
   const t = e.target.closest('[data-q],[data-rm],[data-up]'); if (!t) return;
   if (t.dataset.q) { const [i, d] = t.dataset.q.split(':').map(Number); cart[i].qty += d; if (cart[i].qty < 1) cart.splice(i, 1); }
   if (t.dataset.rm) cart.splice(+t.dataset.rm, 1);
-  if (t.dataset.up) cart.push({ id: t.dataset.up, size: 'M', qty: 1, set: 'Para ellos' });
+  if (t.dataset.up) { const y = byId[t.dataset.up]; const z = (y.sizes.find(([z, q]) => z === 'M' && q) || y.sizes.find(([, q]) => q) || y.sizes[0])[0]; cart.push({ id: y.id, size: z, qty: 1, set: t.dataset.upset || '' }); }
   renderCart();
 });
 $('#cart').addEventListener('change', e => { const i = e.target.dataset.csize; if (i !== undefined) { cart[+i].size = e.target.value; toast('Talla cambiada a ' + e.target.value); } });
@@ -523,7 +551,7 @@ function card(x) {
 
 /* ---------------- shop: one template for all women's pieces and for men.
    Filters: Pieza (buttons), Estilo and Color (dropdowns). The collection is no longer a filter here:
-   it comes from the Colecciones page as a removable chip. Colour has two versions to compare (?cf=a / ?cf=b). ---------------- */
+   it comes from the Colecciones page as a removable chip. One colour per print. ---------------- */
 const shop = { col: '', kind: '', shape: '', color: '', shownP: 6, open: '' };
 const men = () => shop.col === 'hombre';
 const scope = () => shop.col ? PRODS.filter(x => x.col === shop.col) : SHOP;
@@ -553,13 +581,11 @@ function renderFilters() {
   /* Estilo: the shapes that exist for the chosen piece, grouped when Pieza is Todo */
   const groups = (shop.kind ? [shop.kind] : kinds).map(k => [k, [...new Set(sc.filter(x => x.kind === k).map(x => x.shape))]]);
   const shapeBody = `<button class="opt ${shop.shape ? '' : 'on'}" data-fshape="">Todos los estilos</button>` + groups.map(([k, list]) => `${shop.kind ? '' : `<small>${KINDS_PL[k]}</small>`}${list.map(s => `<button class="opt ${shop.shape === s && (!shop.kind || shop.kind === k) ? 'on' : ''}" data-fshape="${s}" data-fkind="${k}">${cap1(s)}</button>`).join('')}`).join('');
-  /* Color, version A: colour dot, name and the prints that carry it. Version B: words only */
+  /* Color: colour dot, name and the prints that carry it. One colour per print */
   const pool = SHOP.filter(x => (!shop.col || x.col === shop.col));
   const printsOf = c => printsIn(pool.filter(x => hasColor(x, c)));
   const avail = COLORS.filter(([c]) => printsOf(c).length);
-  const colorBody = cfVariant() === 'a'
-    ? `<div class="cva"><button class="opt ${shop.color ? '' : 'on'}" data-fcolor="">Todos los colores</button>${avail.map(([c, l, hex]) => { const ps = printsOf(c); return `<button class="copt ${shop.color === c ? 'on' : ''}" data-fcolor="${c}"><i class="dot" style="background:${hex}"></i><b>${l}</b><span class="mini">${ps.slice(0, 5).map(p => `<i style="${swBg(p)}"></i>`).join('')}</span><small>${ps.length}</small></button>`; }).join('')}</div>`
-    : `<div class="cvb">${[['', 'Todos'], ...avail.map(([c, l]) => [c, l])].map(([c, l]) => `<button class="chip ${shop.color === c ? 'on' : ''}" data-fcolor="${c}">${l}</button>`).join('')}</div>`;
+  const colorBody = `<div class="cva"><button class="opt ${shop.color ? '' : 'on'}" data-fcolor="">Todos los colores</button>${avail.map(([c, l, hex]) => { const ps = printsOf(c); return `<button class="copt ${shop.color === c ? 'on' : ''}" data-fcolor="${c}"><i class="dot" style="background:${hex}"></i><b>${l}</b><span class="mini">${ps.slice(0, 5).map(p => `<i style="${swBg(p)}"></i>`).join('')}</span><small>${ps.length}</small></button>`; }).join('')}</div>`;
   const colorLabel = shop.color ? COLORS.find(c => c[0] === shop.color)[1] : '';
   const chip = shop.col && !men() ? `<button class="fchip" data-col="" aria-label="Quitar colección ${colOf(shop.col).n}">${colOf(shop.col).n}<i aria-hidden="true">&times;</i></button>` : '';
   const any = shop.kind || shop.shape || shop.color || (shop.col && !men());
@@ -745,7 +771,6 @@ window.addEventListener('message', e => {
   const m = e.data || {};
   if (m.t === 'notes') { notesOn = m.on; document.body.classList.toggle('notes', notesOn); openBub = -1; layoutPins(); }
   if (m.t === 'go') go(m.route);
-  if (m.t === 'cf') { window.CF = m.v; if ($('#filt')) renderFilters(); }
   if (m.t === 'cmode') setCmode(m.on);
   if (m.t === 'comments') { comments = m.list || []; drawComments(); }
   if (m.t === 'cgo') { const go2 = () => { window.scrollTo({ top: Math.max(0, m.y - 160), behavior: 'smooth' }); cFocus = m.id; drawComments(); }; if (curKey() !== m.route) { location.hash = m.route; setTimeout(go2, 500); } else go2(); }

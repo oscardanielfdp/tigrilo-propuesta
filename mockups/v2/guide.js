@@ -42,22 +42,19 @@ addEventListener('message', e => {
     active = -1;
   }
   if (m.t === 'pin') mark(m.i);
-  if (m.t === 'route') { send({ t: 'cf', v: cf }); send({ t: 'comments', list: numbered() }); if (cmode) send({ t: 'cmode', on: true }); }
+  if (m.t === 'route') { send({ t: 'comments', list: numbered() }); if (cmode) send({ t: 'cmode', on: true }); }
   if (m.t === 'cnew') openComposer(m);
   if (m.t === 'cfocus') { tab('com'); const li = document.querySelector(`#clist li[data-id="${m.id}"]`); if (li) { li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); li.classList.add('hl'); setTimeout(() => li.classList.remove('hl'), 1400); } }
 });
-site.addEventListener('load', () => { fit(); send({ t: 'notes', on: $('#notesTg').checked }); send({ t: 'cf', v: cf }); });
+site.addEventListener('load', () => { fit(); send({ t: 'notes', on: $('#notesTg').checked }); });
 
-/* ---------------- colour filter: two versions to compare ---------------- */
-let cf = 'a';
-$('#cfv').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cf = b.dataset.v; [...$('#cfv').children].forEach(x => x.classList.toggle('on', x === b)); send({ t: 'cf', v: cf }); });
 
 /* ---------------- comments: stored in Supabase (table tigrilo_feedback, bucket tigrilo-feedback).
    If the database is not reachable, comments wait in this browser and are sent on the next visit. ---------------- */
 const SB = 'https://iaezmoevsiyuzyxeszno.supabase.co';
 const SBK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlhZXptb2V2c2l5dXp5eGVzem5vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEyMzk4ODgsImV4cCI6MjEwNjgxNTg4OH0.D8vvGDKSfev6s8VUVm_W0NTfgf5OAFrHb5UHlxOPAmI';
 const H = { apikey: SBK, Authorization: 'Bearer ' + SBK };
-const VERSION = 'v2.4';
+const VERSION = 'v2.5';
 const QKEY = 'tigrilo-comment-queue';
 let cmode = false, list = [], online = false, draft = null, files = [];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
