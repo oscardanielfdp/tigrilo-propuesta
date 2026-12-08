@@ -11,16 +11,19 @@
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="wm">TIGRILO</span><span class="tag">Prueba funcional · v2</span></div>
+  <div class="brand"><span class="wm">TIGRILO</span><span class="tag">Prueba funcional · v2.4</span></div>
   <div class="ctl">
     <div class="sw2" id="dev"><button data-d="desk" class="on">Escritorio</button><button data-d="mob">Celular</button></div>
+    <div class="cfv"><small>Filtro de color</small><div class="sw2" id="cfv"><button data-v="a" class="on">Con estampados</button><button data-v="b">Solo palabras</button></div></div>
     <label class="tg"><input type="checkbox" id="notesTg" checked><span></span>Notas</label>
+    <button class="cbt" id="cbt" aria-pressed="false"><b>+</b>Comentar</button>
+    <button class="shp line" data-rec>Para conversar</button>
     <button class="shp" data-admin>Cómo lo manejas en Shopify</button>
   </div>
 </header>
 
 <div class="intro">
-  <p><b>Carito, esta es la primera prueba funcional de tu web.</b> Navégala con su propio menú, como lo haría una clienta. Los puntos naranjas son nuestras notas, tócalos o léelos al costado.</p>
+  <p><b>Carito, esta es la segunda versión, con tus cambios.</b> Los puntos naranjas son nuestras notas. Para dejarnos un comentario, toca «Comentar» y luego el punto de la página. Puedes adjuntar imágenes.</p>
   <p class="soft">Productos, precios, tallas y fotos son los de tu tienda actual. Colores y tipografías son provisionales.</p>
 </div>
 
@@ -32,9 +35,23 @@
     </div>
   </section>
   <aside class="panel">
-    <div class="pcard">
+    <form class="comp" id="comp" hidden>
+      <div class="chd"><b>Nuevo comentario</b><span id="compWhere"></span></div>
+      <textarea id="compTx" rows="4" placeholder="¿Qué cambiarías aquí?" required></textarea>
+      <div class="drop" id="drop"><input type="file" id="compImg" accept="image/*" multiple hidden><button type="button" id="compAdd">Adjuntar imágenes</button><span>o arrástralas o pégalas aquí</span></div>
+      <div class="cths" id="compThumbs"></div>
+      <label class="nm">Tu nombre <input id="compName" maxlength="60"></label>
+      <div class="cft"><button type="button" class="ccancel" id="compCancel">Cancelar</button><button class="shp" id="compSend">Enviar comentario</button></div>
+    </form>
+    <div class="ptabs"><button data-pt="notas" class="on">Notas</button><button data-pt="com">Comentarios <span id="ccount"></span></button></div>
+    <div class="pcard" id="pNotes">
       <h2 id="pTitle">Inicio</h2>
       <ol class="nl" id="nl"></ol>
+    </div>
+    <div class="pcard" id="pCom" hidden>
+      <h2>Comentarios</h2>
+      <p class="cinfo" id="cinfo">Toca «Comentar» y luego el punto de la página que quieres comentar.</p>
+      <ol class="cl" id="clist"></ol>
     </div>
   </aside>
 </main>
@@ -58,6 +75,28 @@
       </div>
     </div>
     <p class="amf">Textos, fotos, videos y el orden de las secciones de la portada los cambias desde el editor visual, sin código. En la capacitación subes un producto tú sola, de principio a fin.</p>
+  </div>
+</div>
+<div class="am" id="rec">
+  <div class="amb rec">
+    <button class="amx" data-recclose aria-label="Cerrar">&times;</button>
+    <p class="amk">Para conversar</p>
+    <h3>Lo que conviene definir juntas, y cómo lo resolveríamos.</h3>
+    <div class="rgrid">
+      <article class="rc wide">
+        <h4>Combos con chocolate para San Valentín y el Día de la Madre</h4>
+        <p class="rq">Lo que buscas: que con un bikini venga un chocolate Lovie como promoción.</p>
+        <div class="ropts">
+          <div class="ro best"><span class="rt">Recomendado para campañas</span><b>A. Set de regalo</b><p>Un producto aparte, «Set San Valentín», con el bikini y el chocolate juntos. La clienta elige estampado y talla y el chocolate va incluido. Se arma con Bundles, la app gratuita de Shopify, y el stock de cada parte se descuenta solo. Lo prendes y lo apagas por fecha.</p><em>Sin desarrollo · Sin costo extra</em></div>
+          <div class="ro"><span class="rt">Recomendado todo el año</span><b>B. Descuento automático</b><p>La clienta agrega el bikini y el chocolate, y la bolsa aplica la promoción sola, por ejemplo el chocolate a mitad de precio. Desde la bolsa le sugerimos el chocolate como complemento. Viene con Shopify.</p><em>Sin desarrollo · Sin costo extra</em></div>
+          <div class="ro"><span class="rt">Desarrollo aparte</span><b>C. El chocolate entra solo a la bolsa</b><p>Al agregar un bikini, el chocolate aparece solo, gratis o con descuento. Shopify no lo trae: necesita una app de pago mensual o un desarrollo a medida, y hay que cubrir casos como chocolate agotado o una clienta que lo quita.</p><em>Se cotiza aparte</em></div>
+        </div>
+      </article>
+      <article class="rc"><h4>Collabs</h4><p>Cada producto lleva la marca en el campo «Proveedor» de Shopify, que ya usas en los shorts de Adventure Seeker. Con eso sale «Tigrilo × Marca» en la tienda, en la ficha y en la página de Collabs. El producto sigue en su categoría: los pareos de Fringe Mod y de Lovie Chocolate viven juntos en Pareos.</p></article>
+      <article class="rc"><h4>Selección Tigrilo</h4><p>Bloqueadores, repelentes y otros productos de marcas que eliges. Van en Accesorios con el nombre de su marca, sin la «×», para que no se confundan con las collabs. Se manejan igual que cualquier producto con inventario propio.</p></article>
+      <article class="rc"><h4>Filtro de color</h4><p>Proponemos ocho colores: verde, azul, turquesa, rosa, naranja, amarillo, tierra y blanco. Cada estampado puede estar en dos. Hay dos versiones para comparar arriba, en «Filtro de color», en escritorio y en celular.</p></article>
+      <article class="rc"><h4>Temporadas</h4><p>Las colecciones llevan su temporada (S/S) y no fechas, piezas ni precios. Cacao ya tiene su lugar como S/S 27 y se llena cuando lleguen las fotos.</p></article>
+    </div>
   </div>
 </div>
 <script src="guide.js"></script>
