@@ -26,7 +26,9 @@ const WOMEN = COLS.filter(c => c.h !== 'hombre');
 const SHOP = PRODS.filter(x => x.col !== 'hombre');
 /* product image first: floating cutout (Agua Dulce), else the product photo made for each piece, else a fabric shot for the shorts */
 const SHORTP = { sundrift: [1, 3], jungleboy: [0, 2], thehumboldt: [0, 3], theandinist: [1, 0] };
-const prodImg = x => x.cut ? { src: P(x.cut), cut: 1 } : PIECE[x.id] ? { src: '../img/pieces/' + x.id + '.jpg' } : { src: W(x.img[x.kind === 'short' ? SHORTP[x.p][0] : 0]) };
+/* Men's shorts show flat photos on grey, both sides of the reversible (example photos from her 2024 flats folder) */
+const FLAT = p => ['sundrift', 'theandinist', 'thehumboldt', 'jungleboy'].includes(p) ? ['../img/flats/' + p + '-a.jpg', '../img/flats/' + p + '-b.jpg'] : null;
+const prodImg = x => x.kind === 'short' && FLAT(x.p) ? { src: FLAT(x.p)[0] } : x.cut ? { src: P(x.cut), cut: 1 } : PIECE[x.id] ? { src: '../img/pieces/' + x.id + '.jpg' } : { src: W(x.img[x.kind === 'short' ? SHORTP[x.p][0] : 0]) };
 const modelImg = x => W(x.img[x.kind === 'short' ? SHORTP[x.p][1] : 0]);
 const MEN_PHOTO = w => W(PRODS.find(x => x.p === 'theandinist').img[5], w);
 const GAL_N = 6; /* every product page shows the same number of photos */
@@ -43,10 +45,10 @@ const COLINFO = {
 };
 const colHref = h => h === 'hombre' ? '#hombre' : '#bikinis/' + h;
 
-/* 2026-12-07 review: collections read as timeless, so they carry a fashion season (S/S) instead of a launch date.
+/* 2026-12-07 review: collections read as timeless, so they carry a fashion season (SS) instead of a launch date.
    Butterfly is shown as Mariposa, the name she uses. Cacao is the next collection, photos pending. */
 colOf('butterfly').n = 'Mariposa';
-const SEASON = { cacao: 'S/S 27', 'hoja-nueva': 'S/S 26', butterfly: 'S/S 25', 'agua-dulce': 'S/S 25', chicha: 'S/S 24', alma: 'S/S 23', hombre: 'S/S 26' };
+const SEASON = { cacao: 'SS27', 'hoja-nueva': 'SS26', butterfly: 'SS25', 'agua-dulce': 'SS25', chicha: 'SS24', alma: 'SS23', hombre: 'SS26' };
 const CACAO = { h: 'cacao', n: 'Cacao', soon: true };
 const IDX_ORDER = ['cacao', ...COL_ORDER];
 const cname = h => h === 'cacao' ? 'Cacao' : colOf(h).n;
@@ -73,7 +75,7 @@ const NOTES = {
     ['.hdr .cur', 'País y moneda', 'La clienta cambia de país y moneda aquí.'],
     ['#homePrints', 'Lo nuevo', 'Los estampados de la última colección, puestos en modelo. Al pasar el mouse se ve el producto. Cada uno lleva a su ficha.'],
     ['#homeBuilder .stage', 'Arma tu bikini', 'Es la misma herramienta de la página Arma tu bikini y de la ficha de producto. En Shopify es una sola sección que se usa en los tres lugares.'],
-    ['.ctiles', 'Colecciones', 'Cada colección con su foto y su temporada (S/S). Al tocarla se abre Bikinis con esa colección. «Ver todas» lleva a la página de colecciones.'],
+    ['.ctiles', 'Colecciones', 'Cada colección con su foto y su temporada (SS26, primavera-verano 2026). Al tocarla se abre Bikinis con esa colección. «Ver todas» lleva a la página de colecciones.'],
     ['.story .vid', 'Historia', 'Las artesanas como protagonistas, con un video en vez de la foto grande.'],
     ['.ig', 'Así lo usan', 'Las fotos se eligen y se suben desde Shopify, sin app. Que se actualice solo con Instagram queda para la segunda etapa.'],
     ['.press2', 'Prensa y alianzas', 'Asia Sur, Hoja Nueva y Paz Lifestyle llevan su logo real. Cover, La Parlanchina y Adventure Seeker van con un logo provisional hasta tener los suyos.'],
@@ -86,14 +88,14 @@ const NOTES = {
     ['.dds .dd + .dd .ddb', 'Color', 'Ocho colores, cada uno con los estampados que lo llevan. Cada estampado está en su color principal, así no se repite.'],
     ['.bar .cnt', 'Cuántas piezas', 'Cuenta lo que queda con los filtros y deja quitarlos de un toque.'],
     ['.chap', 'Por colección', 'La página va por capítulos con el nombre y la temporada de cada colección. «Ver solo» deja esa colección, que se quita con la x de arriba.'],
-    ['.pg .edit', 'Foto en modelo', 'Una sola foto grande en modelo por estampado. El resto son fotos del producto. Lleva a la ficha del set.'],
+    ['.pg .edit', 'Foto en modelo', 'Una sola foto grande en modelo por estampado. El resto son fotos del producto. Lleva a la ficha del set. Al filtrar por pieza, estilo o color, estas fotos se apartan y las piezas quedan juntas, sin espacios vacíos.'],
     ['.pg .card .tile', 'Producto primero', 'La foto principal es la pieza. Al pasar el mouse se ve puesta, con las tallas para agregar sin entrar a la ficha. Las fotos de producto llegan con el shooting del 10.'],
     ['.more .btn', 'Ver más', 'Se ven seis estampados y luego «Ver más». La página carga rápido y el footer queda a la mano.']
   ],
   colecciones: [
     ['.chead h1', 'Colecciones', 'Todas las colecciones, de la próxima a la primera, y Hombre al final. Cada una con su foto, su historia y sus estampados.'],
-    ['.cidx', 'Índice fijo', 'Se queda arriba al bajar y marca en qué colección estás. Cada colección lleva su temporada en formato S/S, sin fechas ni cifras.'],
-    ['#c-cacao .cim', 'Cacao', 'La próxima colección ocupa su lugar desde ya. Cuando lleguen las fotos y la descripción, se llena igual que las demás.'],
+    ['.cidx', 'Índice fijo', 'Se queda arriba al bajar y marca en qué colección estás. Cada colección lleva su temporada como SS26, sin fechas ni cifras. Se escribe sin barra para que no se confunda con soles.'],
+    ['#c-cacao .cim', 'Cacao', 'Usamos tu portada temporal, los detalles de mostacilla y los dibujos técnicos de los seis estampados. Cuando lleguen las fotos con modelo y la descripción, se llena igual que las demás.'],
     ['.cblk:not(.soon) .cps', 'Estampados', 'Cada estampado lleva a su ficha de producto.'],
     ['.cblk:not(.soon) .btn', 'Ver la colección', 'Abre Bikinis con esta colección ya elegida.']
   ],
@@ -107,7 +109,7 @@ const NOTES = {
     ['.chead .colab', 'Collab', 'Los shorts son una collab con Adventure Seeker. En Shopify es el campo «Proveedor», que ya usas. Ese nombre sale solo en la tienda y en cada producto.'],
     ['.chead h1', 'Hombre', 'Los shorts reversibles, en la misma plantilla de Bikinis.'],
     ['.pg .edit', 'Foto en modelo', 'Una foto grande de día y luego los productos.'],
-    ['.pg .card .tile', 'Producto primero', 'Primero la tela del short. Al pasar el mouse, puesto.']
+    ['.pg .card .tile', 'Producto primero', 'Foto del short sobre fondo gris, y en la ficha sus dos lados, porque es reversible. Usamos de ejemplo tus flats de 2024. Con las fotos de producto de estos shorts quedaría igual.']
   ],
   ficha: [
     ['.info h1', 'Ficha de producto', 'Se abre al tocar cualquier producto. Top y bottom del mismo estampado en una sola página, cada uno con su talla, un total y un solo botón.'],
@@ -286,10 +288,11 @@ function single(root, x) {
   const others = PRODS.filter(y => y.col === x.col && y.kind === x.kind);
   const pi = prodImg(x);
   function draw() {
-    const main = st.ph < 0 ? pi.src : W(x.img[st.ph], 1100);
+    const fl = FLAT(x.p);
+    const main = st.ph === -2 && fl ? fl[1] : st.ph < 0 ? pi.src : W(x.img[st.ph], 1100);
     root.innerHTML = `
       <div class="gal"><div class="stage model"><img class="mod ${st.ph < 0 ? 'prod' : ''}" src="${main}" alt="${pname(x)}"></div>
-        ${thumbs([[pi.src, -1], ...x.img.map((f, i) => [W(f, 240), i])], st.ph, men ? '' : x.p)}</div>
+        ${thumbs([[pi.src, -1], ...(fl ? [[fl[1], -2]] : []), ...x.img.map((f, i) => [W(f, 240), i])], st.ph, men ? '' : x.p)}</div>
       <div class="info">
         <span class="crumb">${men ? '<a href="#hombre">Hombre</a>' : `<a href="#bikinis">Bikinis</a> / <a href="#bikinis/${c.h}">${c.n}</a>`}</span>
         ${colabTag(x)}<h1>${x.pn}</h1><p class="sub">${pname(x)} · ${men ? SEASON.hombre : 'Colección ' + c.n + ' · ' + SEASON[c.h]}</p>
@@ -419,14 +422,18 @@ function colBlock(h, i) {
     </div></div></section>`;
 }
 
-/* the next collection: no products yet, so a quiet placeholder until the photos arrive */
+/* the next collection: cover, beadwork details and the technical drawings of its six prints, before the model photos */
+const CACAO_PRINTS = ['aurelia', 'flora', 'nativa', 'solana', 'torampi', 'valentina'];
 function cacaoBlock() {
+  const I = f => '../img/cacao/' + f;
   return `<section class="cblk soon" id="c-cacao"><div class="wrap cin">
-    <div class="cim ph"><span>Cacao</span><small>Fotos en camino</small></div>
+    <div class="cim"><img src="${I('portada.jpg')}" alt="Bikini Cacao con detalles de mostacilla" loading="eager"></div>
     <div class="ctx">
       <span class="ssn">${SEASON.cacao} · Próximamente</span>
       <h2>Cacao</h2>
-      <p class="cst">La próxima colección de Tigrilo. Aquí irán su historia, sus estampados y sus fotos cuando se lance.</p>
+      <p class="cst">La próxima colección de Tigrilo, con detalles de mostacilla hechos a mano. Seis estampados en camino.</p>
+      <div class="ctech">${CACAO_PRINTS.map(k => `<figure><img src="${I('tech-' + k + '.png')}" alt="" loading="lazy"><figcaption>${cap1(k)}</figcaption></figure>`).join('')}</div>
+      <div class="cstrip">${['detalle-2.jpg', 'detalle-3.jpg', 'detalle-5.jpg', 'detalle-4.jpg'].map(f => `<span><img src="${I(f)}" alt="" loading="lazy"></span>`).join('')}</div>
       <form class="notify" onsubmit="event.preventDefault();toast('Gracias. Así avisaría el lanzamiento.')"><input type="email" placeholder="Tu correo" aria-label="Tu correo"><button class="btn">Avísame</button></form>
     </div></div></section>`;
 }
@@ -466,7 +473,7 @@ const VIEWS = {
         <div class="bt"><a class="btn light" href="#bikinis">Ver bikinis</a><a class="btn line" href="#arma">Arma tu bikini</a></div></div>
         <button class="play" data-video="cantagallo-portrait"><i>&#9654;</i>Video de campaña</button></div>
       <div class="slide"><img src="${F('teal-boat')}" alt="">
-        <div class="tx"><span class="cap">Hoja Nueva · S/S 26</span><h1>Inspirado en la Amazonía. <em>Diseñado para protegerla.</em></h1>
+        <div class="tx"><span class="cap">Hoja Nueva · SS26</span><h1>Inspirado en la Amazonía. <em>Diseñado para protegerla.</em></h1>
         <div class="bt"><a class="btn light" href="#bikinis/hoja-nueva">Comprar Hoja Nueva</a><a class="btn line" href="#arma">Arma tu bikini</a></div></div>
         <button class="play" data-video="teal-boat"><i>&#9654;</i>Video de campaña</button></div>
       <button class="arr l" data-slide="-1" aria-label="Anterior">&#8249;</button><button class="arr r" data-slide="1" aria-label="Siguiente">&#8250;</button>
@@ -491,7 +498,7 @@ const VIEWS = {
     </section>
     <section class="sec"><div class="wrap">
       <div class="shead"><div><h2>Así lo usan</h2><p>@tigriloswim</p></div></div>
-      <div class="ig">${['lola-couple', 'carusha-couple', 'green-beach', 'canoe', 'boat-shirt'].map(f => `<img src="${F(f)}" alt="" loading="lazy">`).join('')}</div>
+      <div class="ig">${['mariposa-shirt', 'hn-jungle', 'mariposa-coconut', 'hn-bandeau', 'mariposa-boat'].map(f => `<img src="${F(f)}" alt="" loading="lazy">`).join('')}</div>
     </div></section>
     <section class="sec off press"><div class="wrap press2">
       ${[['prensa', 'En prensa'], ['alianzas', 'Alianzas']].map(([k, t]) => `<div><span class="cap">${t}</span><div class="logos">${LOGOS[k].map(([f, n, c]) => `<img class="${c || ''}" src="../img/press/${f}" alt="${n}" title="${n}">`).join('')}</div></div>`).join('')}
@@ -601,6 +608,14 @@ function renderShop() {
   const sc = scope().filter(fits);
   if (men()) {
     body.innerHTML = `<section class="pg">${editTile('#ficha/' + sc[0].id, MEN_PHOTO(1100), 'Shorts reversibles', 'Tigrilo × Adventure Seeker · Ver el short')}${sc.map(card).join('')}</section>`;
+    return layoutPins();
+  }
+  /* With a piece, style or colour filter on, the model photos and set tiles step aside:
+     every matching piece sits in one continuous grid, so the page has no gaps. */
+  if (shop.kind || shop.shape || shop.color) {
+    const lim = shop.shownP * 4, vis = sc.slice(0, lim);
+    body.innerHTML = sc.length ? `<section class="pg flat">${vis.map(card).join('')}</section><div class="more"><span class="count">Viendo ${vis.length} de ${sc.length} piezas</span>${sc.length > lim ? `<div class="pb"><i style="width:${vis.length / sc.length * 100}%"></i></div><button class="btn line" data-more>Ver más piezas</button>` : ''}</div>`
+      : `<div class="empty"><p>No hay piezas con esos filtros.</p><button class="btn line" data-clear>Quitar filtros</button></div>`;
     return layoutPins();
   }
   const ps = printsIn(sc);
