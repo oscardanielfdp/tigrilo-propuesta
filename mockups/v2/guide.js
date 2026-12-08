@@ -51,8 +51,8 @@ site.addEventListener('load', () => { fit(); send({ t: 'notes', on: $('#notesTg'
 
 /* ---------------- comments: stored in Supabase (table tigrilo_feedback, bucket tigrilo-feedback).
    If the database is not reachable, comments wait in this browser and are sent on the next visit. ---------------- */
-const SB = 'https://iaezmoevsiyuzyxeszno.supabase.co';
-const SBK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlhZXptb2V2c2l5dXp5eGVzem5vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEyMzk4ODgsImV4cCI6MjEwNjgxNTg4OH0.D8vvGDKSfev6s8VUVm_W0NTfgf5OAFrHb5UHlxOPAmI';
+const SB = 'https://amyfljcjdkrxlatgouvx.supabase.co';
+const SBK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFteWZsamNqZGtyeGxhdGdvdXZ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI3NzA3ODAsImV4cCI6MjA5ODM0Njc4MH0.sc9S_R1G2Ae8iHaXc2502kKcf8bD3ZjuFAOz2OB7b_g';
 const H = { apikey: SBK, Authorization: 'Bearer ' + SBK };
 const VERSION = 'v2.5';
 const QKEY = 'tigrilo-comment-queue';
