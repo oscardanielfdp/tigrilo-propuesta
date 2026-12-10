@@ -36,9 +36,9 @@ const GAL_N = 6; /* every product page shows the same number of photos */
 /* collections: story in her words where she wrote it (launch dates kept for reference, the site shows SEASON) */
 const COL_ORDER = ['hoja-nueva', 'butterfly', 'agua-dulce', 'chicha', 'alma', 'hombre'];
 const COLINFO = {
-  'hoja-nueva': { launch: 'Agosto de 2025', img: w => W(editorial('azura'), w), story: 'Hecha con Hoja Nueva, que rescata, rehabilita y devuelve a la selva animales víctimas del tráfico en Madre de Dios. Las rosetas del tigrillo aparecen entre hojas y líneas que primero parecen rejas y luego se vuelven formas orgánicas, como su regreso a la naturaleza. Margarita y Mara llevan el nombre de felinas del santuario. Los amarres terminan en mostacillas del colectivo Menin Yaby de Cantagallo.' },
-  butterfly: { launch: 'Diciembre de 2024', img: w => W(imgsOf('kusi')[1], w), story: 'Dedicada a las amigas del alma, que recuerdan la inmensa diversidad de mariposas que existen en el mundo: todas con colores y formas distintas, cada una bella a su manera. Estampados de alas de mariposa y peces amazónicos, y tres Kené de la artesana Shipibo Jovita Maynas: Tamara, Nina y Kai.' },
-  'agua-dulce': { launch: 'Diciembre de 2023', img: () => F('inti-umbrella'), story: 'Un homenaje al folklore y al color peruano, de vuelta a las raíces de la infancia. La paleta sale de los colores más vibrantes de la costa, la sierra y la selva. Fue la primera colección con fotos de producto sin modelo.' },
+  'hoja-nueva': { launch: 'Agosto de 2025', img: () => F('hn-portada'), story: 'Hecha con Hoja Nueva, que rescata, rehabilita y devuelve a la selva animales víctimas del tráfico en Madre de Dios. Las rosetas del tigrillo aparecen entre hojas y líneas que primero parecen rejas y luego se vuelven formas orgánicas, como su regreso a la naturaleza. Margarita y Mara llevan el nombre de felinas del santuario. Los amarres terminan en mostacillas del colectivo Menin Yaby de Cantagallo.' },
+  butterfly: { launch: 'Diciembre de 2024', img: () => F('mariposa-portada'), story: 'Dedicada a las amigas del alma, que recuerdan la inmensa diversidad de mariposas que existen en el mundo: todas con colores y formas distintas, cada una bella a su manera. Estampados de alas de mariposa y peces amazónicos, y tres Kené de la artesana Shipibo Jovita Maynas: Tamara, Nina y Kai.' },
+  'agua-dulce': { launch: 'Diciembre de 2023', img: () => F('ad-portada-umbrella'), story: 'Un homenaje al folklore y al color peruano, de vuelta a las raíces de la infancia. La paleta sale de los colores más vibrantes de la costa, la sierra y la selva. Fue la primera colección con fotos de producto sin modelo.' },
   chicha: { launch: 'Enero de 2023', img: w => W(editorial('lima'), w), story: 'Verde lima, rosa neón y azul. Hecha con botellas recicladas y diseñada junto a Jovita Maynas. Quedan las últimas piezas.' },
   alma: { launch: 'Febrero de 2022', img: w => W(editorial('tita'), w), story: 'La primera colección. Nació en Pucallpa con Jovita Maynas, que lleva años diseñando, pintando y bordando las historias de sus ancestros en diseños Kené. Quedan las últimas piezas.' },
   hombre: { launch: 'Enero de 2026', img: w => MEN_PHOTO(w), story: 'Shorts reversibles hechos con Adventure Seeker, para moverse dentro y fuera del agua. Poliéster reciclado de botellas PET, secado rápido y certificado OEKO-TEX. Cada uno cuenta un lugar del Perú, del Huascarán a la corriente de Humboldt.' }
@@ -95,6 +95,7 @@ const NOTES = {
   colecciones: [
     ['.chead h1', 'Colecciones', 'Todas las colecciones, de la próxima a la primera, y Hombre al final. Cada una con su foto, su historia y sus estampados.'],
     ['.cidx', 'Índice fijo', 'Se queda arriba al bajar y marca en qué colección estás. Cada colección lleva su temporada como SS26, sin fechas ni cifras. Se escribe sin barra para que no se confunda con soles.'],
+    ['#c-hoja-nueva .cim', 'Tus portadas', 'Cada colección abre con la foto que elegiste en el Drive: Hoja Nueva, Mariposa y Agua Dulce. La segunda de Agua Dulce abre la colección en el inicio.'],
     ['#c-cacao .cim', 'Cacao', 'Usamos tu portada temporal, los detalles de mostacilla y los dibujos técnicos de los seis estampados. Cuando lleguen las fotos con modelo y la descripción, se llena igual que las demás.'],
     ['.cblk:not(.soon) .cps', 'Estampados', 'Cada estampado lleva a su ficha de producto.'],
     ['.cblk:not(.soon) .btn', 'Ver la colección', 'Abre Bikinis con esta colección ya elegida.']
@@ -465,7 +466,7 @@ const VIEWS = {
     </div></section>`).join('')}`;
   },
   inicio() {
-    const tiles = [['hoja-nueva', W(editorial('azura'), 900)], ['butterfly', W(imgsOf('kusi')[1], 900)], ['agua-dulce', F('inti-umbrella')], ['hombre', MEN_PHOTO(900)]];
+    const tiles = [['hoja-nueva', F('hn-portada')], ['butterfly', F('mariposa-portada')], ['agua-dulce', F('ad-portada-chair')], ['hombre', MEN_PHOTO(900)]];
     return `
     <section class="hero" id="hero">
       <div class="slide on"><img src="${F('cantagallo-portrait')}" alt="">

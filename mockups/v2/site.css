@@ -578,3 +578,6 @@ body:not(.notes) #pins{display:none}
   .clbband{flex-direction:column;align-items:flex-start}
   .clbband h2{font-size:32px}
 }
+
+/* 2026-12-10 Carito's chosen covers: the Hoja Nueva one is landscape, keep the model in frame */
+img[src*="hn-portada"]{object-position:40% 50%}
