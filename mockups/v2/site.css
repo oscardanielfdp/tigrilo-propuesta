@@ -596,8 +596,8 @@ img[src*="hn-portada"]{object-position:40% 50%}
 .bag{display:inline-flex;align-items:center;gap:6px}
 .bagic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
 #cc{font-size:12px;min-width:18px;height:18px;border-radius:9px;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;padding:0 5px;line-height:1}
-.b8{display:inline-flex!important;align-items:center;justify-content:center;gap:8px}
-.btl{width:16px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.b8{display:flex!important;align-items:center;justify-content:center;gap:10px}
+.btl{width:20px;height:36px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
 .found h2{font-size:40px}
 .clbband p+p{margin-top:8px}
 .mvg{display:grid;grid-template-columns:1fr 1fr;gap:56px}

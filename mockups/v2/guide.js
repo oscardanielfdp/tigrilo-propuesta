@@ -54,7 +54,7 @@ site.addEventListener('load', () => { fit(); send({ t: 'notes', on: $('#notesTg'
 const SB = 'https://amyfljcjdkrxlatgouvx.supabase.co';
 const SBK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFteWZsamNqZGtyeGxhdGdvdXZ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI3NzA3ODAsImV4cCI6MjA5ODM0Njc4MH0.sc9S_R1G2Ae8iHaXc2502kKcf8bD3ZjuFAOz2OB7b_g';
 const H = { apikey: SBK, Authorization: 'Bearer ' + SBK };
-const VERSION = 'v2.6';
+const VERSION = 'v2.9';
 const QKEY = 'tigrilo-comment-queue';
 let cmode = false, list = [], online = false, draft = null, files = [];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
