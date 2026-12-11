@@ -581,3 +581,25 @@ body:not(.notes) #pins{display:none}
 
 /* 2026-12-10 Carito's chosen covers: the Hoja Nueva one is landscape, keep the model in frame */
 img[src*="hn-portada"]{object-position:40% 50%}
+
+/* v2.9: press carousel, bag icon, bottle, mission and vision */
+.press .cap{display:block;margin-bottom:22px}
+.marq{overflow:hidden;margin-bottom:56px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mtrack{display:flex;width:max-content;animation:marq 34s linear infinite}
+.marq:hover .mtrack{animation-play-state:paused}
+.mset{display:flex;align-items:center;gap:72px;padding-right:72px}
+.mset img{height:26px;width:auto;max-width:200px;object-fit:contain;filter:brightness(0);opacity:.7}
+.mset img.sq{height:58px}.mset img.vg{height:30px}.mset img.cs{height:24px}
+.press .press2{grid-template-columns:1fr}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mtrack{animation:none;flex-wrap:wrap}.mset[aria-hidden]{display:none}}
+.bag{display:inline-flex;align-items:center;gap:6px}
+.bagic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+#cc{font-size:12px;min-width:18px;height:18px;border-radius:9px;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;padding:0 5px;line-height:1}
+.b8{display:inline-flex!important;align-items:center;justify-content:center;gap:8px}
+.btl{width:16px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.found h2{font-size:40px}
+.clbband p+p{margin-top:8px}
+.mvg{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.mvt{font-family:var(--disp);font-size:28px;line-height:1.25;color:var(--mut)}
+@media (max-width:819px){.mset{gap:40px;padding-right:40px}.mset img{height:20px}.mset img.sq{height:46px}.mset img.vg{height:24px}.mvg{grid-template-columns:1fr;gap:30px}.found h2{font-size:30px}}

@@ -34,9 +34,10 @@ const MEN_PHOTO = w => W(PRODS.find(x => x.p === 'theandinist').img[5], w);
 const GAL_N = 6; /* every product page shows the same number of photos */
 
 /* collections: story in her words where she wrote it (launch dates kept for reference, the site shows SEASON) */
-const COL_ORDER = ['hoja-nueva', 'butterfly', 'agua-dulce', 'chicha', 'alma', 'hombre'];
+/* 2026-12-11: Chicha and Alma hidden from Colecciones until they restock (only a few loose pieces left) */
+const COL_ORDER = ['hoja-nueva', 'butterfly', 'agua-dulce', 'hombre'];
 const COLINFO = {
-  'hoja-nueva': { launch: 'Agosto de 2025', img: () => F('hn-portada'), story: 'Hecha con Hoja Nueva, que rescata, rehabilita y devuelve a la selva animales víctimas del tráfico en Madre de Dios. Las rosetas del tigrillo aparecen entre hojas y líneas que primero parecen rejas y luego se vuelven formas orgánicas, como su regreso a la naturaleza. Margarita y Mara llevan el nombre de felinas del santuario. Los amarres terminan en mostacillas del colectivo Menin Yaby de Cantagallo.' },
+  'hoja-nueva': { launch: 'Agosto de 2025', img: () => F('hn-portada'), story: 'Una colaboración con Hoja Nueva, organización de conservación que rescata, rehabilita y reintegra a su hábitat natural animales víctimas del tráfico ilegal en Madre de Dios. Los estampados cuentan una historia de resiliencia y libertad: las rosetas del tigrillo se entrelazan con hojas y líneas que evocan jaulas y se transforman en formas orgánicas, simbolizando el regreso a la vida silvestre. Cada bikini lleva el nombre de un felino del santuario. Los amarres incorporan mostacillas del colectivo Menin Yaby de Cantagallo.' },
   butterfly: { launch: 'Diciembre de 2024', img: () => F('mariposa-portada'), story: 'Dedicada a las amigas del alma, que recuerdan la inmensa diversidad de mariposas que existen en el mundo: todas con colores y formas distintas, cada una bella a su manera. Estampados de alas de mariposa y peces amazónicos, y tres Kené de la artesana Shipibo Jovita Maynas: Tamara, Nina y Kai.' },
   'agua-dulce': { launch: 'Diciembre de 2023', img: () => F('ad-portada-umbrella'), story: 'Un homenaje al folklore y al color peruano, de vuelta a las raíces de la infancia. La paleta sale de los colores más vibrantes de la costa, la sierra y la selva. Fue la primera colección con fotos de producto sin modelo.' },
   chicha: { launch: 'Enero de 2023', img: w => W(editorial('lima'), w), story: 'Verde lima, rosa neón y azul. Hecha con botellas recicladas y diseñada junto a Jovita Maynas. Quedan las últimas piezas.' },
@@ -48,7 +49,7 @@ const colHref = h => h === 'hombre' ? '#hombre' : '#bikinis/' + h;
 /* 2026-12-07 review: collections read as timeless, so they carry a fashion season (SS) instead of a launch date.
    Butterfly is shown as Mariposa, the name she uses. Cacao is the next collection, photos pending. */
 colOf('butterfly').n = 'Mariposa';
-const SEASON = { cacao: 'SS27', 'hoja-nueva': 'SS26', butterfly: 'SS25', 'agua-dulce': 'SS25', chicha: 'SS24', alma: 'SS23', hombre: 'SS26' };
+const SEASON = { cacao: 'SS27', 'hoja-nueva': 'SS26', butterfly: 'SS25', 'agua-dulce': 'SS24', chicha: 'SS23', alma: 'SS22', hombre: 'SS26' };
 const CACAO = { h: 'cacao', n: 'Cacao', soon: true };
 const IDX_ORDER = ['cacao', ...COL_ORDER];
 const cname = h => h === 'cacao' ? 'Cacao' : colOf(h).n;
@@ -78,8 +79,10 @@ const NOTES = {
     ['.ctiles', 'Colecciones', 'Cada colección con su foto y su temporada (SS26, primavera-verano 2026). Al tocarla se abre Bikinis con esa colección. «Ver todas» lleva a la página de colecciones.'],
     ['.story .vid', 'Historia', 'Las artesanas como protagonistas, con un video en vez de la foto grande.'],
     ['.ig', 'Así lo usan', 'Las fotos se eligen y se suben desde Shopify, sin app. Que se actualice solo con Instagram queda para la segunda etapa.'],
-    ['.press2', 'Prensa y alianzas', 'Asia Sur, Hoja Nueva y Paz Lifestyle llevan su logo real. Cover, La Parlanchina y Adventure Seeker van con un logo provisional hasta tener los suyos.'],
-    ['.news form', 'Newsletter', 'Formulario de Shopify para suscribirse. Ya viene incluido.']
+    ['.marq', 'Prensa', 'Los logos pasan solos, en carrusel. Ya están British Vogue y COSAS. Cuando salga una nota nueva, se suma un logo y listo.'],
+    ['.press2', 'Alianzas', 'Hoja Nueva y Paz Lifestyle llevan su logo real. Adventure Seeker va con uno provisional hasta tener el suyo.'],
+    ['.news h2', 'Descuento de bienvenida', 'Quien deja su correo recibe un código de 10% OFF para su primera compra. Shopify lo envía solo.'],
+    ['.mv', 'Misión y visión', 'La sección ya está lista. Solo falta tu texto.']
   ],
   bikinis: [
     ['.chead h1', 'La tienda', 'Todos los bikinis de mujer en una página, ordenados por colección y por estampado. Cada estampado abre con una foto grande en modelo.'],
@@ -134,7 +137,8 @@ const NOTES = {
   historia: [
     ['.story .vid', 'Video', 'Un video de las artesanas en vez de la foto grande. Solo se carga si lo tocan.'],
     ['.strip', 'Fotos', 'Fotos del Instagram. Los nombres de cada artesana se confirman antes de publicar.'],
-    ['.snotes', 'Notas del estudio', 'Es el blog de Shopify, sin costo extra. Los títulos son de ejemplo.']
+    ['.snotes', 'Notas del estudio', 'Es el blog de Shopify, sin costo extra. Los títulos son de ejemplo.'],
+    ['.nums .b8', 'Botellas', 'El 8 va con el ícono de una botella: un bikini equivale a unas 8 botellas recicladas.']
   ],
   ropa: [
     ['.chead h1', 'Ropa', 'Vestidos, tops y bottoms. La página ya existe en el menú y se llena sola cuando subas los productos con su tipo.'],
@@ -142,7 +146,7 @@ const NOTES = {
   ],
   accesorios: [
     ['.chead h1', 'Accesorios', 'Pareos, calzado, carteras y lo que va a la aventura. Se llenan solos al subir productos.'],
-    ['.catc .colab', 'Pareos con collab', 'Los pareos de Fringe Mod y de Lovie Chocolate viven juntos aquí. Cada uno lleva el nombre de su collab encima del título.'],
+    ['.catc:first-child', 'Pareos', 'Todos los pareos viven aquí, con collab o sin ella. El que es de una collab lleva su etiqueta en el producto, por ejemplo Tigrilo × Fringe Mod.'],
     ['.catc:last-child', 'Selección Tigrilo', 'Productos de otras marcas elegidos por Tigrilo. No es una collab: lleva el nombre de la marca original, sin la ×.']
   ],
   collabs: [
@@ -152,7 +156,8 @@ const NOTES = {
   ],
   tiendas: [
     ['.stores', 'Tiendas', 'Una página simple con las tiendas. Cuando se suma una, se agrega desde Shopify. No necesita app.'],
-    ['.store .lnk', 'Mapa', 'Cada tienda abre Google Maps. Direcciones y horarios por confirmar.']
+    ['.store .lnk', 'Mapa', 'Cada tienda abre Google Maps. Direcciones y horarios por confirmar.'],
+    ['.store a[href*="wa.me"]', 'Showroom privado', 'Abre WhatsApp con un mensaje listo para agendar la cita. Por ahora va a tu número.']
   ]
 };
 
@@ -405,7 +410,7 @@ function video(poster) { const box = $('#vmodal .box'); let im = $('#vposter'); 
 const SET_DEFAULT = 'kira-triangle-bikini-top-pre-order';
 const BUILD_DEFAULT = 'andi-triangle-top';
 const NEW = printsIn(PRODS.filter(x => x.col === 'hoja-nueva'));
-const LOGOS = { prensa: [['asia-sur.svg', 'Asia Sur', 'sq'], ['cover.png', 'Cover'], ['la-parlanchina.png', 'La Parlanchina']], alianzas: [['hoja-nueva.png', 'Hoja Nueva', 'hn'], ['adventure-seeker.png', 'Adventure Seeker'], ['paz-lifestyle.png', 'Paz Lifestyle']] };
+const LOGOS = { prensa: [['british-vogue.png', 'British Vogue', 'vg'], ['cosas.png', 'COSAS', 'cs'], ['asia-sur.svg', 'Asia Sur', 'sq'], ['cover.png', 'Cover'], ['la-parlanchina.png', 'La Parlanchina']], alianzas: [['hoja-nueva.png', 'Hoja Nueva', 'hn'], ['adventure-seeker.png', 'Adventure Seeker'], ['paz-lifestyle.png', 'Paz Lifestyle']] };
 const shopSkeleton = () => `<div id="shopHead"></div><div class="bar"><div class="in" id="filt"></div></div><div class="wrap" id="colBody"></div>`;
 
 function colBlock(h, i) {
@@ -432,7 +437,7 @@ function cacaoBlock() {
     <div class="ctx">
       <span class="ssn">${SEASON.cacao} · Próximamente</span>
       <h2>Cacao</h2>
-      <p class="cst">La próxima colección de Tigrilo, con detalles de mostacilla hechos a mano. Seis estampados en camino.</p>
+      <p class="cst">La naturaleza encuentra su expresión en infinitas formas, colores y texturas. El cacao, con sus tonalidades vibrantes, superficies irregulares y flores delicadas, revela una belleza que habita tanto en lo exuberante como en lo sutil.</p><p class="cst">Esta colección toma inspiración de ese universo para explorar la feminidad en todas sus expresiones: fuerte y delicada, espontánea y cambiante, única e imperfecta. Una interpretación de la naturaleza a través del diseño, donde las formas orgánicas, los contrastes y las texturas celebran la belleza de ser y expresarse libremente.</p>
       <div class="ctech">${CACAO_PRINTS.map(k => `<figure><img src="${I('tech-' + k + '.png')}" alt="" loading="lazy"><figcaption>${cap1(k)}</figcaption></figure>`).join('')}</div>
       <div class="cstrip">${['detalle-2.jpg', 'detalle-3.jpg', 'detalle-5.jpg', 'detalle-4.jpg'].map(f => `<span><img src="${I(f)}" alt="" loading="lazy"></span>`).join('')}</div>
       <form class="notify" onsubmit="event.preventDefault();toast('Gracias. Así avisaría el lanzamiento.')"><input type="email" placeholder="Tu correo" aria-label="Tu correo"><button class="btn">Avísame</button></form>
@@ -441,7 +446,7 @@ function cacaoBlock() {
 /* category pages that open later (Ropa, Accesorios): same template, honest about what is coming */
 const CATS = {
   ropa: { t: 'Ropa', crumb: 'Mujer', p: 'Vestidos, tops y bottoms para después del mar.', subs: [['Vestidos', 'Para la playa y la ciudad.'], ['Tops', 'Para combinar con tus bikinis.'], ['Bottoms', 'Faldas, shorts y pantalones.']] },
-  accesorios: { t: 'Accesorios', crumb: 'Tienda', p: 'Lo que completa el look, del pareo a lo que llevas a la selva.', subs: [['Pareos', 'Con Fringe Mod y con Lovie Chocolate. Cada pareo muestra su collab.', 'Tigrilo × Fringe Mod'], ['Calzado', 'Sandalias y más.'], ['Carteras', 'Para la playa.'], ['Para aventuras', 'Gorros, bolsitas para electrónicos y neceseres hechos con retazos de nuestra producción.'], ['Selección Tigrilo', 'Productos de otras marcas que elegimos para la playa y la selva: bloqueadores y repelentes limpios.', 'Elegidos por Tigrilo']] }
+  accesorios: { t: 'Accesorios', crumb: 'Tienda', p: 'Lo que completa el look, del pareo a lo que llevas a la selva.', subs: [['Pareos', 'Dale un toque especial a tu look de verano con pareos únicos, diseñados en colaboración con artistas peruanos.'], ['Calzado', 'Sandalias y más.'], ['Carteras', 'Para la playa.'], ['Para aventuras', 'Accesorios versátiles y funcionales, pensados para acompañarte dentro y fuera del agua.'], ['Selección Tigrilo', 'Una selección curada de accesorios, objetos y piezas especiales de artistas, artesanas y marcas que admiramos, inspiradas en nuestra cultura y naturaleza.', 'Elegidos por Tigrilo']] }
 };
 function catView(k) {
   const c = CATS[k];
@@ -501,12 +506,18 @@ const VIEWS = {
       <div class="shead"><div><h2>Así lo usan</h2><p>@tigriloswim</p></div></div>
       <div class="ig">${['mariposa-shirt', 'hn-jungle', 'mariposa-coconut', 'hn-bandeau', 'mariposa-boat'].map(f => `<img src="${F(f)}" alt="" loading="lazy">`).join('')}</div>
     </div></section>
-    <section class="sec off press"><div class="wrap press2">
-      ${[['prensa', 'En prensa'], ['alianzas', 'Alianzas']].map(([k, t]) => `<div><span class="cap">${t}</span><div class="logos">${LOGOS[k].map(([f, n, c]) => `<img class="${c || ''}" src="../img/press/${f}" alt="${n}" title="${n}">`).join('')}</div></div>`).join('')}
-    </div></section>
+    <section class="sec off press">
+      <div class="wrap"><span class="cap">As featured in</span></div>
+      <div class="marq" aria-label="Prensa"><div class="mtrack">${[0, 1].map(k => `<div class="mset" ${k ? 'aria-hidden="true"' : ''}>${LOGOS.prensa.map(([f, n, c]) => `<img class="${c || ''}" src="../img/press/${f}" alt="${k ? '' : n}" title="${n}">`).join('')}</div>`).join('')}</div></div>
+      <div class="wrap press2"><div><span class="cap">Alianzas</span><div class="logos">${LOGOS.alianzas.map(([f, n, c]) => `<img class="${c || ''}" src="../img/press/${f}" alt="${n}" title="${n}">`).join('')}</div></div></div>
+    </section>
     <section class="sec"><div class="wrap news">
-      <div><h2>Novedades de Tigrilo</h2><p>Colecciones nuevas e historias del estudio.</p></div>
-      <form onsubmit="event.preventDefault();toast('Gracias. Así se vería la suscripción.')"><input placeholder="Tu correo" aria-label="Tu correo" type="email"><button>Suscribirme</button></form>
+      <div><h2>Regístrate y recibe 10% OFF en tu primera compra</h2><p>Colecciones nuevas e historias del estudio.</p></div>
+      <form onsubmit="event.preventDefault();toast('Gracias. Así llegaría tu código de 10% OFF.')"><input placeholder="Tu correo" aria-label="Tu correo" type="email"><button>Suscribirme</button></form>
+    </div></section>
+    <section class="sec off mv"><div class="wrap mvg">
+      <div><span class="cap">Misión</span><p class="mvt">Aquí va tu misión.</p></div>
+      <div><span class="cap">Visión</span><p class="mvt">Aquí va tu visión.</p></div>
     </div></section>`;
   },
   colecciones() {
@@ -533,19 +544,19 @@ const VIEWS = {
     <section class="sec"><div class="wrap">
       <div class="strip">${[['art-1', 'Kené · Pucallpa'], ['art-3', 'Bordado · Cantagallo'], ['art-jovita', 'Cantagallo'], ['carito-sucy', 'Carito y Sucy']].map(([f, t]) => `<figure><img src="${F(f)}" alt="" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('')}</div>
     </div></section>
-    <div class="wrap"><div class="nums"><div><b>Kené</b><span>Diseño Shipibo-Konibo</span></div><div><b>1 ≈ 8</b><span>Botellas recicladas por bikini</span></div><div><b>Perú</b><span>Hecho con amor</span></div></div></div>
-    <section class="sec"><div class="wrap found"><img src="${F('carito-boat')}" alt="" loading="lazy"><div><span class="cap">Carito, fundadora</span><h2>La naturaleza inspira. Las artesanas le dan vida.</h2><p>Siempre soñé con crear una colección que combinara la biodiversidad del Perú, la conservación y el trabajo de artesanas peruanas.</p></div></div></section>
-    <section class="sec"><div class="wrap clbband"><div><span class="colab">Collabs</span><h2>Lo que hacemos con otras marcas.</h2><p>Adventure Seeker, Fringe Mod y Lovie Chocolate. Cada collab vive en su categoría, con su nombre en el producto.</p></div><a class="btn line" href="#collabs">Ver las collabs</a></div></section>
+    <div class="wrap"><div class="nums"><div><b>Kené</b><span>Diseño Shipibo-Konibo</span></div><div><b class="b8"><svg class="btl" viewBox="0 0 24 40" aria-hidden="true"><path d="M10 2h4v5c0 1 3 3 3 7v22a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V14c0-4 3-6 3-7V2z"/><path d="M7 20h10M7 30h10"/></svg>8</b><span>Botellas recicladas por bikini</span></div><div><b>Perú</b><span>Hecho con amor</span></div></div></div>
+    <section class="sec"><div class="wrap found"><img src="${F('carito-boat')}" alt="" loading="lazy"><div><span class="cap">Carito, fundadora</span><h2>No creo en la moda pasajera, sino en prendas que cuentan historias y te hacen sentir parte de algo más grande.</h2><p>Siempre soñé con crear una colección que reuniera la riqueza de la biodiversidad peruana, el compromiso con la conservación y el talento de nuestras artesanas. Una visión que hoy define la esencia de Tigrilo y continúa inspirándonos a crear con propósito.</p></div></div></section>
+    <section class="sec"><div class="wrap clbband"><div><span class="colab">Alianzas creativas</span><h2>Creemos en crear con propósito.</h2><p>Colaboramos con marcas y proyectos que comparten nuestra admiración por la naturaleza, el valor de nuestra cultura y el espíritu de exploración.</p><p>Descubre nuestras colaboraciones con Lovie Chocolate, Fringe Mod, Hoja Nueva y Adventure Seeker.</p></div><a class="btn line" href="#collabs">Ver las collabs</a></div></section>
     <section class="sec off"><div class="wrap">
       <div class="shead"><div><h2>Notas del estudio</h2></div><a class="lnk">Ver todas</a></div>
       <div class="snotes">${[['ink', 'Alma', 'Pintado a mano con tinta natural de caoba.'], ['art-jovita', 'Kené con Jovita Maynas', 'Cómo nace un estampado en Pucallpa.'], ['amazon-green', 'Hoja Nueva', 'Cada traje de baño apoya la rehabilitación de felinos silvestres.']].map(([f, t, d]) => `<article class="note"><img src="${F(f)}" alt="" loading="lazy"><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
     </div></section>`;
   },
   tiendas() {
-    const S = [['The Showroom', 'Miraflores, Lima'], ['Casa Lerner', 'Lima'], ['Astral Point', 'Punta Hermosa'], ['JW Marriott Lima', 'Miraflores, Lima'], ['Atlas', 'Westfield UTC, San Diego']];
+    const S = [['The Showroom', 'Miraflores, Lima', 'Perú'], ['Casa Lerner', 'Lima', 'Perú'], ['Astral Point', 'Punta Hermosa', 'Perú'], ['Inkaterra Cabo Blanco', 'Cabo Blanco, Piura', 'Perú'], ['Showroom privado', 'Sol de La Molina, Lima', 'Perú', 'cita'], ['Atlas', 'Westfield UTC, San Diego', 'Estados Unidos'], ['Calle Las Ferias', 'Savannah, Georgia', 'Estados Unidos']];
     return `
     <div class="wrap chead"><span class="crumb">Tigrilo</span><h1>Dónde encontrarnos</h1><p>Tiendas donde puedes ver y probarte Tigrilo.</p></div>
-    <section class="sec storesec"><div class="wrap"><div class="stores">${S.map(([n, c]) => `<div class="store"><span class="cap">${c.includes('San Diego') ? 'Estados Unidos' : 'Perú'}</span><b>${n}</b><span>${c}</span><a class="lnk" href="https://www.google.com/maps/search/${encodeURIComponent(n + ' ' + c)}" target="_blank" rel="noopener">Ver en Google Maps</a></div>`).join('')}</div></div></section>`;
+    <section class="sec storesec"><div class="wrap"><div class="stores">${S.map(([n, c, k, cita]) => `<div class="store"><span class="cap">${k}</span><b>${n}</b><span>${c}</span>${cita ? `<span>Solo con cita.</span><a class="lnk" href="https://wa.me/13473234936?text=Hola%20Carito%2C%20quiero%20agendar%20una%20cita%20en%20el%20showroom%20de%20Tigrilo." target="_blank" rel="noopener">Agenda tu cita por WhatsApp</a>` : `<a class="lnk" href="https://www.google.com/maps/search/${encodeURIComponent(n + ' ' + c)}" target="_blank" rel="noopener">Ver en Google Maps</a>`}</div>`).join('')}</div></div></section>`;
   }
 };
 
