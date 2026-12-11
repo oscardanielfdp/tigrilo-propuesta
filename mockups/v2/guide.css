@@ -147,3 +147,4 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .px{font-size:26px;line-height:1;color:#7d786d;padding:0 4px}
 @media (max-width:1100px){.panel{position:fixed;max-height:calc(100vh - 170px)}}
 @media (max-width:700px){.panel{left:8px;right:8px;width:auto;bottom:76px}.cfab{right:12px;bottom:12px}}
+.comp[hidden]{display:none}
