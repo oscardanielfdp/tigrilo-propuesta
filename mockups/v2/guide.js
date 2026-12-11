@@ -22,31 +22,23 @@ addEventListener('resize', fit);
 function send(m) { site.contentWindow && site.contentWindow.postMessage(m, '*'); }
 
 $('#dev').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; dev = b.dataset.d; [...$('#dev').children].forEach(x => x.classList.toggle('on', x === b)); fit(); });
-$('#notesTg').addEventListener('change', e => send({ t: 'notes', on: e.target.checked }));
-$('#nl').addEventListener('click', e => { const li = e.target.closest('li'); if (!li) return; if (!$('#notesTg').checked) { $('#notesTg').checked = true; send({ t: 'notes', on: true }); } send({ t: 'focus', i: +li.dataset.i }); mark(+li.dataset.i); if (innerWidth <= 1100) frame.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 document.addEventListener('click', e => {
   if (e.target.closest('[data-admin]')) $('#am').classList.add('on');
   if (e.target.closest('[data-amclose]') || e.target === $('#am')) $('#am').classList.remove('on');
   if (e.target.closest('[data-rec]')) $('#rec').classList.add('on');
   if (e.target.closest('[data-recclose]') || e.target === $('#rec')) $('#rec').classList.remove('on');
 });
-function mark(i) { active = i; [...$('#nl').children].forEach(li => li.classList.toggle('on', +li.dataset.i === i)); }
 
 addEventListener('message', e => {
   const m = e.data || {};
   if (m.t === 'route') {
-    const key = m.route;
-    $('#pTitle').textContent = TITLES[key] || 'Inicio';
-    $('#nl').innerHTML = m.notes.map(([t, x], i) => `<li data-i="${i}"><i>${i + 1}</i><div><b>${t}</b><p>${x}</p></div></li>`).join('');
-    send({ t: 'notes', on: $('#notesTg').checked });
-    active = -1;
+    send({ t: 'notes', on: false });
   }
-  if (m.t === 'pin') mark(m.i);
   if (m.t === 'route') { send({ t: 'comments', list: numbered() }); if (cmode) send({ t: 'cmode', on: true }); }
   if (m.t === 'cnew') openComposer(m);
   if (m.t === 'cfocus') { tab('com'); const li = document.querySelector(`#clist li[data-id="${m.id}"]`); if (li) { li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); li.classList.add('hl'); setTimeout(() => li.classList.remove('hl'), 1400); } }
 });
-site.addEventListener('load', () => { fit(); send({ t: 'notes', on: $('#notesTg').checked }); });
+site.addEventListener('load', () => { fit(); send({ t: 'notes', on: false }); });
 
 
 /* ---------------- comments: stored in Supabase (table tigrilo_feedback, bucket tigrilo-feedback).
@@ -107,16 +99,19 @@ function drawList() {
     ${c.pending ? '' : `<label class="cdone"><input type="checkbox" data-done="${c.id}" ${c.status === 'done' ? 'checked' : ''}> Resuelto</label>`}</div></li>`).join('');
   send({ t: 'comments', list: all });
 }
-function tab(k) { document.querySelectorAll('.ptabs button').forEach(b => b.classList.toggle('on', b.dataset.pt === k)); $('#pNotes').hidden = k !== 'notas'; $('#pCom').hidden = k !== 'com'; }
-document.querySelector('.ptabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) tab(b.dataset.pt); });
+/* comments live in a floating panel, opened from the button at the bottom right */
+function panel(on) { $('#panel').classList.toggle('open', on); $('#cfab').setAttribute('aria-expanded', on); }
+function tab() { panel(true); }
+$('#cfab').addEventListener('click', () => panel(!$('#panel').classList.contains('open')));
+$('#pClose').addEventListener('click', () => { if (draft) closeComposer(); panel(false); });
 function setCmode(on) { cmode = on; $('#cbt').classList.toggle('on', on); $('#cbt').setAttribute('aria-pressed', on); $('#cbt').lastChild.textContent = on ? 'Toca un punto' : 'Comentar'; send({ t: 'cmode', on }); }
-$('#cbt').addEventListener('click', () => { if (draft) closeComposer(); setCmode(!cmode); if (cmode) { tab('com'); if (innerWidth <= 1100) frame.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+$('#cbt').addEventListener('click', () => { if (draft) closeComposer(); setCmode(!cmode); if (innerWidth <= 1100 && cmode) frame.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 function openComposer(m) {
   draft = m; files = [];
   $('#compWhere').textContent = pageName(m.route) + ' · ' + (m.device === 'mob' ? 'Celular' : 'Escritorio');
   $('#compName').value = localStorage.getItem('tigrilo-comment-name') || 'Carito';
   $('#compTx').value = ''; drawThumbs();
-  $('#comp').hidden = false; $('#comp').classList.add('on');
+  $('#comp').hidden = false; $('#comp').classList.add('on'); panel(true);
   setTimeout(() => $('#compTx').focus(), 60);
 }
 function closeComposer() { draft = null; files = []; $('#comp').hidden = true; $('#comp').classList.remove('on'); setCmode(false); }

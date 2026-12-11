@@ -81,8 +81,7 @@ const NOTES = {
     ['.ig', 'Así lo usan', 'Las fotos se eligen y se suben desde Shopify, sin app. Que se actualice solo con Instagram queda para la segunda etapa.'],
     ['.marq', 'Prensa', 'Los logos pasan solos, en carrusel. Ya están British Vogue y COSAS. Cuando salga una nota nueva, se suma un logo y listo.'],
     ['.press2', 'Alianzas', 'Hoja Nueva y Paz Lifestyle llevan su logo real. Adventure Seeker va con uno provisional hasta tener el suyo.'],
-    ['.news h2', 'Descuento de bienvenida', 'Quien deja su correo recibe un código de 10% OFF para su primera compra. Shopify lo envía solo.'],
-    ['.mv', 'Misión y visión', 'La sección ya está lista. Solo falta tu texto.']
+    ['.news h2', 'Descuento de bienvenida', 'Quien deja su correo recibe un código de 10% OFF para su primera compra. Shopify lo envía solo.']
   ],
   bikinis: [
     ['.chead h1', 'La tienda', 'Todos los bikinis de mujer en una página, ordenados por colección y por estampado. Cada estampado abre con una foto grande en modelo.'],
@@ -138,6 +137,7 @@ const NOTES = {
     ['.story .vid', 'Video', 'Un video de las artesanas en vez de la foto grande. Solo se carga si lo tocan.'],
     ['.strip', 'Fotos', 'Fotos del Instagram. Los nombres de cada artesana se confirman antes de publicar.'],
     ['.snotes', 'Notas del estudio', 'Es el blog de Shopify, sin costo extra. Los títulos son de ejemplo.'],
+    ['.mv', 'Misión y visión', 'La sección ya está lista. Solo falta tu texto.'],
     ['.nums .b8', 'Botellas', 'El 8 va con el ícono de una botella: un bikini equivale a unas 8 botellas recicladas.']
   ],
   ropa: [
@@ -514,10 +514,6 @@ const VIEWS = {
     <section class="sec"><div class="wrap news">
       <div><h2>Regístrate y recibe 10% OFF en tu primera compra</h2><p>Colecciones nuevas e historias del estudio.</p></div>
       <form onsubmit="event.preventDefault();toast('Gracias. Así llegaría tu código de 10% OFF.')"><input placeholder="Tu correo" aria-label="Tu correo" type="email"><button>Suscribirme</button></form>
-    </div></section>
-    <section class="sec off mv"><div class="wrap mvg">
-      <div><span class="cap">Misión</span><p class="mvt">Aquí va tu misión.</p></div>
-      <div><span class="cap">Visión</span><p class="mvt">Aquí va tu visión.</p></div>
     </div></section>`;
   },
   colecciones() {
@@ -546,6 +542,10 @@ const VIEWS = {
     </div></section>
     <div class="wrap"><div class="nums"><div><b>Kené</b><span>Diseño Shipibo-Konibo</span></div><div><b class="b8"><svg class="btl" viewBox="0 0 24 40" aria-hidden="true"><path d="M10 2h4v5c0 1 3 3 3 7v22a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V14c0-4 3-6 3-7V2z"/><path d="M7 20h10M7 30h10"/></svg>8</b><span>Botellas recicladas por bikini</span></div><div><b>Perú</b><span>Hecho con amor</span></div></div></div>
     <section class="sec"><div class="wrap found"><img src="${F('carito-boat')}" alt="" loading="lazy"><div><span class="cap">Carito, fundadora</span><h2>No creo en la moda pasajera, sino en prendas que cuentan historias y te hacen sentir parte de algo más grande.</h2><p>Siempre soñé con crear una colección que reuniera la riqueza de la biodiversidad peruana, el compromiso con la conservación y el talento de nuestras artesanas. Una visión que hoy define la esencia de Tigrilo y continúa inspirándonos a crear con propósito.</p></div></div></section>
+    <section class="sec off mv"><div class="wrap mvg">
+      <div><span class="cap">Misión</span><p class="mvt">Aquí va tu misión.</p></div>
+      <div><span class="cap">Visión</span><p class="mvt">Aquí va tu visión.</p></div>
+    </div></section>
     <section class="sec"><div class="wrap clbband"><div><span class="colab">Alianzas creativas</span><h2>Creemos en crear con propósito.</h2><p>Colaboramos con marcas y proyectos que comparten nuestra admiración por la naturaleza, el valor de nuestra cultura y el espíritu de exploración.</p><p>Descubre nuestras colaboraciones con Lovie Chocolate, Fringe Mod, Hoja Nueva y Adventure Seeker.</p></div><a class="btn line" href="#collabs">Ver las collabs</a></div></section>
     <section class="sec off"><div class="wrap">
       <div class="shead"><div><h2>Notas del estudio</h2></div><a class="lnk">Ver todas</a></div>

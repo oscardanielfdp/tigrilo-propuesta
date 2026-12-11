@@ -7,33 +7,27 @@
 <title>Tigrilo · Prueba funcional</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="guide.css?v=2.9">
+<link rel="stylesheet" href="guide.css?v=2.10">
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="wm">TIGRILO</span><span class="tag">Prueba funcional · v2.9</span></div>
+  <div class="brand"><span class="wm">TIGRILO</span><span class="tag">Prueba funcional · v2.10</span></div>
   <div class="ctl">
     <div class="sw2" id="dev"><button data-d="desk" class="on">Escritorio</button><button data-d="mob">Celular</button></div>
-    <label class="tg"><input type="checkbox" id="notesTg" checked><span></span>Notas</label>
     <button class="cbt" id="cbt" aria-pressed="false"><b>+</b>Comentar</button>
     <button class="shp line" data-rec>Para conversar</button>
     <button class="shp" data-admin>Cómo lo manejas en Shopify</button>
   </div>
 </header>
 
-<div class="intro">
-  <p><b>Carito, esta es la segunda versión, con tus cambios.</b> Los puntos naranjas son nuestras notas. Para dejarnos un comentario, toca «Comentar» y luego el punto de la página. Puedes adjuntar imágenes.</p>
-  <p class="soft">Productos, precios, tallas y fotos son los de tu tienda actual. Colores y tipografías son provisionales.</p>
-</div>
-
 <main class="lay">
   <section class="stage" id="stage">
     <div class="frame desk" id="frame">
       <div class="bbar"><i></i><i></i><i></i><span>tigriloswim.com</span></div>
-      <div class="vp" id="vp"><iframe id="site" src="site.html?notes=1" title="Prueba de la web de Tigrilo"></iframe></div>
+      <div class="vp" id="vp"><iframe id="site" src="site.html" title="Prueba de la web de Tigrilo"></iframe></div>
     </div>
   </section>
-  <aside class="panel">
+  <aside class="panel" id="panel">
     <form class="comp" id="comp" hidden>
       <div class="chd"><b>Nuevo comentario</b><span id="compWhere"></span></div>
       <textarea id="compTx" rows="4" placeholder="¿Qué cambiarías aquí?" required></textarea>
@@ -42,18 +36,14 @@
       <label class="nm">Tu nombre <input id="compName" maxlength="60"></label>
       <div class="cft"><button type="button" class="ccancel" id="compCancel">Cancelar</button><button class="shp" id="compSend">Enviar comentario</button></div>
     </form>
-    <div class="ptabs"><button data-pt="notas" class="on">Notas</button><button data-pt="com">Comentarios <span id="ccount"></span></button></div>
-    <div class="pcard" id="pNotes">
-      <h2 id="pTitle">Inicio</h2>
-      <ol class="nl" id="nl"></ol>
-    </div>
-    <div class="pcard" id="pCom" hidden>
-      <h2>Comentarios</h2>
+    <div class="pcard" id="pCom">
+      <div class="phd"><h2>Comentarios</h2><button class="px" id="pClose" aria-label="Cerrar">&times;</button></div>
       <p class="cinfo" id="cinfo">Toca «Comentar» y luego el punto de la página que quieres comentar.</p>
       <ol class="cl" id="clist"></ol>
     </div>
   </aside>
 </main>
+<button class="cfab" id="cfab" aria-expanded="false">Comentarios <span id="ccount"></span></button>
 
 <div class="am" id="am">
   <div class="amb">
@@ -99,6 +89,6 @@
     </div>
   </div>
 </div>
-<script src="guide.js?v=2.9"></script>
+<script src="guide.js?v=2.10"></script>
 </body>
 </html>
