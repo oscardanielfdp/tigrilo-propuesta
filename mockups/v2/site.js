@@ -1,6 +1,6 @@
 /* Tigrilo v2 working prototype: views, interactions and the guide notes layer.
    Product data, prices, stock and photos come from data.js (her live store). Spanish copy per print in STORY and FEAT. */
-const P = n => '../img/products/' + n + '.webp?v=2.12';
+const P = n => '../img/products/' + n + '.webp?v=2.12.1';
 const F = n => '../img/photos/' + n + '.jpg';
 const W = (u, w = 700) => u + '?width=' + w;
 const $ = (s, r = document) => r.querySelector(s);
