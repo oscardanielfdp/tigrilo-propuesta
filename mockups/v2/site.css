@@ -603,3 +603,14 @@ img[src*="hn-portada"]{object-position:40% 50%}
 .mvg{display:grid;grid-template-columns:1fr 1fr;gap:56px}
 .mvt{font-family:var(--disp);font-size:28px;line-height:1.25;color:var(--mut)}
 @media (max-width:819px){.mset{gap:40px;padding-right:40px}.mset img{height:20px}.mset img.sq{height:46px}.mset img.vg{height:24px}.mvg{grid-template-columns:1fr;gap:30px}.found h2{font-size:30px}}
+
+/* v2.11: press as a small fixed banner, five logos */
+.sec.press{padding:40px 0}
+.plogos{display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.plogos img{height:26px;width:auto;max-width:190px;object-fit:contain;filter:brightness(0);opacity:.7}
+.plogos img.sq{height:58px}.plogos img.vg{height:30px}.plogos img.cs{height:24px}
+@media (max-width:819px){.plogos{justify-content:center;gap:22px 34px}.plogos img{height:20px;max-width:140px}.plogos img.sq{height:46px}.plogos img.vg{height:24px}.plogos img.cs{height:19px}}
+/* v2.11: the model photo fills its grid cell instead of setting the row height (prints with only a top and a bottom) */
+.pg .edit{min-height:220px}
+.pg .edit img{position:absolute;inset:0}
+.pg.flip{grid-auto-flow:row dense}

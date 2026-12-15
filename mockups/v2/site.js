@@ -19,7 +19,7 @@ const soles = n => 'S/ ' + n;
 const firstAvail = x => (x.sizes.find(s => s[1]) || x.sizes[0])[0];
 const swBg = p => `background-image:url(../img/swatches/${p}.webp);background-size:170%;background-position:50% 78%`;
 /* editorial photo per print, picked by hand from her store photos (index into all photos of that print) */
-const EDIT = { mara: 1, margarita: 6, kira: 2, azura: 1, sami: 4, kusi: 8, illari: 7, thalia: 3, leah: 1, amelia: 3, nahla: 6, tamarakene: 1, ninakene: 1, kaikene: 1, marini: 7, inti: 0, lola: 7, andi: 2, tita: 5, almendra: 1, lima: 3, usai: 4 };
+const EDIT = { aurelia: 0, aurelia2: 0, flora: 0, nativa: 0, solana: 0, torampi: 0, valentina: 0, mara: 1, margarita: 6, kira: 2, azura: 1, sami: 4, kusi: 8, illari: 7, thalia: 3, leah: 1, amelia: 3, nahla: 6, tamarakene: 1, ninakene: 1, kaikene: 1, marini: 7, inti: 0, lola: 7, andi: 2, tita: 5, almendra: 1, lima: 3, usai: 4 };
 const imgsOf = p => [...new Set(piecesOf(p).flatMap(x => x.img))];
 const editorial = p => { const l = imgsOf(p); return l[EDIT[p]] || l[l.length - 1]; };
 const WOMEN = COLS.filter(c => c.h !== 'hombre');
@@ -35,8 +35,9 @@ const GAL_N = 6; /* every product page shows the same number of photos */
 
 /* collections: story in her words where she wrote it (launch dates kept for reference, the site shows SEASON) */
 /* 2026-12-11: Chicha and Alma hidden from Colecciones until they restock (only a few loose pieces left) */
-const COL_ORDER = ['hoja-nueva', 'butterfly', 'agua-dulce', 'hombre'];
+const COL_ORDER = ['cacao', 'hoja-nueva', 'butterfly', 'agua-dulce', 'hombre'];
 const COLINFO = {
+  cacao: { launch: 'SS27', img: () => '../img/cacao/portada.jpg', story: 'La naturaleza encuentra su expresión en infinitas formas, colores y texturas. El cacao, con sus tonalidades vibrantes, superficies irregulares y flores delicadas, revela una belleza que habita tanto en lo exuberante como en lo sutil.</p><p class="cst">Esta colección toma inspiración de ese universo para explorar la feminidad en todas sus expresiones: fuerte y delicada, espontánea y cambiante, única e imperfecta. Una interpretación de la naturaleza a través del diseño, donde las formas orgánicas, los contrastes y las texturas celebran la belleza de ser y expresarse libremente.' },
   'hoja-nueva': { launch: 'Agosto de 2025', img: () => F('hn-portada'), story: 'Una colaboración con Hoja Nueva, organización de conservación que rescata, rehabilita y reintegra a su hábitat natural animales víctimas del tráfico ilegal en Madre de Dios. Los estampados cuentan una historia de resiliencia y libertad: las rosetas del tigrillo se entrelazan con hojas y líneas que evocan jaulas y se transforman en formas orgánicas, simbolizando el regreso a la vida silvestre. Cada bikini lleva el nombre de un felino del santuario. Los amarres incorporan mostacillas del colectivo Menin Yaby de Cantagallo.' },
   butterfly: { launch: 'Diciembre de 2024', img: () => F('mariposa-portada'), story: 'Dedicada a las amigas del alma, que recuerdan la inmensa diversidad de mariposas que existen en el mundo: todas con colores y formas distintas, cada una bella a su manera. Estampados de alas de mariposa y peces amazónicos, y tres Kené de la artesana Shipibo Jovita Maynas: Tamara, Nina y Kai.' },
   'agua-dulce': { launch: 'Diciembre de 2023', img: () => F('ad-portada-umbrella'), story: 'Un homenaje al folklore y al color peruano, de vuelta a las raíces de la infancia. La paleta sale de los colores más vibrantes de la costa, la sierra y la selva. Fue la primera colección con fotos de producto sin modelo.' },
@@ -51,12 +52,12 @@ const colHref = h => h === 'hombre' ? '#hombre' : '#bikinis/' + h;
 colOf('butterfly').n = 'Mariposa';
 const SEASON = { cacao: 'SS27', 'hoja-nueva': 'SS26', butterfly: 'SS25', 'agua-dulce': 'SS24', chicha: 'SS23', alma: 'SS22', hombre: 'SS26' };
 const CACAO = { h: 'cacao', n: 'Cacao', soon: true };
-const IDX_ORDER = ['cacao', ...COL_ORDER];
+const IDX_ORDER = COL_ORDER;
 const cname = h => h === 'cacao' ? 'Cacao' : colOf(h).n;
 
 /* colour filter: one short list we propose, each print in one or two colours */
-const COLORS = [['verde', 'Verde', '#6f9a3a'], ['azul', 'Azul', '#2f5e8f'], ['turquesa', 'Turquesa', '#2aa3a0'], ['rosa', 'Rosa', '#e8728a'], ['naranja', 'Naranja', '#ee7a3a'], ['amarillo', 'Amarillo', '#f0b542'], ['tierra', 'Tierra', '#6b4a3a'], ['blanco', 'Blanco', '#f3f1ec']];
-const PCOLOR = { almendra: ['verde'], amelia: ['azul'], andi: ['rosa'], azura: ['azul'], illari: ['naranja'], inti: ['amarillo'], kaikene: ['tierra'], kira: ['verde'], kusi: ['tierra'], leah: ['turquesa'], lima: ['verde'], lola: ['rosa'], mara: ['turquesa'], margarita: ['blanco'], marini: ['turquesa'], nahla: ['turquesa'], ninakene: ['naranja'], sami: ['verde'], tamarakene: ['verde'], thalia: ['naranja'], tita: ['azul'], usai: ['azul'] };
+const COLORS = [['verde', 'Verde', '#6f9a3a'], ['azul', 'Azul', '#2f5e8f'], ['turquesa', 'Turquesa', '#2aa3a0'], ['rosa', 'Rosa', '#e8728a'], ['naranja', 'Naranja', '#ee7a3a'], ['amarillo', 'Amarillo', '#f0b542'], ['rojo', 'Rojo', '#d8402c'], ['vino', 'Vino', '#6e1f2c'], ['tierra', 'Tierra', '#6b4a3a'], ['blanco', 'Blanco', '#f3f1ec']];
+const PCOLOR = { aurelia: ['azul'], aurelia2: ['vino'], flora: ['amarillo'], nativa: ['tierra'], solana: ['azul'], torampi: ['tierra'], valentina: ['rojo'], almendra: ['verde'], amelia: ['azul'], andi: ['rosa'], azura: ['azul'], illari: ['naranja'], inti: ['amarillo'], kaikene: ['tierra'], kira: ['verde'], kusi: ['tierra'], leah: ['turquesa'], lima: ['verde'], lola: ['rosa'], mara: ['turquesa'], margarita: ['blanco'], marini: ['turquesa'], nahla: ['turquesa'], ninakene: ['naranja'], sami: ['verde'], tamarakene: ['verde'], thalia: ['naranja'], tita: ['azul'], usai: ['azul'] };
 
 /* collabs: in Shopify this is the Vendor field, already used for Adventure Seeker */
 const COLLAB = x => x.col === 'hombre' ? 'Adventure Seeker' : '';
@@ -79,8 +80,7 @@ const NOTES = {
     ['.ctiles', 'Colecciones', 'Cada colección con su foto y su temporada (SS26, primavera-verano 2026). Al tocarla se abre Bikinis con esa colección. «Ver todas» lleva a la página de colecciones.'],
     ['.story .vid', 'Historia', 'Las artesanas como protagonistas, con un video en vez de la foto grande.'],
     ['.ig', 'Así lo usan', 'Las fotos se eligen y se suben desde Shopify, sin app. Que se actualice solo con Instagram queda para la segunda etapa.'],
-    ['.marq', 'Prensa', 'Los logos pasan solos, en carrusel. Ya están British Vogue y COSAS. Cuando salga una nota nueva, se suma un logo y listo.'],
-    ['.press2', 'Alianzas', 'Hoja Nueva y Paz Lifestyle llevan su logo real. Adventure Seeker va con uno provisional hasta tener el suyo.'],
+    ['.plogos', 'Prensa', 'Un banner chico y fijo con Vogue, Cover, Asia Sur, COSAS y La Parlanchina.'],
     ['.news h2', 'Descuento de bienvenida', 'Quien deja su correo recibe un código de 10% OFF para su primera compra. Shopify lo envía solo.']
   ],
   bikinis: [
@@ -98,13 +98,13 @@ const NOTES = {
     ['.chead h1', 'Colecciones', 'Todas las colecciones, de la próxima a la primera, y Hombre al final. Cada una con su foto, su historia y sus estampados.'],
     ['.cidx', 'Índice fijo', 'Se queda arriba al bajar y marca en qué colección estás. Cada colección lleva su temporada como SS26, sin fechas ni cifras. Se escribe sin barra para que no se confunda con soles.'],
     ['#c-hoja-nueva .cim', 'Tus portadas', 'Cada colección abre con la foto que elegiste en el Drive: Hoja Nueva, Mariposa y Agua Dulce. La segunda de Agua Dulce abre la colección en el inicio.'],
-    ['#c-cacao .cim', 'Cacao', 'Usamos tu portada temporal, los detalles de mostacilla y los dibujos técnicos de los seis estampados. Cuando lleguen las fotos con modelo y la descripción, se llena igual que las demás.'],
-    ['.cblk:not(.soon) .cps', 'Estampados', 'Cada estampado lleva a su ficha de producto.'],
-    ['.cblk:not(.soon) .btn', 'Ver la colección', 'Abre Bikinis con esta colección ya elegida.']
+    ['#c-cacao .cstrip', 'Cacao', 'Ya con tus fotos flotantes. Portada temporal hasta tener las fotos con modelo.'],
+    ['.cblk .cps', 'Estampados', 'Cada estampado lleva a su ficha de producto.'],
+    ['.cblk .btn', 'Ver la colección', 'Abre Bikinis con esta colección ya elegida.']
   ],
   arma: [
     ['.chead h1', 'Arma tu bikini', 'Se elige el estampado y se combinan forma y talla del top y del bottom.'],
-    ['#armaBuilder .stage', 'Las dos piezas', 'Cada pieza cambia de forma con sus flechas y se ve completa. Agua Dulce ya flota sin fondo. Los demás estampados usan la foto de estudio hasta el shooting del 10.'],
+    ['#armaBuilder .stage', 'Las dos piezas', 'Cada pieza cambia de forma con sus flechas y se ve completa. Cacao y Agua Dulce ya flotan sin fondo. Los demás estampados usan la foto de estudio.'],
     ['#armaBuilder .psgs', 'Todos los estampados', 'Los que tienen top y bottom, agrupados por colección. Solo se combina el mismo estampado.'],
     ['#armaBuilder [data-add]', 'Un solo botón', 'Agrega el set a la bolsa, cada pieza con su talla. Para llevar una sola pieza, se desmarca la otra.']
   ],
@@ -408,9 +408,9 @@ function video(poster) { const box = $('#vmodal .box'); let im = $('#vposter'); 
 
 /* ---------------- views ---------------- */
 const SET_DEFAULT = 'kira-triangle-bikini-top-pre-order';
-const BUILD_DEFAULT = 'andi-triangle-top';
+const BUILD_DEFAULT = 'aurelia-triangle-top-cacao';
 const NEW = printsIn(PRODS.filter(x => x.col === 'hoja-nueva'));
-const LOGOS = { prensa: [['british-vogue.png', 'British Vogue', 'vg'], ['cosas.png', 'COSAS', 'cs'], ['asia-sur.svg', 'Asia Sur', 'sq'], ['cover.png', 'Cover'], ['la-parlanchina.png', 'La Parlanchina']], alianzas: [['hoja-nueva.png', 'Hoja Nueva', 'hn'], ['adventure-seeker.png', 'Adventure Seeker'], ['paz-lifestyle.png', 'Paz Lifestyle']] };
+const LOGOS = { prensa: [['british-vogue.png', 'Vogue', 'vg'], ['cover.png', 'Cover'], ['asia-sur.svg', 'Asia Sur', 'sq'], ['cosas.png', 'COSAS', 'cs'], ['la-parlanchina.png', 'La Parlanchina']], alianzas: [['hoja-nueva.png', 'Hoja Nueva', 'hn'], ['adventure-seeker.png', 'Adventure Seeker'], ['paz-lifestyle.png', 'Paz Lifestyle']] };
 const shopSkeleton = () => `<div id="shopHead"></div><div class="bar"><div class="in" id="filt"></div></div><div class="wrap" id="colBody"></div>`;
 
 function colBlock(h, i) {
@@ -506,11 +506,10 @@ const VIEWS = {
       <div class="shead"><div><h2>Así lo usan</h2><p>@tigriloswim</p></div></div>
       <div class="ig">${['mariposa-shirt', 'hn-jungle', 'mariposa-coconut', 'hn-bandeau', 'mariposa-boat'].map(f => `<img src="${F(f)}" alt="" loading="lazy">`).join('')}</div>
     </div></section>
-    <section class="sec off press">
-      <div class="wrap"><span class="cap">As featured in</span></div>
-      <div class="marq" aria-label="Prensa"><div class="mtrack">${[0, 1].map(k => `<div class="mset" ${k ? 'aria-hidden="true"' : ''}>${LOGOS.prensa.map(([f, n, c]) => `<img class="${c || ''}" src="../img/press/${f}" alt="${k ? '' : n}" title="${n}">`).join('')}</div>`).join('')}</div></div>
-      <div class="wrap press2"><div><span class="cap">Alianzas</span><div class="logos">${LOGOS.alianzas.map(([f, n, c]) => `<img class="${c || ''}" src="../img/press/${f}" alt="${n}" title="${n}">`).join('')}</div></div></div>
-    </section>
+    <section class="sec off press"><div class="wrap">
+      <span class="cap">As featured in</span>
+      <div class="plogos">${LOGOS.prensa.map(([f, n, c]) => `<img class="${c || ''}" src="../img/press/${f}" alt="${n}" title="${n}">`).join('')}</div>
+    </div></section>
     <section class="sec"><div class="wrap news">
       <div><h2>Regístrate y recibe 10% OFF en tu primera compra</h2><p>Colecciones nuevas e historias del estudio.</p></div>
       <form onsubmit="event.preventDefault();toast('Gracias. Así llegaría tu código de 10% OFF.')"><input placeholder="Tu correo" aria-label="Tu correo" type="email"><button>Suscribirme</button></form>
@@ -520,7 +519,7 @@ const VIEWS = {
     return `
     <div class="wrap chead"><span class="crumb">Tienda</span><h1>Colecciones</h1><p>Cada colección pinta una parte de la Amazonía y del Perú. Las anteriores siguen a la venta mientras queden piezas.</p></div>
     <nav class="cidx" aria-label="Colecciones"><div class="wrap">${IDX_ORDER.map(h => `<a href="#colecciones/${h}" data-cidx="${h}">${cname(h)}<small>${SEASON[h]}</small></a>`).join('')}</div></nav>
-    ${cacaoBlock()}${COL_ORDER.map((h, i) => colBlock(h, i + 1)).join('')}`;
+    ${COL_ORDER.map((h, i) => colBlock(h, i)).join('')}`;
   },
   arma() {
     return `
