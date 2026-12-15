@@ -1,6 +1,6 @@
 /* Tigrilo v2 working prototype: views, interactions and the guide notes layer.
    Product data, prices, stock and photos come from data.js (her live store). Spanish copy per print in STORY and FEAT. */
-const P = n => '../img/products/' + n + '.webp?v=2.11.1';
+const P = n => '../img/products/' + n + '.webp?v=2.12';
 const F = n => '../img/photos/' + n + '.jpg';
 const W = (u, w = 700) => u + '?width=' + w;
 const $ = (s, r = document) => r.querySelector(s);
@@ -17,9 +17,13 @@ const KIND = { top: 'Top', bot: 'Bottom', one: 'Entero', short: 'Short' };
 const pname = x => x.kind === 'short' ? 'Short reversible ' + x.pn : KIND[x.kind] + ' ' + x.shape + ' ' + x.pn;
 const soles = n => 'S/ ' + n;
 const firstAvail = x => (x.sizes.find(s => s[1]) || x.sizes[0])[0];
-const swBg = p => `background-image:url(../img/swatches/${p}.webp);background-size:170%;background-position:50% 78%`;
+/* reversible prints (2026-12-15): two-tone swatch, both colours in the filter, and a button to see the other side where we have its photo */
+const REV = { aurelia: 1, solana: 1 };
+/* Carito's flats in her shared Photoshop frame (Cacao on): shown whole, so every piece keeps the same scale */
+const FRAMED = x => !!x.cut && x.col === 'cacao';
+const swBg = p => REV[p] ? `background-image:url(../img/swatches/${p}-rev.webp);background-size:cover` : `background-image:url(../img/swatches/${p}.webp);background-size:170%;background-position:50% 78%`;
 /* editorial photo per print, picked by hand from her store photos (index into all photos of that print) */
-const EDIT = { aurelia: 0, aurelia2: 0, flora: 0, nativa: 0, solana: 0, torampi: 0, valentina: 0, mara: 1, margarita: 6, kira: 2, azura: 1, sami: 4, kusi: 8, illari: 7, thalia: 3, leah: 1, amelia: 3, nahla: 6, tamarakene: 1, ninakene: 1, kaikene: 1, marini: 7, inti: 0, lola: 7, andi: 2, tita: 5, almendra: 1, lima: 3, usai: 4 };
+const EDIT = { aurelia: 0, flora: 0, nativa: 0, solana: 0, torampi: 0, valentina: 0, mara: 1, margarita: 6, kira: 2, azura: 1, sami: 4, kusi: 8, illari: 7, thalia: 3, leah: 1, amelia: 3, nahla: 6, tamarakene: 1, ninakene: 1, kaikene: 1, marini: 7, inti: 0, lola: 7, andi: 2, tita: 5, almendra: 1, lima: 3, usai: 4 };
 const imgsOf = p => [...new Set(piecesOf(p).flatMap(x => x.img))];
 const editorial = p => { const l = imgsOf(p); return l[EDIT[p]] || l[l.length - 1]; };
 const WOMEN = COLS.filter(c => c.h !== 'hombre');
@@ -57,7 +61,7 @@ const cname = h => h === 'cacao' ? 'Cacao' : colOf(h).n;
 
 /* colour filter: one short list we propose, each print in one or two colours */
 const COLORS = [['verde', 'Verde', '#6f9a3a'], ['azul', 'Azul', '#2f5e8f'], ['turquesa', 'Turquesa', '#2aa3a0'], ['rosa', 'Rosa', '#e8728a'], ['naranja', 'Naranja', '#ee7a3a'], ['amarillo', 'Amarillo', '#f0b542'], ['rojo', 'Rojo', '#d8402c'], ['vino', 'Vino', '#6e1f2c'], ['tierra', 'Tierra', '#6b4a3a'], ['blanco', 'Blanco', '#f3f1ec']];
-const PCOLOR = { aurelia: ['azul'], aurelia2: ['vino'], flora: ['amarillo'], nativa: ['tierra'], solana: ['azul'], torampi: ['tierra'], valentina: ['rojo'], almendra: ['verde'], amelia: ['azul'], andi: ['rosa'], azura: ['azul'], illari: ['naranja'], inti: ['amarillo'], kaikene: ['tierra'], kira: ['verde'], kusi: ['tierra'], leah: ['turquesa'], lima: ['verde'], lola: ['rosa'], mara: ['turquesa'], margarita: ['blanco'], marini: ['turquesa'], nahla: ['turquesa'], ninakene: ['naranja'], sami: ['verde'], tamarakene: ['verde'], thalia: ['naranja'], tita: ['azul'], usai: ['azul'] };
+const PCOLOR = { aurelia: ['azul', 'vino'], flora: ['amarillo'], nativa: ['rosa'], solana: ['azul', 'rojo'], torampi: ['tierra'], valentina: ['naranja'], almendra: ['verde'], amelia: ['azul'], andi: ['rosa'], azura: ['azul'], illari: ['naranja'], inti: ['amarillo'], kaikene: ['tierra'], kira: ['verde'], kusi: ['tierra'], leah: ['turquesa'], lima: ['verde'], lola: ['rosa'], mara: ['turquesa'], margarita: ['blanco'], marini: ['turquesa'], nahla: ['turquesa'], ninakene: ['naranja'], sami: ['verde'], tamarakene: ['verde'], thalia: ['naranja'], tita: ['azul'], usai: ['azul'] };
 
 /* collabs: in Shopify this is the Vendor field, already used for Adventure Seeker */
 const COLLAB = x => x.col === 'hombre' ? 'Adventure Seeker' : '';
@@ -104,7 +108,8 @@ const NOTES = {
   ],
   arma: [
     ['.chead h1', 'Arma tu bikini', 'Se elige el estampado y se combinan forma y talla del top y del bottom.'],
-    ['#armaBuilder .stage', 'Las dos piezas', 'Cada pieza cambia de forma con sus flechas y se ve completa. Cacao y Agua Dulce ya flotan sin fondo. Los demás estampados usan la foto de estudio.'],
+    ['#armaBuilder .stage', 'Las dos piezas', 'Cada pieza se ve completa, con sus tiras, y las flechas van encima de la foto. Las fotos de Cacao usan tu marco de Photoshop tal cual, así todas tienen la misma escala. Los demás estampados se igualan cuando lleguen en ese marco.'],
+    ['#armaBuilder .flipb', 'Reversible', 'En los reversibles este botón muestra el otro lado. El círculo del estampado lleva los dos colores. En la tienda, al pasar el mouse se voltea.'],
     ['#armaBuilder .psgs', 'Todos los estampados', 'Los que tienen top y bottom, agrupados por colección. Solo se combina el mismo estampado.'],
     ['#armaBuilder [data-add]', 'Un solo botón', 'Agrega el set a la bolsa, cada pieza con su talla. Para llevar una sola pieza, se desmarca la otra.']
   ],
@@ -207,14 +212,14 @@ function renderMore(p, curIds) {
 
 /* ---------------- set builder: product page, Arma tu bikini page and home ---------------- */
 function builder(root, x, opts = {}) {
-  const st = { p: x.p, t: null, b: null, size: {}, use: { t: true, b: true }, model: false, ph: 0 };
+  const st = { p: x.p, t: null, b: null, size: {}, use: { t: true, b: true }, model: false, ph: 0, flip: false };
   const pick = (want) => {
     const T = tops(st.p), B = bots(st.p);
     st.t = (T.find(y => want && y.id === want.id) || T.find(y => st.t && y.shape === st.t.shape) || T.find(y => y.cut) || T[0]) || null;
     st.b = (B.find(y => want && y.id === want.id) || B.find(y => st.b && y.shape === st.b.shape) || B.find(y => y.cut && y.sizes.some(z => z[1])) || B.find(y => y.cut) || B[0]) || null;
     st.use.t = !!st.t; st.use.b = !!st.b;
     if (st.t) st.size.t = firstAvail(st.t); if (st.b) st.size.b = firstAvail(st.b);
-    st.ph = 0;
+    st.ph = 0; st.flip = false;
   };
   pick(x);
   const cycle = (k, d) => { const list = k === 't' ? tops(st.p) : bots(st.p), cur = st[k]; st[k] = list[(list.indexOf(cur) + d + list.length) % list.length]; st.size[k] = firstAvail(st[k]); };
@@ -234,9 +239,9 @@ function builder(root, x, opts = {}) {
   /* each piece is shown whole: floating cutout where it exists, else the full product photo of the piece */
   const piece = k => {
     const y = st[k]; if (!y) return '';
-    const im = y.cut ? `<img class="${st.use[k] ? '' : 'off'}" src="${P(y.cut)}" alt="${pname(y)}">`
+    const im = y.cut ? `<img class="${st.use[k] ? '' : 'off'}" src="${P(st.flip && y.back ? y.back : y.cut)}" alt="${pname(y)}">`
       : `<div class="pcrop ${st.use[k] ? '' : 'off'}"><img src="${prodImg(y).src}" alt="${pname(y)}"></div>`;
-    return `<div class="pc ${y.cut ? 'cut' : ''}"><button class="sa" data-cyc="${k}:-1" aria-label="Forma anterior">&#8249;</button>${im}<button class="sa" data-cyc="${k}:1" aria-label="Forma siguiente">&#8250;</button></div>`;
+    return `<div class="pc ${y.cut ? 'cut' : ''} ${FRAMED(y) ? 'fr' : ''}"><button class="sa" data-cyc="${k}:-1" aria-label="Forma anterior">&#8249;</button>${im}<button class="sa" data-cyc="${k}:1" aria-label="Forma siguiente">&#8250;</button></div>`;
   };
   function draw() {
     const sel = [st.t, st.b].filter(Boolean);
@@ -248,6 +253,7 @@ function builder(root, x, opts = {}) {
       <div class="gal">
         <div class="stage ${st.model ? 'model' : ''}">
           <div class="seg"><button class="${st.model ? '' : 'on'}" data-model="0">Producto</button><button class="${st.model ? 'on' : ''}" data-model="1">En modelo</button></div>
+          ${REV[st.p] && !st.model ? `<button class="flipb ${st.flip ? 'on' : ''}" data-flip ${(st.t || st.b).back ? '' : 'disabled'} title="${(st.t || st.b).back ? 'Ver el otro lado' : 'Foto del otro lado en camino'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Reversible</button>` : ''}
           ${piece('t')}${piece('b')}
           <img class="mod" src="${W(photos[st.ph] || photos[0], 1100)}" alt="">
         </div>
@@ -273,6 +279,7 @@ function builder(root, x, opts = {}) {
     if (d.shape) { const [k, id] = d.shape.split(':'); st[k] = byId[id]; st.size[k] = firstAvail(st[k]); return draw(); }
     if (d.size) { const [k, z] = d.size.split(':'); st.size[k] = z; return draw(); }
     if (d.cyc) { const [k, dir] = d.cyc.split(':'); cycle(k, +dir); return draw(); }
+    if (b.hasAttribute('data-flip')) { st.flip = !st.flip; return draw(); }
     if (d.model !== undefined) { st.model = d.model === '1'; return draw(); }
     if (d.ph !== undefined) { st.ph = +d.ph; st.model = true; return draw(); }
     if (b.hasAttribute('data-add')) {
@@ -511,7 +518,7 @@ const VIEWS = {
       <div class="plogos">${LOGOS.prensa.map(([f, n, c]) => `<img class="${c || ''}" src="../img/press/${f}" alt="${n}" title="${n}">`).join('')}</div>
     </div></section>
     <section class="sec"><div class="wrap news">
-      <div><h2>Regístrate y recibe 10% OFF en tu primera compra</h2><p>Colecciones nuevas e historias del estudio.</p></div>
+      <div><h2>Regístrate y recibe 10% OFF <br class="dk">en tu primera compra</h2><p>Colecciones nuevas e historias del estudio.</p></div>
       <form onsubmit="event.preventDefault();toast('Gracias. Así llegaría tu código de 10% OFF.')"><input placeholder="Tu correo" aria-label="Tu correo" type="email"><button>Suscribirme</button></form>
     </div></section>`;
   },
@@ -561,7 +568,7 @@ const VIEWS = {
 
 function card(x) {
   const pi = prodImg(x);
-  return `<div class="card" data-id="${x.id}"><a class="tile ${pi.cut ? 'cut' : ''}" href="#ficha/${x.id}"><img class="a" src="${pi.src}" alt="${pname(x)}" loading="lazy"><img class="b" src="${modelImg(x)}" alt="" loading="lazy">
+  return `<div class="card" data-id="${x.id}"><a class="tile ${pi.cut ? 'cut' : ''} ${FRAMED(x) ? 'fr' : ''}" href="#ficha/${x.id}"><img class="a" src="${pi.src}" alt="${pname(x)}" loading="lazy"><img class="b${x.back ? ' bk' : ''}" src="${x.back ? P(x.back) : modelImg(x)}" alt="" loading="lazy">${REV[x.p] ? '<span class="revtag">Reversible</span>' : ''}
     <div class="qa"><small>Agregar rápido</small><div class="szs">${x.sizes.map(([z, a]) => `<button class="${a ? '' : 'out'}" data-quick="${x.id}:${z}" ${a ? '' : 'disabled'}>${z}</button>`).join('')}</div></div>
     <button class="plus" data-plus="${x.id}" aria-label="Agregar ${pname(x)}">+</button></a>
     ${colabTag(x)}<h3><a href="#ficha/${x.id}">${pname(x)}</a></h3><div class="pr">${soles(x.price)}</div></div>`;
