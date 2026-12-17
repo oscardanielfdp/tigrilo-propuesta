@@ -1,6 +1,6 @@
 /* Tigrilo v2 working prototype: views, interactions and the guide notes layer.
    Product data, prices, stock and photos come from data.js (her live store). Spanish copy per print in STORY and FEAT. */
-const P = n => '../img/products/' + n + '.webp?v=2.12.1';
+const P = n => '../img/products/' + n + '.webp?v=2.13';
 const F = n => '../img/photos/' + n + '.jpg';
 const W = (u, w = 700) => u + '?width=' + w;
 const $ = (s, r = document) => r.querySelector(s);
@@ -19,8 +19,8 @@ const soles = n => 'S/ ' + n;
 const firstAvail = x => (x.sizes.find(s => s[1]) || x.sizes[0])[0];
 /* reversible prints (2026-12-15): two-tone swatch, both colours in the filter, and a button to see the other side where we have its photo */
 const REV = { aurelia: 1, solana: 1 };
-/* Carito's flats in her shared Photoshop frame (Cacao on): shown whole, so every piece keeps the same scale */
-const FRAMED = x => !!x.cut && x.col === 'cacao';
+/* Carito's flats in her shared Photoshop frame (Cacao, Hoja Nueva and Mariposa): shown whole, so every piece keeps the same scale */
+const FRAMED = x => !!x.cut && ['cacao', 'hoja-nueva', 'butterfly'].includes(x.col);
 const swBg = p => REV[p] ? `background-image:url(../img/swatches/${p}-rev.webp);background-size:cover` : `background-image:url(../img/swatches/${p}.webp);background-size:170%;background-position:50% 78%`;
 /* editorial photo per print, picked by hand from her store photos (index into all photos of that print) */
 const EDIT = { aurelia: 0, flora: 0, nativa: 0, solana: 0, torampi: 0, valentina: 0, mara: 1, margarita: 6, kira: 2, azura: 1, sami: 4, kusi: 8, illari: 7, thalia: 3, leah: 1, amelia: 3, nahla: 6, tamarakene: 1, ninakene: 1, kaikene: 1, marini: 7, inti: 0, lola: 7, andi: 2, tita: 5, almendra: 1, lima: 3, usai: 4 };
@@ -32,7 +32,7 @@ const SHOP = PRODS.filter(x => x.col !== 'hombre');
 const SHORTP = { sundrift: [1, 3], jungleboy: [0, 2], thehumboldt: [0, 3], theandinist: [1, 0] };
 /* Men's shorts show flat photos on grey, both sides of the reversible (example photos from her 2024 flats folder) */
 const FLAT = p => ['sundrift', 'theandinist', 'thehumboldt', 'jungleboy'].includes(p) ? ['../img/flats/' + p + '-a.jpg', '../img/flats/' + p + '-b.jpg'] : null;
-const prodImg = x => x.kind === 'short' && FLAT(x.p) ? { src: FLAT(x.p)[0] } : x.cut ? { src: P(x.cut), cut: 1 } : PIECE[x.id] ? { src: '../img/pieces/' + x.id + '.jpg' } : { src: W(x.img[x.kind === 'short' ? SHORTP[x.p][0] : 0]) };
+const prodImg = x => x.photo ? { src: x.photo } : x.kind === 'short' && FLAT(x.p) ? { src: FLAT(x.p)[0] } : x.cut ? { src: P(x.cut), cut: 1 } : PIECE[x.id] ? { src: '../img/pieces/' + x.id + '.jpg' } : { src: W(x.img[x.kind === 'short' ? SHORTP[x.p][0] : 0]) };
 const modelImg = x => W(x.img[x.kind === 'short' ? SHORTP[x.p][1] : 0]);
 const MEN_PHOTO = w => W(PRODS.find(x => x.p === 'theandinist').img[5], w);
 const GAL_N = 6; /* every product page shows the same number of photos */
@@ -75,27 +75,30 @@ const COLLABS = [
 /* ---------------- notes per view ---------------- */
 const NOTES = {
   inicio: [
-    ['.hero', 'Portada', 'Dos diapositivas, cada una con su frase y sus botones. Cada una puede ser un video: primero carga la foto y luego el video, así la página no se pone lenta.'],
-    ['.slide.on .play', 'Video', 'Mientras llegan los videos, queda la foto con este botón. Al tocarlo se abre el video.'],
-    ['.hdr nav', 'Menú', 'Mujer, Hombre, Accesorios, Colecciones e Historia. Mujer y Accesorios abren su lista al pasar el mouse. Ropa y Accesorios ya tienen su lugar y se llenan cuando suban productos. Collabs y Tiendas van en el footer.'],
+    ['.ann', 'Barra de anuncios', 'Varios mensajes que van rotando solos. En Shopify los cambias para fechas especiales, promociones o envío gratis. Los de ahora son de ejemplo.'],
+    ['.hero', 'Portada', 'Tu foto de Cacao a todo el ancho, recortada para que salga solo ella, sin texto encima. Más adelante puede ser un video.'],
+    ['.hdr .srch', 'Buscar', 'La lupa abre el buscador. En el celular el buscador está arriba del menú. Aquí es solo la muestra, la búsqueda funcionará en la tienda.'],
+    ['.hdr nav', 'Menú', 'Mujer, Hombre, Accesorios, Colecciones e Historia. Mujer y Accesorios abren su lista al pasar el mouse. En Mujer, Enteras lleva directo a las enteras. Ropa y Accesorios ya tienen su lugar y se llenan cuando suban productos. Collabs y Tiendas van en el footer.'],
     ['.hdr .cur', 'País y moneda', 'La clienta cambia de país y moneda aquí.'],
-    ['#homePrints', 'Lo nuevo', 'Los estampados de la última colección, puestos en modelo. Al pasar el mouse se ve el producto. Cada uno lleva a su ficha.'],
+    ['#homePrints', 'Lo nuevo', 'Los estampados de Cacao con tus fotos de e-commerce. Al pasar el mouse se ve el producto. Cada uno lleva a su ficha.'],
     ['#homeBuilder .stage', 'Arma tu bikini', 'Es la misma herramienta de la página Arma tu bikini y de la ficha de producto. En Shopify es una sola sección que se usa en los tres lugares.'],
     ['.ctiles', 'Colecciones', 'Cada colección con su foto y su temporada (SS26, primavera-verano 2026). Al tocarla se abre Bikinis con esa colección. «Ver todas» lleva a la página de colecciones.'],
     ['.story .vid', 'Historia', 'Las artesanas como protagonistas, con un video en vez de la foto grande.'],
     ['.ig', 'Así lo usan', 'Las fotos se eligen y se suben desde Shopify, sin app. Que se actualice solo con Instagram queda para la segunda etapa.'],
     ['.plogos', 'Prensa', 'Un banner chico y fijo con Vogue, Cover, Asia Sur, COSAS y La Parlanchina.'],
-    ['.news h2', 'Descuento de bienvenida', 'Quien deja su correo recibe un código de 10% OFF para su primera compra. Shopify lo envía solo.']
+    ['.news h2', 'Descuento de bienvenida', 'Quien deja su correo recibe un código de 10% OFF para su primera compra. Shopify lo envía solo.'],
+    ['.m10', '10% OFF en el celular', 'Una pestaña al costado que invita a registrarse, como en tu referencia. Se cierra con la x y no vuelve a salir en esa visita.'],
+    ['.foot .soc', 'Redes', 'Instagram y TikTok en la barra de abajo.']
   ],
   bikinis: [
     ['.chead h1', 'La tienda', 'Todos los bikinis de mujer en una página, ordenados por colección y por estampado. Cada estampado abre con una foto grande en modelo.'],
-    ['.bar .pz', 'Pieza', 'Todo, Tops, Bottoms o Enteros.'],
+    ['.bar .pz', 'Pieza', 'Todo, Tops, Bottoms o Enteras.'],
     ['.dd:first-child .ddb', 'Estilo', 'La forma: triángulo, bandeau, amarrable, tiro alto. Solo salen las que existen en la pieza elegida.'],
-    ['.dds .dd + .dd .ddb', 'Color', 'Ocho colores, cada uno con los estampados que lo llevan. Cada estampado está en su color principal, así no se repite.'],
+    ['.dds .dd + .dd .ddb', 'Color', 'Nueve colores, cada uno con los estampados que lo llevan. Cada estampado está en su color principal. Los reversibles salen en sus dos colores.'],
     ['.bar .cnt', 'Cuántas piezas', 'Cuenta lo que queda con los filtros y deja quitarlos de un toque.'],
     ['.chap', 'Por colección', 'La página va por capítulos con el nombre y la temporada de cada colección. «Ver solo» deja esa colección, que se quita con la x de arriba.'],
     ['.pg .edit', 'Foto en modelo', 'Una sola foto grande en modelo por estampado. El resto son fotos del producto. Lleva a la ficha del set. Al filtrar por pieza, estilo o color, estas fotos se apartan y las piezas quedan juntas, sin espacios vacíos.'],
-    ['.pg .card .tile', 'Producto primero', 'La foto principal es la pieza. Al pasar el mouse se ve puesta, con las tallas para agregar sin entrar a la ficha. Las fotos de producto llegan con el shooting del 10.'],
+    ['.pg .card .tile', 'Producto primero', 'La foto principal es la pieza. Al pasar el mouse se ve puesta, con las tallas para agregar sin entrar a la ficha, en una barra más baja que tapa menos la foto. En el celular, el + abre las tallas para elegir.'],
     ['.more .btn', 'Ver más', 'Se ven seis estampados y luego «Ver más». La página carga rápido y el footer queda a la mano.']
   ],
   colecciones: [
@@ -108,7 +111,7 @@ const NOTES = {
   ],
   arma: [
     ['.chead h1', 'Arma tu bikini', 'Se elige el estampado y se combinan forma y talla del top y del bottom.'],
-    ['#armaBuilder .stage', 'Las dos piezas', 'Cada pieza se ve completa, con sus tiras, y las flechas van encima de la foto. Las fotos de Cacao usan tu marco de Photoshop tal cual, así todas tienen la misma escala. Los demás estampados se igualan cuando lleguen en ese marco.'],
+    ['#armaBuilder .stage', 'Las dos piezas', 'Cada pieza se ve completa, con sus tiras, y las flechas van encima de la foto. Cacao, Hoja Nueva y Mariposa usan tu marco de Photoshop tal cual, así todas tienen la misma escala. Las piezas que aún no tienen flat muestran su foto de producto.'],
     ['#armaBuilder .flipb', 'Reversible', 'En los reversibles este botón muestra el otro lado. El círculo del estampado lleva los dos colores. En la tienda, al pasar el mouse se voltea.'],
     ['#armaBuilder .psgs', 'Todos los estampados', 'Los que tienen top y bottom, agrupados por colección. Solo se combina el mismo estampado.'],
     ['#armaBuilder [data-add]', 'Un solo botón', 'Agrega el set a la bolsa, cada pieza con su talla. Para llevar una sola pieza, se desmarca la otra.']
@@ -143,7 +146,8 @@ const NOTES = {
     ['.strip', 'Fotos', 'Fotos del Instagram. Los nombres de cada artesana se confirman antes de publicar.'],
     ['.snotes', 'Notas del estudio', 'Es el blog de Shopify, sin costo extra. Los títulos son de ejemplo.'],
     ['.mv', 'Misión y visión', 'La sección ya está lista. Solo falta tu texto.'],
-    ['.nums .b8', 'Botellas', 'El 8 va con el ícono de una botella: un bikini equivale a unas 8 botellas recicladas.']
+    ['.nums .b8', 'Tus pilares', 'La franja de tu banner: Kené, las 8 botellas por bikini y Conservación. Va armada en la página, no como imagen, así se lee bien en el celular.'],
+    ['.found p', 'Fundadora', 'El párrafo va justificado y del mismo ancho que la cita.']
   ],
   ropa: [
     ['.chead h1', 'Ropa', 'Vestidos, tops y bottoms. La página ya existe en el menú y se llena sola cuando subas los productos con su tipo.'],
@@ -416,7 +420,7 @@ function video(poster) { const box = $('#vmodal .box'); let im = $('#vposter'); 
 /* ---------------- views ---------------- */
 const SET_DEFAULT = 'kira-triangle-bikini-top-pre-order';
 const BUILD_DEFAULT = 'aurelia-triangle-top-cacao';
-const NEW = printsIn(PRODS.filter(x => x.col === 'hoja-nueva'));
+const NEW = printsIn(PRODS.filter(x => x.col === 'cacao'));
 const LOGOS = { prensa: [['british-vogue.png', 'Vogue', 'vg'], ['cover.png', 'Cover'], ['asia-sur.svg', 'Asia Sur', 'sq'], ['cosas.png', 'COSAS', 'cs'], ['la-parlanchina.png', 'La Parlanchina']], alianzas: [['hoja-nueva.png', 'Hoja Nueva', 'hn'], ['adventure-seeker.png', 'Adventure Seeker'], ['paz-lifestyle.png', 'Paz Lifestyle']] };
 const shopSkeleton = () => `<div id="shopHead"></div><div class="bar"><div class="in" id="filt"></div></div><div class="wrap" id="colBody"></div>`;
 
@@ -480,21 +484,10 @@ const VIEWS = {
   inicio() {
     const tiles = [['hoja-nueva', F('hn-portada')], ['butterfly', F('mariposa-portada')], ['agua-dulce', F('ad-portada-chair')], ['hombre', MEN_PHOTO(900)]];
     return `
-    <section class="hero" id="hero">
-      <div class="slide on"><img src="${F('cantagallo-portrait')}" alt="">
-        <div class="tx"><span class="cap">Tigrilo Swim · Perú</span><h1>Inspirado en los colores del Perú.</h1><p>Todos nuestros bikinis están hechos con materiales reciclados y confeccionados por mujeres en Perú.</p>
-        <div class="bt"><a class="btn light" href="#bikinis">Ver bikinis</a><a class="btn line" href="#arma">Arma tu bikini</a></div></div>
-        <button class="play" data-video="cantagallo-portrait"><i>&#9654;</i>Video de campaña</button></div>
-      <div class="slide"><img src="${F('teal-boat')}" alt="">
-        <div class="tx"><span class="cap">Hoja Nueva · SS26</span><h1>Inspirado en la Amazonía. <em>Diseñado para protegerla.</em></h1>
-        <div class="bt"><a class="btn light" href="#bikinis/hoja-nueva">Comprar Hoja Nueva</a><a class="btn line" href="#arma">Arma tu bikini</a></div></div>
-        <button class="play" data-video="teal-boat"><i>&#9654;</i>Video de campaña</button></div>
-      <button class="arr l" data-slide="-1" aria-label="Anterior">&#8249;</button><button class="arr r" data-slide="1" aria-label="Siguiente">&#8250;</button>
-      <div class="dots"><button class="on" data-dot="0" aria-label="Diapositiva 1"></button><button data-dot="1" aria-label="Diapositiva 2"></button></div>
-    </section>
+    <section class="hero one" id="hero"><img src="${F('portada-cacao')}" alt="Bikini Valentina, colección Cacao"></section>
     <div class="vals"><span>Telas recicladas</span><span>Producción ética</span><span>Liderado por mujeres</span><span>Detalles hechos a mano</span></div>
     <section class="sec"><div class="wrap">
-      <div class="shead"><div><h2>Lo nuevo · Hoja Nueva</h2><p>Compra el set por estampado.</p></div><a class="lnk" href="#bikinis/hoja-nueva">Ver la colección</a></div>
+      <div class="shead"><div><h2>Lo nuevo · Cacao Sunset</h2><p>Compra el set por estampado.</p></div><a class="lnk" href="#bikinis/cacao">Ver la colección</a></div>
       <div class="prints" id="homePrints">${NEW.map(p => { const x = firstOf(p); return `<a class="pcard" href="#ficha/${x.id}"><div class="im"><img class="ph set" src="${modelImg(x)}" alt="Set ${x.pn}"><img class="cut" src="${prodImg(x).src}" alt=""></div><div class="ft"><i class="sw" style="${swBg(p)}"></i><div><b>${x.pn}</b><small>${piecesOf(p).length} piezas · desde ${soles(Math.min(...piecesOf(p).map(y => y.price)))}</small></div></div></a>`; }).join('')}</div>
     </div></section>
     <section class="sec off" id="arma"><div class="wrap">
@@ -546,7 +539,7 @@ const VIEWS = {
     <section class="sec"><div class="wrap">
       <div class="strip">${[['art-1', 'Kené · Pucallpa'], ['art-3', 'Bordado · Cantagallo'], ['art-jovita', 'Cantagallo'], ['carito-sucy', 'Carito y Sucy']].map(([f, t]) => `<figure><img src="${F(f)}" alt="" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('')}</div>
     </div></section>
-    <div class="wrap"><div class="nums"><div><b>Kené</b><span>Diseño Shipibo-Konibo</span></div><div><b class="b8"><svg class="btl" viewBox="0 0 24 40" aria-hidden="true"><path d="M10 2h4v5c0 1 3 3 3 7v22a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V14c0-4 3-6 3-7V2z"/><path d="M7 20h10M7 30h10"/></svg>8</b><span>Botellas recicladas por bikini</span></div><div><b>Perú</b><span>Hecho con amor</span></div></div></div>
+    <section class="pil"><div class="wrap"><div class="nums"><div><b>Kené</b><span>Colaboraciones<br>Shipibo - Konibo</span></div><div><b class="b8">8<img class="btl" src="../img/photos/botella.png" alt=""></b><span>Botellas Recicladas<em>POR CADA BIKINI</em></span></div><div><b>Conservación</b><span>Compromiso con<br>la Amazonía</span></div></div></div></section>
     <section class="sec"><div class="wrap found"><img src="${F('carito-boat')}" alt="" loading="lazy"><div><span class="cap">Carito, fundadora</span><h2>No creo en la moda pasajera, sino en prendas que cuentan historias y te hacen sentir parte de algo más grande.</h2><p>Siempre soñé con crear una colección que reuniera la riqueza de la biodiversidad peruana, el compromiso con la conservación y el talento de nuestras artesanas. Una visión que hoy define la esencia de Tigrilo y continúa inspirándonos a crear con propósito.</p></div></div></section>
     <section class="sec off mv"><div class="wrap mvg">
       <div><span class="cap">Misión</span><p class="mvt">Aquí va tu misión.</p></div>
@@ -570,7 +563,8 @@ function card(x) {
   const pi = prodImg(x);
   return `<div class="card" data-id="${x.id}"><a class="tile ${pi.cut ? 'cut' : ''} ${FRAMED(x) ? 'fr' : ''}" href="#ficha/${x.id}"><img class="a" src="${pi.src}" alt="${pname(x)}" loading="lazy"><img class="b${x.back ? ' bk' : ''}" src="${x.back ? P(x.back) : modelImg(x)}" alt="" loading="lazy">${REV[x.p] ? '<span class="revtag">Reversible</span>' : ''}
     <div class="qa"><small>Agregar rápido</small><div class="szs">${x.sizes.map(([z, a]) => `<button class="${a ? '' : 'out'}" data-quick="${x.id}:${z}" ${a ? '' : 'disabled'}>${z}</button>`).join('')}</div></div>
-    <button class="plus" data-plus="${x.id}" aria-label="Agregar ${pname(x)}">+</button></a>
+    <div class="szb">${x.sizes.map(([z, a]) => `<button class="${a ? '' : 'out'}" data-quick="${x.id}:${z}" ${a ? '' : 'disabled'}>${z}</button>`).join('')}</div>
+    <button class="plus" data-plus="${x.id}" aria-label="Elegir talla de ${pname(x)}" aria-expanded="false">+</button></a>
     ${colabTag(x)}<h3><a href="#ficha/${x.id}">${pname(x)}</a></h3><div class="pr">${soles(x.price)}</div></div>`;
 }
 
@@ -584,14 +578,14 @@ const kindsIn = sc => ['top', 'bot', 'one'].filter(k => sc.some(x => x.kind === 
 const hasColor = (x, c) => (PCOLOR[x.p] || []).includes(c);
 const fits = x => (!shop.kind || x.kind === shop.kind) && (!shop.shape || x.shape === shop.shape) && (!shop.color || hasColor(x, shop.color));
 const cap1 = s => s[0].toUpperCase() + s.slice(1);
-const KINDS_PL = { top: 'Tops', bot: 'Bottoms', one: 'Enteros' };
+const KINDS_PL = { top: 'Tops', bot: 'Bottoms', one: 'Enteras' };
 function shopHash() { return men() ? 'hombre' : 'bikinis' + (shop.col ? '/' + shop.col : ''); }
 function renderShopAll() { renderHead(); renderFilters(); renderShop(); }
 function renderHead() {
   const el = $('#shopHead'); if (!el) return;
   const c = colOf(shop.col);
   el.innerHTML = `<div class="wrap chead"><span class="crumb">${c && !men() ? '<a href="#bikinis">Bikinis</a> / Colección' : men() ? 'Tienda' : 'Mujer'}</span>
-    ${men() ? `<span class="colab">Tigrilo × Adventure Seeker</span>` : ''}<h1>${c ? c.n : 'Bikinis'}</h1><p>${c ? c.line : 'Todos los estampados, cada uno con su foto en modelo. Filtra por pieza, estilo o color.'}</p>
+    ${men() ? `<span class="colab">Tigrilo × Adventure Seeker</span>` : ''}<h1>${c ? c.n : shop.kind === 'one' ? 'Enteras' : 'Bikinis'}</h1><p>${c ? c.line : shop.kind === 'one' ? 'Ropas de baño enteras de todas las colecciones.' : 'Todos los estampados, cada uno con su foto en modelo. Filtra por pieza, estilo o color.'}</p>
     ${c ? `<a class="lnk" href="#colecciones/${c.h}">La historia de ${c.n}</a>` : ''}</div>`;
 }
 function dd(key, label, value, body) {
@@ -665,6 +659,7 @@ function render() {
   if (h === 'inicio/arma') h = 'arma';
   if (h === 'bikinis/hombre') h = 'hombre';
   if (h.startsWith('estampado-')) h = 'bikinis';
+  const ent = h === 'enteras'; if (ent) h = 'bikinis';
   const i = h.indexOf('/'), name = i < 0 ? h : h.slice(0, i), arg = i < 0 ? '' : h.slice(i + 1);
   route = VIEWS[name] ? name : (name === 'carrito' ? 'carrito' : 'inicio');
   const view = route === 'carrito' ? 'ficha' : route;
@@ -680,7 +675,7 @@ function render() {
   }
   if (view === 'bikinis' || view === 'hombre') {
     const c = arg.split('/')[0];
-    Object.assign(shop, { col: view === 'hombre' ? 'hombre' : (colOf(c) && c !== 'hombre' ? c : ''), kind: '', shape: '', color: '', open: '', shownP: 6 });
+    Object.assign(shop, { col: view === 'hombre' ? 'hombre' : (colOf(c) && c !== 'hombre' ? c : ''), kind: ent ? 'one' : '', shape: '', color: '', open: '', shownP: 6 });
     renderShopAll();
   }
   if (route === 'carrito') {
@@ -725,6 +720,10 @@ function slide(d, to) {
   layoutPins();
 }
 
+/* mobile: the + opens size bubbles on its card; the 10% OFF side tab hides for the visit once closed */
+function closePicks() { $$('.card.pick').forEach(k => { k.classList.remove('pick'); $('.plus', k).setAttribute('aria-expanded', 'false'); }); }
+function hideM10() { sessionStorage.m10 = 1; $('#m10').hidden = true; }
+
 /* ---------------- global clicks ---------------- */
 document.addEventListener('click', e => {
   /* menu links always open the page fresh, even when it is the page already open */
@@ -732,6 +731,7 @@ document.addEventListener('click', e => {
   if (nav && nav.getAttribute('href') === location.hash) { e.preventDefault(); render(); return; }
   const t = e.target.closest('[data-act],[data-slide],[data-dot],[data-video],[data-kind],[data-more],[data-quick],[data-plus],[data-col],[data-clear],[data-ddt],[data-fshape],[data-fcolor]');
   if (shop.open && !e.target.closest('.dd')) { shop.open = ''; renderFilters(); }
+  if (!e.target.closest('.card.pick')) closePicks();
   if (!t) return;
   const d = t.dataset;
   if (d.quick || d.plus) e.preventDefault();
@@ -757,7 +757,10 @@ document.addEventListener('click', e => {
   if (d.fcolor !== undefined) { shop.color = d.fcolor; shop.open = ''; shop.shownP = 6; renderFilters(); renderShop(); }
   if (t.hasAttribute('data-more')) { shop.shownP += 6; renderShop(); }
   if (d.quick) { const [id, z] = d.quick.split(':'), x = byId[id]; addToCart(x, z); toast(pname(x) + ', talla ' + z + ', agregado'); }
-  if (d.plus) { const x = byId[d.plus], z = firstAvail(x); addToCart(x, z); toast(pname(x) + ', talla ' + z + ', agregado'); }
+  if (d.plus) { const c = t.closest('.card'), on = !c.classList.contains('pick'); closePicks(); c.classList.toggle('pick', on); t.setAttribute('aria-expanded', on); }
+  if (d.quick) closePicks();
+  if (d.act === 'm10') { hideM10(); go('inicio'); setTimeout(() => { const n = $('.news'); if (n) window.scrollTo({ top: n.getBoundingClientRect().top + scrollY - 120, behavior: 'smooth' }); }, 120); }
+  if (d.act === 'm10x') hideM10();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('.side.on')) closeSide(); $('#vmodal').classList.remove('on'); if (shop.open) { shop.open = ''; renderFilters(); } } });
 
@@ -840,6 +843,9 @@ function drawComments() {
 window.addEventListener('hashchange', () => { cTemp = null; setTimeout(drawComments, 80); });
 window.addEventListener('resize', drawComments);
 
+/* announcement bar: the messages rotate */
+setInterval(() => { const l = $$('.ann span'); if (l.length < 2 || document.hidden) return; const i = l.findIndex(x => x.classList.contains('on')); l[i].classList.remove('on'); l[(i + 1) % l.length].classList.add('on'); }, 4500);
+if (sessionStorage.m10) $('#m10').hidden = true;
 renderCart();
 render();
 drawComments();

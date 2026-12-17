@@ -7,25 +7,26 @@
 <title>Tigrilo Swim</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=2.12.2">
+<link rel="stylesheet" href="site.css?v=2.13">
 </head>
 <body>
-<div class="ann">Envíos a todo el Perú</div>
+<div class="ann" aria-live="polite"><span class="on">Envíos a todo el Perú</span><span>Envío gratis en Lima</span><span>Regístrate y recibe 10% OFF en tu primera compra</span></div>
 <header class="hdr">
   <div class="in">
     <button class="burger" data-act="menu" aria-label="Menú" aria-expanded="false" aria-controls="mnav">&#9776;</button>
     <a class="logo" href="#inicio">TIGRILO</a>
     <nav>
-      <div class="nd"><a href="#bikinis" data-nav="bikinis arma ropa" aria-haspopup="true">Mujer</a><div class="ndp"><a href="#bikinis">Bikinis</a><a href="#arma">Arma tu bikini</a><a href="#ropa">Ropa <small>Pronto</small></a></div></div>
+      <div class="nd"><a href="#bikinis" data-nav="bikinis arma ropa" aria-haspopup="true">Mujer</a><div class="ndp"><a href="#bikinis">Bikinis</a><a href="#enteras">Enteras</a><a href="#arma">Arma tu bikini</a><a href="#ropa">Ropa <small>Pronto</small></a></div></div>
       <a href="#hombre" data-nav="hombre">Hombre</a>
       <div class="nd"><a href="#accesorios" data-nav="accesorios" aria-haspopup="true">Accesorios</a><div class="ndp"><a href="#accesorios">Pareos <small>Pronto</small></a><a href="#accesorios">Calzado <small>Pronto</small></a><a href="#accesorios">Carteras <small>Pronto</small></a><a href="#accesorios">Para aventuras <small>Pronto</small></a><a href="#accesorios">Selección Tigrilo <small>Pronto</small></a></div></div>
       <a href="#colecciones" data-nav="colecciones">Colecciones</a>
       <a href="#historia" data-nav="historia collabs">Historia</a>
     </nav>
-    <div class="r"><span class="cur">PE · S/</span><a class="srch" role="button">Buscar</a><a data-act="cart" class="bag" role="button" aria-label="Bolsa"><svg class="bagic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg><span id="cc">0</span></a></div>
+    <div class="r"><span class="cur">PE · S/</span><a class="srch" role="button" aria-label="Buscar" title="Buscar"><svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a><a data-act="cart" class="bag" role="button" aria-label="Bolsa"><svg class="bagic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg><span id="cc">0</span></a></div>
   </div>
   <div class="mnav" id="mnav">
-    <span class="mg">Mujer</span><a class="sub" href="#bikinis">Bikinis</a><a class="sub" href="#arma">Arma tu bikini</a><a class="sub" href="#ropa">Ropa <small>Pronto</small></a>
+    <label class="msrch"><svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="search" placeholder="Buscar" aria-label="Buscar"></label>
+    <span class="mg">Mujer</span><a class="sub" href="#bikinis">Bikinis</a><a class="sub" href="#enteras">Enteras</a><a class="sub" href="#arma">Arma tu bikini</a><a class="sub" href="#ropa">Ropa <small>Pronto</small></a>
     <a href="#hombre">Hombre</a><a href="#accesorios">Accesorios <small>Pronto</small></a><a href="#colecciones">Colecciones</a><a href="#historia">Historia</a><a href="#collabs">Collabs</a>
     <span class="cur">PE · S/</span>
   </div>
@@ -37,11 +38,11 @@
   <div class="wrap">
     <div class="g">
       <div><span class="logo">TIGRILO</span><p class="fl0">Todos nuestros bikinis están hechos con materiales reciclados y confeccionados por mujeres en Perú.</p></div>
-      <div><h5>Tienda</h5><ul><li><a href="#bikinis">Bikinis</a></li><li><a href="#arma">Arma tu bikini</a></li><li><a href="#ropa">Ropa</a></li><li><a href="#hombre">Hombre</a></li><li><a href="#accesorios">Accesorios</a></li><li><a href="#colecciones">Colecciones</a></li></ul></div>
+      <div><h5>Tienda</h5><ul><li><a href="#bikinis">Bikinis</a></li><li><a href="#enteras">Enteras</a></li><li><a href="#arma">Arma tu bikini</a></li><li><a href="#ropa">Ropa</a></li><li><a href="#hombre">Hombre</a></li><li><a href="#accesorios">Accesorios</a></li><li><a href="#colecciones">Colecciones</a></li></ul></div>
       <div><h5>Ayuda</h5><ul><li><a data-act="guide" role="button">Guía de tallas</a></li><li>Envíos y cambios</li><li>Contacto y WhatsApp</li></ul></div>
       <div><h5>Tigrilo</h5><ul><li><a href="#historia">Nuestra historia</a></li><li><a href="#collabs">Collabs</a></li><li><a href="#historia">Notas del estudio</a></li><li><a href="#tiendas">Dónde encontrarnos</a></li></ul></div>
     </div>
-    <div class="bt"><span>© 2026 Tigrilo Swim</span><span>Perú · S/</span></div>
+    <div class="bt"><span>© 2026 Tigrilo Swim</span><span class="soc"><a href="https://www.instagram.com/tigriloswim/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" class="f"/></svg></a><a href="https://www.tiktok.com/@tigriloswim" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M14.2 3h3c.2 1.9 1.4 3.4 3.3 3.7v3c-1.3 0-2.5-.4-3.4-1v6.4a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.1a2.6 2.6 0 1 0 1.8 2.5V3z"/></svg></a></span><span>Perú · S/</span></div>
   </div>
 </footer>
 
@@ -57,9 +58,11 @@
 </aside>
 <div class="modal" id="vmodal"><button class="x" data-act="vclose" aria-label="Cerrar video">&times;</button><div class="box"><p>Aquí va tu video.<br>Se carga solo cuando lo tocan.</p></div></div>
 <div class="toast" id="toast"></div>
+<div class="m10" id="m10"><button class="m10t" data-act="m10">10% OFF</button><button class="m10x" data-act="m10x" aria-label="Cerrar">&times;</button></div>
 <div id="pins"></div>
-<script src="data.js?v=2.12.2"></script>
-<script src="cacao.js?v=2.12.2"></script>
-<script src="site.js?v=2.12.2"></script>
+<script src="data.js?v=2.13"></script>
+<script src="cacao.js?v=2.13"></script>
+<script src="catalog.js?v=2.13"></script>
+<script src="site.js?v=2.13"></script>
 </body>
 </html>

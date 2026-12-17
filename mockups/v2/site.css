@@ -3,7 +3,7 @@
    Contents: tokens and base · header · home · shop · collections page · product page and builder · panels · story and stores · guide pins · mobile */
 
 /* ---------- tokens and base ---------- */
-:root{--bg:#fff;--off:#faf8f4;--ink:#1f3a2c;--ink2:#2c4a3a;--body:#3f4d45;--mut:#5d6b62;--line:#e6e2da;--studio:#eeedea;--accent:#c4553b;
+:root{--bg:#fff;--off:#f4f4f2;--ink:#1f3a2c;--ink2:#2c4a3a;--body:#3f4d45;--mut:#5d6b62;--line:#e6e2da;--studio:#eeedea;--accent:#c4553b;
   --disp:'Gowun Batang',serif;--sans:'Gowun Dodum',system-ui,sans-serif;--ease:cubic-bezier(.23,1,.32,1);--hdr:68px}
 *{box-sizing:border-box}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:var(--hdr)}
@@ -647,3 +647,64 @@ img[src*="hn-portada"]{object-position:40% 50%}
   .sec.press{padding:30px 0}
   .plogos{gap:18px 28px}.plogos img{height:16px;max-width:110px}.plogos img.sq{height:36px}.plogos img.vg{height:19px}.plogos img.cs{height:15px}
 }
+
+/* v2.13 (2026-12-17): single cover, rotating bar, icons, pillars band, compact quick add, size bubbles, 10% tab */
+.ann{position:relative;height:32px;padding:0}
+.ann span{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .6s ease;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ann span.on{opacity:1}
+.hero.one{height:min(calc(100vh - 110px),42vw);min-height:440px;background:#79a3a4}
+.hero.one>img{width:100%;height:100%;object-fit:cover;object-position:50% 44%;display:block}
+.srch{display:flex;align-items:center;cursor:pointer}
+.lupa{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.msrch{display:none}
+.pcard .im img.cut{object-fit:contain;padding:4%}
+.press .cap{text-align:center}
+.plogos{justify-content:center;gap:40px 72px}
+.news h2{font-size:34px}
+.found p{text-align:justify;hyphens:auto;max-width:none}
+.pil{background:var(--studio);padding:8px 0}
+.pil .nums{border:0}
+.pil .nums div{padding:40px 16px}
+.pil .nums div+div{border-left:1px solid rgba(31,58,44,.55)}
+.pil .nums b{color:var(--ink);font-size:44px;line-height:1.1;margin-bottom:14px}
+.pil .nums span{display:block;font-size:17px;color:var(--ink2);line-height:1.45}
+.pil .nums em{display:block;font-style:normal;font-size:14px;letter-spacing:.16em;margin-top:2px}
+.pil .b8{font-size:64px!important;line-height:1!important;margin-bottom:12px!important}
+.pil .btl{width:24px;height:44px;stroke-width:1.5}
+.card .qa{left:8px;right:8px;bottom:8px;padding:6px 8px;display:flex;align-items:center;gap:10px}
+.card .qa small{margin:0;font-size:10px;white-space:nowrap}
+.card .qa .szs{flex:1}
+.card .qa .szs button{height:28px}
+.szb{display:none}
+.foot .soc{display:flex;gap:16px;align-items:center}
+.foot .soc a{color:var(--ink);display:flex}
+.foot .soc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}
+.foot .soc svg .f{fill:currentColor;stroke:none}
+.m10{display:none}
+@media (max-width:819px){
+  .hero.one{height:560px;min-height:0}
+  .hero.one>img{object-position:24% 50%}
+  .msrch{display:flex;align-items:center;gap:10px;background:#f2f2f0;padding:11px 12px;margin:6px 0 6px}
+  .msrch input{flex:1;border:0;background:none;font:inherit;font-size:15px;color:var(--ink);outline:none;min-width:0}
+  .news h2{font-size:24px}
+  .pil .nums{grid-template-columns:1fr}
+  .pil .nums div{padding:26px 16px}
+  .pil .nums div+div{border-left:0;border-top:1px solid rgba(31,58,44,.35)}
+  .pil .nums b{font-size:34px}
+  .pil .b8{font-size:52px!important}
+  .found p{font-size:16px}
+  .card.pick .szb{display:flex;flex-direction:column;gap:6px;position:absolute;right:8px;bottom:50px;z-index:3}
+  .szb button{width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid var(--ink);font-size:12px;color:var(--ink)}
+  .szb button.out{color:#a9afa8;border-color:#d6d9d4;text-decoration:line-through}
+  .card.pick .plus{background:var(--ink);color:#fff}
+  .m10{display:block;position:fixed;right:0;top:58%;z-index:60}
+  .m10[hidden]{display:none}
+  .m10t{writing-mode:vertical-rl;background:var(--ink);color:#fff;padding:16px 9px;font-size:13px;letter-spacing:.14em;font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+  .m10x{position:absolute;left:-11px;bottom:-11px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:15px;line-height:1;display:grid;place-items:center;border:2px solid #fff}
+  .foot .bt{flex-wrap:wrap;gap:12px}
+}
+@media (min-width:820px){#homePrints{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}#homePrints .pcard b{font-size:20px}}
+.pil img.btl{width:auto;height:58px;margin-left:4px}
+@media (max-width:819px){.pil img.btl{height:46px}}
+@media (max-width:819px){.card.pick .szb{gap:4px;bottom:46px}.szb button{width:29px;height:29px;font-size:11px}}
+@media (max-width:819px){.cidx{margin-left:0;margin-right:0;padding:0}.card.pick .szb{gap:3px;bottom:45px}.szb button{width:27px;height:27px;font-size:10.5px}}
