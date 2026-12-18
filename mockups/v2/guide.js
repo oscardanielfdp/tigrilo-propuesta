@@ -34,7 +34,7 @@ addEventListener('message', e => {
   if (m.t === 'route') {
     send({ t: 'notes', on: false });
   }
-  if (m.t === 'route') { send({ t: 'comments', list: numbered() }); if (cmode) send({ t: 'cmode', on: true }); }
+  if (m.t === 'route') { send({ t: 'comments', list: numbered().filter(c => c.status !== 'done') }); if (cmode) send({ t: 'cmode', on: true }); }
   if (m.t === 'cnew') openComposer(m);
   if (m.t === 'cfocus') { tab('com'); const li = document.querySelector(`#clist li[data-id="${m.id}"]`); if (li) { li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); li.classList.add('hl'); setTimeout(() => li.classList.remove('hl'), 1400); } }
 });
@@ -91,13 +91,15 @@ function drawList() {
   const open = all.filter(c => c.status !== 'done').length;
   $('#ccount').textContent = all.length ? open : '';
   $('#cinfo').innerHTML = online || !all.length ? 'Toca «Comentar» y luego el punto de la página que quieres comentar.' : 'Tus comentarios se guardaron en este navegador y se nos envían solos en cuanto se conecte la base de datos.';
-  $('#clist').innerHTML = all.slice().reverse().map(c => `<li data-id="${c.id}" class="${c.status === 'done' ? 'done' : ''}">
+  /* resolved comments stay saved in the base but leave the panel and the page: only open and new ones show */
+  const vis = all.filter(c => c.status !== 'done');
+  $('#clist').innerHTML = vis.slice().reverse().map(c => `<li data-id="${c.id}" class="${c.status === 'done' ? 'done' : ''}">
     <i>${c.n}</i><div><div class="cm"><b>${esc(c.author)}</b><span>${new Date(c.created_at).toLocaleDateString('es-PE', { day: 'numeric', month: 'short' })} · ${c.device === 'mob' ? 'Celular' : 'Escritorio'}${c.pending ? ' · Por enviar' : ''}</span></div>
     <button class="cpg" data-cgo="${c.id}">${esc(pageName(c.route))}</button>
     <p>${esc(c.body).replace(/\n/g, '<br>')}</p>
     ${(c.images || c.local || []).length ? `<div class="cims">${(c.images && c.images.length ? c.images : c.local).map(u => `<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="Imagen adjunta"></a>`).join('')}</div>` : ''}
     ${c.pending ? '' : `<label class="cdone"><input type="checkbox" data-done="${c.id}" ${c.status === 'done' ? 'checked' : ''}> Resuelto</label>`}</div></li>`).join('');
-  send({ t: 'comments', list: all });
+  send({ t: 'comments', list: vis });
 }
 /* comments live in a floating panel, opened from the button at the bottom right */
 function panel(on) { $('#panel').classList.toggle('open', on); $('#cfab').setAttribute('aria-expanded', on); }

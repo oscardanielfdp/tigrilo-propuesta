@@ -708,3 +708,34 @@ img[src*="hn-portada"]{object-position:40% 50%}
 @media (max-width:819px){.pil img.btl{height:46px}}
 @media (max-width:819px){.card.pick .szb{gap:4px;bottom:46px}.szb button{width:29px;height:29px;font-size:11px}}
 @media (max-width:819px){.cidx{margin-left:0;margin-right:0;padding:0}.card.pick .szb{gap:3px;bottom:45px}.szb button{width:27px;height:27px;font-size:10.5px}}
+/* v2.14 */
+#colBody{padding-bottom:72px}
+@media (max-width:819px){#colBody{padding-bottom:48px}.card .qa{display:none!important}}
+button.cur{cursor:pointer;color:inherit;background:none;font-family:inherit}
+button.cur:hover{border-color:var(--ink)}
+.locpop{position:fixed;z-index:80;width:220px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.08);padding:14px;display:flex;flex-direction:column;gap:4px}
+.locpop[hidden]{display:none}
+.locpop b{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:400;margin:6px 0 2px}
+.locpop b:first-child{margin-top:0}
+.locpop button{display:flex;justify-content:space-between;text-align:left;padding:8px 10px;font-size:13.5px;border:1px solid transparent}
+.locpop button:hover{background:var(--off)}
+.locpop button.on{border-color:var(--ink)}
+.locpop button span{color:var(--mut)}
+.locpop small{font-size:11.5px;color:var(--mut);margin-top:6px}
+.slide.s1>img{object-position:50% 30%}
+.slide.s1 .tx{bottom:76px;max-width:540px}
+.slide.s1 h1{font-size:56px;margin:10px 0 12px}
+.slide.s1 p{font-size:15.5px;max-width:430px}
+.slide.s1 .bt{margin-top:20px}
+@media (max-width:819px){.slide.s1>img{object-position:24% 30%}.slide.s1 h1{font-size:38px}}
+/* the 10% tab sits on the left edge so it never covers the + of the right-hand card */
+@media (max-width:819px){.m10{right:auto;left:0}.m10t{transform:rotate(180deg)}.m10x{left:auto;right:-11px}}
+@media (max-width:819px){.m10t{padding:12px 7px;font-size:11.5px}}
+/* v2.14 fixes after validation */
+.slide>picture{display:block;width:100%;height:100%}
+.slide>picture img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+@media (max-width:819px){
+  .slide.s1>picture img{object-position:50% 0}
+  .m10{left:auto;right:0;top:34%}.m10t{transform:none}.m10x{right:auto;left:-11px}
+  .m10.away{display:none}
+}

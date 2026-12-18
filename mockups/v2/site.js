@@ -1,6 +1,6 @@
 /* Tigrilo v2 working prototype: views, interactions and the guide notes layer.
    Product data, prices, stock and photos come from data.js (her live store). Spanish copy per print in STORY and FEAT. */
-const P = n => '../img/products/' + n + '.webp?v=2.13';
+const P = n => '../img/products/' + n + '.webp?v=2.14';
 const F = n => '../img/photos/' + n + '.jpg';
 const W = (u, w = 700) => u + '?width=' + w;
 const $ = (s, r = document) => r.querySelector(s);
@@ -15,12 +15,16 @@ const printsIn = list => [...new Set(list.map(x => x.p))];
 const firstOf = p => tops(p)[0] || bots(p)[0] || piecesOf(p)[0];
 const KIND = { top: 'Top', bot: 'Bottom', one: 'Entero', short: 'Short' };
 const pname = x => x.kind === 'short' ? 'Short reversible ' + x.pn : KIND[x.kind] + ' ' + x.shape + ' ' + x.pn;
-const soles = n => 'S/ ' + n;
+/* country and language, chosen in the selector (i18n.js). US$ prices are an example conversion until she sets hers per region */
+const LOC = localStorage.getItem('tg-loc') === 'us' ? 'us' : 'pe';
+const LANG = localStorage.getItem('tg-lang') === 'en' ? 'en' : 'es';
+if (LOC === 'us') PRODS.forEach(x => { x.price = Math.round(x.price / 3.75); });
+const soles = n => (LOC === 'us' ? 'US$ ' : 'S/ ') + n;
 const firstAvail = x => (x.sizes.find(s => s[1]) || x.sizes[0])[0];
 /* reversible prints (2026-12-15): two-tone swatch, both colours in the filter, and a button to see the other side where we have its photo */
 const REV = { aurelia: 1, solana: 1 };
-/* Carito's flats in her shared Photoshop frame (Cacao, Hoja Nueva and Mariposa): shown whole, so every piece keeps the same scale */
-const FRAMED = x => !!x.cut && ['cacao', 'hoja-nueva', 'butterfly'].includes(x.col);
+/* every floating piece sits in her Photoshop frame (900 x 600), shown whole, so all pieces keep the same scale */
+const FRAMED = x => !!x.cut;
 const swBg = p => REV[p] ? `background-image:url(../img/swatches/${p}-rev.webp);background-size:cover` : `background-image:url(../img/swatches/${p}.webp);background-size:170%;background-position:50% 78%`;
 /* editorial photo per print, picked by hand from her store photos (index into all photos of that print) */
 const EDIT = { aurelia: 0, flora: 0, nativa: 0, solana: 0, torampi: 0, valentina: 0, mara: 1, margarita: 6, kira: 2, azura: 1, sami: 4, kusi: 8, illari: 7, thalia: 3, leah: 1, amelia: 3, nahla: 6, tamarakene: 1, ninakene: 1, kaikene: 1, marini: 7, inti: 0, lola: 7, andi: 2, tita: 5, almendra: 1, lima: 3, usai: 4 };
@@ -76,10 +80,11 @@ const COLLABS = [
 const NOTES = {
   inicio: [
     ['.ann', 'Barra de anuncios', 'Varios mensajes que van rotando solos. En Shopify los cambias para fechas especiales, promociones o envío gratis. Los de ahora son de ejemplo.'],
-    ['.hero', 'Portada', 'Tu foto de Cacao a todo el ancho, recortada para que salga solo ella, sin texto encima. Más adelante puede ser un video.'],
+    ['.hero', 'Portada', 'Dos diapositivas, cada una con su frase y sus botones. La primera es tu foto de portada. Cada una puede ser un video: primero carga la foto y luego el video, así la página no se pone lenta.'],
+    ['.slide.on .play', 'Video', 'Mientras llegan los videos, queda la foto con este botón. Al tocarlo se abre el video.'],
     ['.hdr .srch', 'Buscar', 'La lupa abre el buscador. En el celular el buscador está arriba del menú. Aquí es solo la muestra, la búsqueda funcionará en la tienda.'],
     ['.hdr nav', 'Menú', 'Mujer, Hombre, Accesorios, Colecciones e Historia. Mujer y Accesorios abren su lista al pasar el mouse. En Mujer, Enteras lleva directo a las enteras. Ropa y Accesorios ya tienen su lugar y se llenan cuando suban productos. Collabs y Tiendas van en el footer.'],
-    ['.hdr .cur', 'País y moneda', 'La clienta cambia de país y moneda aquí.'],
+    ['.hdr .cur', 'País, moneda e idioma', 'La clienta elige Perú (S/) o Estados Unidos (US$), y español o inglés. Los precios en US$ son de ejemplo hasta que pongas los tuyos por región. En inglés cambian menús, botones y títulos. Tus textos largos siguen en español hasta tener tu versión en inglés.'],
     ['#homePrints', 'Lo nuevo', 'Los estampados de Cacao con tus fotos de e-commerce. Al pasar el mouse se ve el producto. Cada uno lleva a su ficha.'],
     ['#homeBuilder .stage', 'Arma tu bikini', 'Es la misma herramienta de la página Arma tu bikini y de la ficha de producto. En Shopify es una sola sección que se usa en los tres lugares.'],
     ['.ctiles', 'Colecciones', 'Cada colección con su foto y su temporada (SS26, primavera-verano 2026). Al tocarla se abre Bikinis con esa colección. «Ver todas» lleva a la página de colecciones.'],
@@ -87,7 +92,7 @@ const NOTES = {
     ['.ig', 'Así lo usan', 'Las fotos se eligen y se suben desde Shopify, sin app. Que se actualice solo con Instagram queda para la segunda etapa.'],
     ['.plogos', 'Prensa', 'Un banner chico y fijo con Vogue, Cover, Asia Sur, COSAS y La Parlanchina.'],
     ['.news h2', 'Descuento de bienvenida', 'Quien deja su correo recibe un código de 10% OFF para su primera compra. Shopify lo envía solo.'],
-    ['.m10', '10% OFF en el celular', 'Una pestaña al costado que invita a registrarse, como en tu referencia. Se cierra con la x y no vuelve a salir en esa visita.'],
+    ['.m10', '10% OFF en el celular', 'Una pestaña al costado que invita a registrarse, como en tu referencia. Sale en la portada y se esconde al bajar, así no tapa productos ni botones. Se cierra con la x y no vuelve a salir en esa visita.'],
     ['.foot .soc', 'Redes', 'Instagram y TikTok en la barra de abajo.']
   ],
   bikinis: [
@@ -111,7 +116,7 @@ const NOTES = {
   ],
   arma: [
     ['.chead h1', 'Arma tu bikini', 'Se elige el estampado y se combinan forma y talla del top y del bottom.'],
-    ['#armaBuilder .stage', 'Las dos piezas', 'Cada pieza se ve completa, con sus tiras, y las flechas van encima de la foto. Cacao, Hoja Nueva y Mariposa usan tu marco de Photoshop tal cual, así todas tienen la misma escala. Las piezas que aún no tienen flat muestran su foto de producto.'],
+    ['#armaBuilder .stage', 'Las dos piezas', 'Cada pieza se ve completa, con sus tiras, todas a la misma escala de tu marco de Photoshop. Las flechas cambian el modelo de esa pieza. Cuando se acaban los modelos del estampado, pasan al siguiente estampado y cambian el top y el bottom juntos. Las piezas que aún no tienen flat no salen aquí, pero sí en la tienda.'],
     ['#armaBuilder .flipb', 'Reversible', 'En los reversibles este botón muestra el otro lado. El círculo del estampado lleva los dos colores. En la tienda, al pasar el mouse se voltea.'],
     ['#armaBuilder .psgs', 'Todos los estampados', 'Los que tienen top y bottom, agrupados por colección. Solo se combina el mismo estampado.'],
     ['#armaBuilder [data-add]', 'Un solo botón', 'Agrega el set a la bolsa, cada pieza con su talla. Para llevar una sola pieza, se desmarca la otra.']
@@ -171,7 +176,7 @@ const NOTES = {
 };
 
 /* ---------------- state ---------------- */
-const cart = [];
+const cart = JSON.parse(sessionStorage.getItem('tg-cart') || '[]'); sessionStorage.removeItem('tg-cart');
 let route = 'inicio';
 let notesOn = /notes=1/.test(location.search);
 if (notesOn) document.body.classList.add('notes');
@@ -217,8 +222,11 @@ function renderMore(p, curIds) {
 /* ---------------- set builder: product page, Arma tu bikini page and home ---------------- */
 function builder(root, x, opts = {}) {
   const st = { p: x.p, t: null, b: null, size: {}, use: { t: true, b: true }, model: false, ph: 0, flip: false };
+  /* Arma tu bikini shows only pieces with a cutout (floating flat). The product page shows every piece of the print */
+  const T_ = p => opts.free ? tops(p).filter(y => y.cut) : tops(p);
+  const B_ = p => opts.free ? bots(p).filter(y => y.cut) : bots(p);
   const pick = (want) => {
-    const T = tops(st.p), B = bots(st.p);
+    const T = T_(st.p), B = B_(st.p);
     st.t = (T.find(y => want && y.id === want.id) || T.find(y => st.t && y.shape === st.t.shape) || T.find(y => y.cut) || T[0]) || null;
     st.b = (B.find(y => want && y.id === want.id) || B.find(y => st.b && y.shape === st.b.shape) || B.find(y => y.cut && y.sizes.some(z => z[1])) || B.find(y => y.cut) || B[0]) || null;
     st.use.t = !!st.t; st.use.b = !!st.b;
@@ -226,15 +234,26 @@ function builder(root, x, opts = {}) {
     st.ph = 0; st.flip = false;
   };
   pick(x);
-  const cycle = (k, d) => { const list = k === 't' ? tops(st.p) : bots(st.p), cur = st[k]; st[k] = list[(list.indexOf(cur) + d + list.length) % list.length]; st.size[k] = firstAvail(st[k]); };
   /* free builder: every print that has a top and a bottom, grouped by collection. Product page: prints of the same collection */
   const groups = opts.free
-    ? WOMEN.map(c => [c, printsIn(PRODS.filter(y => y.col === c.h && y.kind === 'top')).filter(p => bots(p).length)]).filter(g => g[1].length)
+    ? WOMEN.map(c => [c, printsIn(PRODS.filter(y => y.col === c.h && y.kind === 'top')).filter(p => T_(p).length && B_(p).length)]).filter(g => g[1].length)
     : [[colOf(x.col), printsIn(PRODS.filter(y => y.col === x.col && (y.kind === 'top' || y.kind === 'bot')))]];
+  const ORDER = groups.flatMap(g => g[1]);
+  /* arrows: next model of this piece within the print. Past the last model, the next print (in swatch order), top and bottom together */
+  const cycle = (k, d) => {
+    const L = p => k === 't' ? T_(p) : B_(p);
+    const list = L(st.p), j = list.indexOf(st[k]) + d;
+    if (j >= 0 && j < list.length) { st[k] = list[j]; st.size[k] = firstAvail(st[k]); st.flip = false; return; }
+    let i = ORDER.indexOf(st.p), np = st.p;
+    for (let n = 1; n <= ORDER.length; n++) { const q = ORDER[((i + d * n) % ORDER.length + ORDER.length) % ORDER.length]; if (q !== st.p && L(q).length) { np = q; break; } }
+    if (np === st.p) { st[k] = list[(j + list.length) % list.length]; st.size[k] = firstAvail(st[k]); return; }
+    st.p = np; pick();
+    const nl = L(np); st[k] = d > 0 ? nl[0] : nl[nl.length - 1]; st.size[k] = firstAvail(st[k]);
+  };
   const sw = p => `<button class="${p === st.p ? 'on' : ''}" data-print="${p}" title="${firstOf(p).pn}" aria-label="Estampado ${firstOf(p).pn}" style="${swBg(p)}"></button>`;
   const blk = k => {
     const y = st[k]; if (!y) return '';
-    const list = k === 't' ? tops(st.p) : bots(st.p);
+    const list = k === 't' ? T_(st.p) : B_(st.p);
     return `<div class="blk ${st.use[k] ? '' : 'off'}" data-k="${k}">
       <div class="hd"><input type="checkbox" ${st.use[k] ? 'checked' : ''} data-use="${k}" aria-label="Incluir ${pname(y)}"><b>${pname(y)}</b><span>${soles(y.price)}</span></div>
       <div class="bd"><div class="pills">${list.map(z => `<button class="${z === y ? 'on' : ''}" data-shape="${k}:${z.id}">${z.shape[0].toUpperCase() + z.shape.slice(1)}</button>`).join('')}</div>
@@ -245,7 +264,7 @@ function builder(root, x, opts = {}) {
     const y = st[k]; if (!y) return '';
     const im = y.cut ? `<img class="${st.use[k] ? '' : 'off'}" src="${P(st.flip && y.back ? y.back : y.cut)}" alt="${pname(y)}">`
       : `<div class="pcrop ${st.use[k] ? '' : 'off'}"><img src="${prodImg(y).src}" alt="${pname(y)}"></div>`;
-    return `<div class="pc ${y.cut ? 'cut' : ''} ${FRAMED(y) ? 'fr' : ''}"><button class="sa" data-cyc="${k}:-1" aria-label="Forma anterior">&#8249;</button>${im}<button class="sa" data-cyc="${k}:1" aria-label="Forma siguiente">&#8250;</button></div>`;
+    return `<div class="pc ${y.cut ? 'cut' : ''} ${FRAMED(y) ? 'fr' : ''}"><button class="sa" data-cyc="${k}:-1" aria-label="Anterior">&#8249;</button>${im}<button class="sa" data-cyc="${k}:1" aria-label="Siguiente">&#8250;</button></div>`;
   };
   function draw() {
     const sel = [st.t, st.b].filter(Boolean);
@@ -484,7 +503,18 @@ const VIEWS = {
   inicio() {
     const tiles = [['hoja-nueva', F('hn-portada')], ['butterfly', F('mariposa-portada')], ['agua-dulce', F('ad-portada-chair')], ['hombre', MEN_PHOTO(900)]];
     return `
-    <section class="hero one" id="hero"><img src="${F('portada-cacao')}" alt="Bikini Valentina, colección Cacao"></section>
+    <section class="hero" id="hero">
+      <div class="slide on s1"><picture><source media="(max-width: 819px)" srcset="${F('portada-cacao-m')}"><img src="${F('portada-cacao')}" alt="Bikini Valentina, colección Cacao"></picture>
+        <div class="tx"><span class="cap">Tigrilo Swim · Perú</span><h1>Inspirado en los colores del Perú.</h1><p>Todos nuestros bikinis están hechos con materiales reciclados y confeccionados por mujeres en Perú.</p>
+        <div class="bt"><a class="btn light" href="#bikinis">Ver bikinis</a><a class="btn line" href="#arma">Arma tu bikini</a></div></div>
+        <button class="play" data-video="cantagallo-portrait"><i>&#9654;</i>Video de campaña</button></div>
+      <div class="slide"><img src="${F('teal-boat')}" alt="">
+        <div class="tx"><span class="cap">Hoja Nueva · SS26</span><h1>Inspirado en la Amazonía. <em>Diseñado para protegerla.</em></h1>
+        <div class="bt"><a class="btn light" href="#bikinis/hoja-nueva">Comprar Hoja Nueva</a><a class="btn line" href="#arma">Arma tu bikini</a></div></div>
+        <button class="play" data-video="teal-boat"><i>&#9654;</i>Video de campaña</button></div>
+      <button class="arr l" data-slide="-1" aria-label="Anterior">&#8249;</button><button class="arr r" data-slide="1" aria-label="Siguiente">&#8250;</button>
+      <div class="dots"><button class="on" data-dot="0" aria-label="Diapositiva 1"></button><button data-dot="1" aria-label="Diapositiva 2"></button></div>
+    </section>
     <div class="vals"><span>Telas recicladas</span><span>Producción ética</span><span>Liderado por mujeres</span><span>Detalles hechos a mano</span></div>
     <section class="sec"><div class="wrap">
       <div class="shead"><div><h2>Lo nuevo · Cacao Sunset</h2><p>Compra el set por estampado.</p></div><a class="lnk" href="#bikinis/cacao">Ver la colección</a></div>
@@ -524,7 +554,7 @@ const VIEWS = {
   arma() {
     return `
     <div class="wrap chead"><span class="crumb">Tienda</span><h1>Arma tu bikini</h1><p>Elige el estampado y combina el top y el bottom que quieras, cada uno en su talla.</p>
-      <ol class="steps"><li>Elige el estampado</li><li>Cambia la forma con las flechas</li><li>Elige la talla de cada pieza</li></ol></div>
+      <ol class="steps"><li>Elige el estampado</li><li>Cambia el modelo o el estampado con las flechas</li><li>Elige la talla de cada pieza</li></ol></div>
     <section class="sec armasec"><div class="wrap"><div class="bld" id="armaBuilder"></div></div></section>`;
   },
   bikinis: shopSkeleton,
@@ -670,7 +700,7 @@ function render() {
   if (view === 'arma') builder($('#armaBuilder'), byId[BUILD_DEFAULT], { free: true, page: true });
   if (view === 'ficha') {
     const x = byId[route === 'carrito' ? SET_DEFAULT : arg] || byId[SET_DEFAULT];
-    if (x.kind === 'top' || x.kind === 'bot') { let last = ''; builder($('#pdp'), x, { onDraw: (p, ids) => { if (p !== last) { last = p; renderMore(p, ids); } } }); }
+    if (x.kind === 'top' || x.kind === 'bot') { let last = ''; builder($('#pdp'), x, { onDraw: (p, ids) => { if (p !== last) { last = p; renderMore(p, ids); if (ids[0] && route !== 'carrito') history.replaceState(null, '', '#ficha/' + ids[0]); } } }); }
     else single($('#pdp'), x);
   }
   if (view === 'bikinis' || view === 'hombre') {
@@ -846,6 +876,9 @@ window.addEventListener('resize', drawComments);
 /* announcement bar: the messages rotate */
 setInterval(() => { const l = $$('.ann span'); if (l.length < 2 || document.hidden) return; const i = l.findIndex(x => x.classList.contains('on')); l[i].classList.remove('on'); l[(i + 1) % l.length].classList.add('on'); }, 4500);
 if (sessionStorage.m10) $('#m10').hidden = true;
+/* the 10% tab shows only over the home cover, so it never covers products, prices or arrows */
+const m10Spot = () => { const h = $('#hero'); $('#m10').classList.toggle('away', !h || h.getBoundingClientRect().bottom < innerHeight * .55); };
+addEventListener('scroll', m10Spot, { passive: true }); addEventListener('hashchange', () => setTimeout(m10Spot, 120)); setTimeout(m10Spot, 300);
 renderCart();
 render();
 drawComments();
