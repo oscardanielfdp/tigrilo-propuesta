@@ -80,7 +80,7 @@ const COLLABS = [
 const NOTES = {
   inicio: [
     ['.ann', 'Barra de anuncios', 'Varios mensajes que van rotando solos. En Shopify los cambias para fechas especiales, promociones o envío gratis. Los de ahora son de ejemplo.'],
-    ['.hero', 'Portada', 'Dos diapositivas, cada una con su frase y sus botones. La primera es tu foto de portada. Cada una puede ser un video: primero carga la foto y luego el video, así la página no se pone lenta.'],
+    ['.hero', 'Portada', 'Dos diapositivas, cada una con su frase y sus botones. La primera es tu foto de portada, con el fondo turquesa extendido a la izquierda para que el texto no tape tu cara ni el bikini. La segunda es una foto tuya de Hoja Nueva junto al río. Cada una puede ser un video: primero carga la foto y luego el video, así la página no se pone lenta.'],
     ['.slide.on .play', 'Video', 'Mientras llegan los videos, queda la foto con este botón. Al tocarlo se abre el video.'],
     ['.hdr .srch', 'Buscar', 'La lupa abre el buscador. En el celular el buscador está arriba del menú. Aquí es solo la muestra, la búsqueda funcionará en la tienda.'],
     ['.hdr nav', 'Menú', 'Mujer, Hombre, Accesorios, Colecciones e Historia. Mujer y Accesorios abren su lista al pasar el mouse. En Mujer, Enteras lleva directo a las enteras. Ropa y Accesorios ya tienen su lugar y se llenan cuando suban productos. Collabs y Tiendas van en el footer.'],
@@ -504,11 +504,11 @@ const VIEWS = {
     const tiles = [['hoja-nueva', F('hn-portada')], ['butterfly', F('mariposa-portada')], ['agua-dulce', F('ad-portada-chair')], ['hombre', MEN_PHOTO(900)]];
     return `
     <section class="hero" id="hero">
-      <div class="slide on s1"><picture><source media="(max-width: 819px)" srcset="${F('portada-cacao-m')}"><img src="${F('portada-cacao')}" alt="Bikini Valentina, colección Cacao"></picture>
+      <div class="slide on s1"><picture><source media="(max-width: 819px)" srcset="${F('portada-cacao-m')}"><img src="${F('portada-cacao-wide')}" alt="Bikini Valentina, colección Cacao"></picture>
         <div class="tx"><span class="cap">Tigrilo Swim · Perú</span><h1>Inspirado en los colores del Perú.</h1><p>Todos nuestros bikinis están hechos con materiales reciclados y confeccionados por mujeres en Perú.</p>
         <div class="bt"><a class="btn light" href="#bikinis">Ver bikinis</a><a class="btn line" href="#arma">Arma tu bikini</a></div></div>
         <button class="play" data-video="cantagallo-portrait"><i>&#9654;</i>Video de campaña</button></div>
-      <div class="slide"><img src="${F('teal-boat')}" alt="">
+      <div class="slide s2"><picture><source media="(max-width: 819px)" srcset="${F('hn-rio-m')}"><img src="${F('hn-rio')}" alt="Bikini Hoja Nueva junto al río"></picture>
         <div class="tx"><span class="cap">Hoja Nueva · SS26</span><h1>Inspirado en la Amazonía. <em>Diseñado para protegerla.</em></h1>
         <div class="bt"><a class="btn light" href="#bikinis/hoja-nueva">Comprar Hoja Nueva</a><a class="btn line" href="#arma">Arma tu bikini</a></div></div>
         <button class="play" data-video="teal-boat"><i>&#9654;</i>Video de campaña</button></div>

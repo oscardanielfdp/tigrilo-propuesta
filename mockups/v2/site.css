@@ -739,3 +739,52 @@ button.cur:hover{border-color:var(--ink)}
   .m10{left:auto;right:0;top:34%}.m10t{transform:none}.m10x{right:auto;left:-11px}
   .m10.away{display:none}
 }
+/* v2.15 hero: the text sits beside the model, never over her face, and the bikini stays in view */
+.slide.s1>picture img{object-position:100% 50%}
+.slide.s1::after{background:linear-gradient(90deg,rgba(15,22,17,.34) 0%,rgba(15,22,17,.14) 30%,rgba(15,22,17,0) 46%)}
+.slide.s1 .tx,.slide.s2 .tx{top:50%;bottom:auto;transform:translateY(-50%);max-width:min(440px,33vw)}
+.slide.s1 h1,.slide.s2 h1{font-size:clamp(40px,3.9vw,58px);margin:10px 0 14px}
+.slide.s2>picture img{object-position:50% 40%}
+.slide.s2::after{background:linear-gradient(270deg,rgba(15,22,17,.62) 0%,rgba(15,22,17,.34) 30%,rgba(15,22,17,0) 50%)}
+.slide.s2 .tx{left:auto;right:76px}
+.slide.s2 p{font-size:15.5px}
+.slide.s2 .play{right:auto;left:64px;bottom:70px}
+/* buttons answer the cursor: they fill or darken, so it is clear what you are about to press */
+.btn{transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s,transform .16s cubic-bezier(.23,1,.32,1)}
+.btn:hover{box-shadow:0 6px 18px -8px rgba(15,22,17,.45)}
+.btn.light:hover{background:var(--ink);color:#fff}
+.btn.line:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slide .btn.line:hover{background:#fff;color:var(--ink);border-color:#fff}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 4px var(--ink)}
+.play:hover i,.arr:hover{background:rgba(255,255,255,.3)}
+.play i,.arr{transition:background-color .2s}
+@media (max-width:819px){
+  .slide.s1 .tx,.slide.s2 .tx{top:auto;bottom:62px;transform:none;max-width:none;left:18px;right:18px}
+  .slide.s1 h1{font-size:38px}
+  .slide.s1::after{background:linear-gradient(0deg,rgba(15,22,17,.5) 0%,rgba(15,22,17,.2) 40%,rgba(15,22,17,0) 60%)}
+  .slide.s2{background:var(--ink)}
+  .slide.s2>picture{height:54%}
+  .slide.s2>picture img{object-position:50% 20%}
+  .slide.s2::after{background:linear-gradient(180deg,rgba(31,58,44,0) 40%,var(--ink) 55%)}
+  .slide.s2 h1{font-size:31px;margin:8px 0 14px}
+  .slide.s2 .bt{margin-top:0}
+  .slide.s2 .play{left:auto;right:18px;top:18px;bottom:auto}
+}
+.green .btn.light:hover{background:#e8efe9;color:var(--ink)}
+/* the play button sits low, beside its label, so it never lands on a face */
+.vid .pl{left:24px;top:auto;bottom:20px;width:60px;height:60px;margin:0;font-size:17px}
+.vid .vl{left:98px;bottom:40px}
+.vid::after{content:'';position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(0deg,rgba(0,0,0,.45),rgba(0,0,0,0));pointer-events:none}
+.vid .pl,.vid .vl{z-index:1}
+@media (max-width:819px){.vid .pl{left:16px;bottom:16px;width:52px;height:52px}.vid .vl{left:80px;bottom:33px}}
+/* mobile: both slides share one layout, photo with face and bikini on top, text on green below */
+@media (max-width:819px){
+  .slide.s1{background:var(--ink)}
+  .slide.s1>picture{height:54%}
+  .slide.s1>picture img{object-position:50% 22%}
+  .slide.s1::after{background:linear-gradient(180deg,rgba(31,58,44,0) 40%,var(--ink) 55%)}
+  .slide.s1 h1{font-size:31px;margin:8px 0 10px}
+  .slide.s1 p{font-size:14px;margin:0 0 14px}
+  .slide.s1 .bt,.slide.s2 .bt{margin-top:0}
+  .slide.s1 .tx,.slide.s2 .tx{bottom:56px}
+}

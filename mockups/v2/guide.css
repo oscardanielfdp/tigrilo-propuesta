@@ -148,3 +148,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @media (max-width:1100px){.panel{position:fixed;max-height:calc(100vh - 170px)}}
 @media (max-width:700px){.panel{left:8px;right:8px;width:auto;bottom:76px}.cfab{right:12px;bottom:12px}}
 .comp[hidden]{display:none}
+/* full page view */
+.fbt{display:flex;align-items:center;gap:7px;font-size:12.5px;padding:7px 13px;border-radius:30px;border:1px solid #d7d3c9;white-space:nowrap;transition:background-color .2s,border-color .2s}
+.fbt:hover{background:#fff;border-color:#bfb9ab}
+.fbt[aria-pressed="true"]{background:#1f3a2c;border-color:#1f3a2c;color:#fff}
+body.full{overflow:hidden}
+body.full .lay{max-width:none;padding:0}
+body.full .frame{border-radius:0;box-shadow:none;width:auto}
+body.full .frame.desk .bbar{display:none}
+body.full .frame.mob{margin-top:12px}
+body.full .stage{height:calc(100vh - 60px);align-items:flex-start;background:#f1efea}
+@media (max-width:700px){.fbt{display:none}}

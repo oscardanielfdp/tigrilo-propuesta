@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s);
 const site = $('#site'), frame = $('#frame'), vp = $('#vp');
 const TITLES = { inicio: 'Inicio', bikinis: 'Bikinis', colecciones: 'Colecciones', ropa: 'Ropa', accesorios: 'Accesorios', collabs: 'Collabs', arma: 'Arma tu bikini', hombre: 'Hombre', ficha: 'Ficha de producto', carrito: 'Carrito', historia: 'Historia', tiendas: 'Dónde encontrarnos' };
-let dev = 'desk', active = -1;
+let dev = 'desk', active = -1, full = false;
 
 function fit() {
   const narrow = innerWidth <= 700;
@@ -11,6 +11,15 @@ function fit() {
   const stageW = $('#stage').clientWidth;
   const availH = Math.max(480, innerHeight - (innerWidth <= 1100 ? 190 : 150));
   let W, H, s;
+  if (full && !narrow) {
+    /* full page: the site at real size, filling the window under the bar, like a normal browser */
+    const fh = innerHeight - $('.top').offsetHeight;
+    if (d === 'desk') { W = innerWidth; H = fh; s = 1; }
+    else { W = 390; H = Math.min(844, fh - 24); s = 1; }
+    site.style.width = W + 'px'; site.style.height = H + 'px'; site.style.transform = 'none';
+    vp.style.width = W + 'px'; vp.style.height = H + 'px';
+    return;
+  }
   if (narrow) { W = stageW - 20; H = Math.round(innerHeight * 0.78); s = 1; frame.className = 'frame mob'; }
   else if (d === 'desk') { W = 1440; s = Math.min(1, stageW / 1440); H = Math.round((availH - 28) / s); }
   else { W = 390; H = 800; s = Math.min(1, (availH - 20) / 800); }
@@ -18,6 +27,20 @@ function fit() {
   vp.style.width = Math.round(W * s) + 'px'; vp.style.height = Math.round(H * s) + 'px';
 }
 addEventListener('resize', fit);
+
+/* full page view: toggled from the top bar; comments and pins keep working on top of it */
+
+function setFull(on) {
+  full = on;
+  document.body.classList.toggle('full', on);
+  $('#fbt').setAttribute('aria-pressed', on);
+  $('#fbt span').textContent = on ? 'Salir de página completa' : 'Página completa';
+  if (on && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+  if (!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  fit();
+}
+$('#fbt').addEventListener('click', () => setFull(!full));
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && full) setFull(false); else fit(); });
 
 function send(m) { site.contentWindow && site.contentWindow.postMessage(m, '*'); }
 
@@ -46,7 +69,7 @@ site.addEventListener('load', () => { fit(); send({ t: 'notes', on: false }); })
 const SB = 'https://amyfljcjdkrxlatgouvx.supabase.co';
 const SBK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFteWZsamNqZGtyeGxhdGdvdXZ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI3NzA3ODAsImV4cCI6MjA5ODM0Njc4MH0.sc9S_R1G2Ae8iHaXc2502kKcf8bD3ZjuFAOz2OB7b_g';
 const H = { apikey: SBK, Authorization: 'Bearer ' + SBK };
-const VERSION = 'v2.9';
+const VERSION = 'v2.15';
 const QKEY = 'tigrilo-comment-queue';
 let cmode = false, list = [], online = false, draft = null, files = [];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
