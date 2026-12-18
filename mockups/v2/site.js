@@ -533,7 +533,7 @@ const VIEWS = {
       <div class="green"><span class="cap">Nuestra historia</span><div><h2>Sin ellas este sueño no sería posible.</h2><p>Colaboramos con artesanas Shipibo-Konibo para transformar el arte ancestral en piezas audaces y duraderas.</p><a class="btn light" href="#historia">Conocer la historia</a></div></div>
     </section>
     <section class="sec"><div class="wrap">
-      <div class="shead"><div><h2>Así lo usan</h2><p>@tigriloswim</p></div></div>
+      <div class="shead"><div><h2>Así lo usan</h2><p><a href="https://www.instagram.com/tigrilo.swim/" target="_blank" rel="noopener">@tigrilo.swim</a></p></div></div>
       <div class="ig">${['mariposa-shirt', 'hn-jungle', 'mariposa-coconut', 'hn-bandeau', 'mariposa-boat'].map(f => `<img src="${F(f)}" alt="" loading="lazy">`).join('')}</div>
     </div></section>
     <section class="sec off press"><div class="wrap">
