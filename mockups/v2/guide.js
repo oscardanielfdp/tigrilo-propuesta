@@ -1,10 +1,10 @@
-/* Review tools: comments on the page, and the computer / phone switch (v2.16, 2026-12-22).
+/* Review tools: comments on the page, and the computer / phone switch (v2.17, 2026-12-22).
    index.html (computer): the site fills the window in an iframe, the bubble sits on top. "Celular" shows it inside a phone.
    site.html opened directly (every phone does this): no iframe, the same bubble runs on the page itself.
    Comments are stored in Supabase (table tigrilo_feedback, bucket tigrilo-feedback). If the database is not reachable,
    they wait in this browser and are sent on the next visit. */
 (() => {
-const VERSION = 'v2.16';
+const VERSION = 'v2.17';
 const frame = document.getElementById('site'), shell = !!frame;
 const TITLES = { inicio: 'Inicio', bikinis: 'Bikinis', enteras: 'Enteras', colecciones: 'Colecciones', ropa: 'Ropa', accesorios: 'Accesorios', collabs: 'Collabs', arma: 'Arma tu bikini', hombre: 'Hombre', ficha: 'Ficha de producto', carrito: 'Carrito', historia: 'Historia', tiendas: 'Dónde encontrarnos' };
 const root = document.createElement('div'); root.id = 'tk'; root.lang = 'es';

@@ -42,10 +42,10 @@
      Position in her store photos. null: she has no photo of that model on someone yet, so there is nothing to swipe to. */
   const ALT = {
     'mara bot clásico': 1, 'margarita bot recogido': 2, 'margarita top bandeau': 2, 'kira bot recogido': 1,
-    'leah bot amarrable': 2, 'amelia bot amarrable': 1, 'nahla bot amarrable': 1, 'tamarakene bot amarrable': 1, 'ninakene bot amarrable': 2, 'kaikene bot amarrable': 2,
+    'leah bot amarrable': 2, 'amelia bot amarrable': 1, 'nahla bot amarrable': 2, 'tamarakene bot amarrable': 1, 'ninakene bot amarrable': 2, 'kaikene bot amarrable': 2,
     'marini bot amarrable': 3, 'marini bot tiro alto': null, 'inti top triángulo': 1, 'inti bot clásico': 2, 'inti bot cheeky': 1,
     'lola top triángulo': 2, 'lola top sostén': 2, 'lola bot amarrable': 1, 'lola bot tiro alto': null, 'lola bot clásico': 4,
-    'andi top triángulo': 5, 'andi bot tiro alto': null, 'andi bot amarrable': 1
+    'andi top triángulo': 5, 'andi top sostén': 3, 'marini top sostén': 3, 'andi bot tiro alto': null, 'andi bot amarrable': 1
   };
   ['thalia', 'leah', 'amelia', 'nahla'].forEach(p => ['sleek', 'clásico'].forEach(s => { ALT[p + ' bot ' + s] = null; }));
   PRODS.filter(x => x.kind === 'top' || x.kind === 'bot').forEach(x => {

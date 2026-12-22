@@ -30,10 +30,13 @@ const swBg = p => REV[p] ? `background-image:url(../img/swatches/${p}-rev.webp);
 const EDIT = { aurelia: 0, flora: 0, nativa: 0, solana: 0, torampi: 0, valentina: 0, mara: 1, margarita: 6, kira: 2, azura: 1, sami: 0, kusi: 0, illari: 1, thalia: 3, leah: 1, amelia: 3, nahla: 6, tamarakene: 1, ninakene: 1, kaikene: 1, marini: 7, inti: 0, lola: 7, andi: 2, tita: 5, almendra: 1, lima: 3, usai: 4 };
 const imgsOf = p => [...new Set(piecesOf(p).flatMap(x => x.img))];
 const editorial = p => { const l = imgsOf(p); return l[EDIT[p]] || l[l.length - 1]; };
+/* cover of a print in 4:5 (phone shop and product page): face and whole bikini, same scale in every print. img/photos/cel-*.jpg, Cacao uses its home photo */
+const CEL = ['mara', 'margarita', 'kira', 'azura', 'sami', 'kusi', 'illari', 'thalia', 'leah', 'amelia', 'nahla', 'tamarakene', 'ninakene', 'kaikene', 'marini', 'inti', 'lola', 'andi'];
+const cover = p => CEL.includes(p) ? '../img/photos/cel-' + p + '.jpg' : NEW.includes(p) ? '../img/cacao/home-' + p + '.jpg' : W(editorial(p), 1000);
 const WOMEN = COLS.filter(c => c.h !== 'hombre');
 const SHOP = PRODS.filter(x => x.col !== 'hombre');
 /* product image first: floating cutout (Agua Dulce), else the product photo made for each piece, else a fabric shot for the shorts */
-const SHORTP = { sundrift: [1, 3], jungleboy: [0, 2], thehumboldt: [0, 3], theandinist: [1, 0] };
+const SHORTP = { sundrift: [1, 0], jungleboy: [0, 2], thehumboldt: [0, 3], theandinist: [1, 2] };
 /* Men's shorts show flat photos on grey, both sides of the reversible (example photos from her 2024 flats folder) */
 const FLAT = p => ['sundrift', 'theandinist', 'thehumboldt', 'jungleboy'].includes(p) ? ['../img/flats/' + p + '-a.jpg', '../img/flats/' + p + '-b.jpg'] : null;
 const prodImg = x => x.photo ? { src: x.photo } : x.kind === 'short' && FLAT(x.p) ? { src: FLAT(x.p)[0] } : x.cut ? { src: P(x.cut), cut: 1 } : PIECE[x.id] ? { src: '../img/pieces/' + x.id + '.jpg' } : { src: W(x.img[x.kind === 'short' ? SHORTP[x.p][0] : 0]) };
@@ -51,7 +54,7 @@ const GAL_N = 6; /* every product page shows the same number of photos */
 const COL_ORDER = ['cacao', 'hoja-nueva', 'butterfly', 'agua-dulce', 'hombre'];
 const COLINFO = {
   cacao: { launch: 'SS27', img: () => '../img/cacao/portada.jpg', story: 'La naturaleza encuentra su expresión en infinitas formas, colores y texturas. El cacao, con sus tonalidades vibrantes, superficies irregulares y flores delicadas, revela una belleza que habita tanto en lo exuberante como en lo sutil.</p><p class="cst">Esta colección toma inspiración de ese universo para explorar la feminidad en todas sus expresiones: fuerte y delicada, espontánea y cambiante, única e imperfecta. Una interpretación de la naturaleza a través del diseño, donde las formas orgánicas, los contrastes y las texturas celebran la belleza de ser y expresarse libremente.' },
-  'hoja-nueva': { launch: 'Agosto de 2025', img: () => F('hn-portada'), story: 'Una colaboración con Hoja Nueva, organización de conservación que rescata, rehabilita y reintegra a su hábitat natural animales víctimas del tráfico ilegal en Madre de Dios. Los estampados cuentan una historia de resiliencia y libertad: las rosetas del tigrillo se entrelazan con hojas y líneas que evocan jaulas y se transforman en formas orgánicas, simbolizando el regreso a la vida silvestre. Cada bikini lleva el nombre de un felino del santuario. Los amarres incorporan mostacillas del colectivo Menin Yaby de Cantagallo.' },
+  'hoja-nueva': { launch: 'Agosto de 2025', img: () => F('hn-portada-v'), story: 'Una colaboración con Hoja Nueva, organización de conservación que rescata, rehabilita y reintegra a su hábitat natural animales víctimas del tráfico ilegal en Madre de Dios. Los estampados cuentan una historia de resiliencia y libertad: las rosetas del tigrillo se entrelazan con hojas y líneas que evocan jaulas y se transforman en formas orgánicas, simbolizando el regreso a la vida silvestre. Cada bikini lleva el nombre de un felino del santuario. Los amarres incorporan mostacillas del colectivo Menin Yaby de Cantagallo.' },
   butterfly: { launch: 'Diciembre de 2024', img: () => F('mariposa-portada'), story: 'Dedicada a las amigas del alma, que recuerdan la inmensa diversidad de mariposas que existen en el mundo: todas con colores y formas distintas, cada una bella a su manera. Estampados de alas de mariposa y peces amazónicos, y tres Kené de la artesana Shipibo Jovita Maynas: Tamara, Nina y Kai.' },
   'agua-dulce': { launch: 'Diciembre de 2023', img: () => F('ad-portada-umbrella'), story: 'Un homenaje al folklore y al color peruano, de vuelta a las raíces de la infancia. La paleta sale de los colores más vibrantes de la costa, la sierra y la selva. Fue la primera colección con fotos de producto sin modelo.' },
   chicha: { launch: 'Enero de 2023', img: w => W(editorial('lima'), w), story: 'Verde lima, rosa neón y azul. Hecha con botellas recicladas y diseñada junto a Jovita Maynas. Quedan las últimas piezas.' },
@@ -97,7 +100,7 @@ const NOTES = {
     ['.ig', 'Así lo usan', 'Las fotos se eligen y se suben desde Shopify, sin app. Que se actualice solo con Instagram queda para la segunda etapa.'],
     ['.plogos', 'Prensa', 'Un banner chico y fijo con Vogue, Cover, Asia Sur, COSAS y La Parlanchina.'],
     ['.news h2', 'Descuento de bienvenida', 'Quien deja su correo recibe un código de 10% OFF para su primera compra. Shopify lo envía solo.'],
-    ['#p10', 'Ventana del 10%', 'Se abre sola una vez por visita, con el correo y una x para cerrarla. No tapa toda la pantalla. Reemplaza el cuadradito del celular.'],
+    ['#p10', 'Ventana del 10%', 'Se abre sola una vez por visita, con el correo y una x para cerrarla. También se cierra tocando fuera. Reemplaza el cuadradito del celular.'],
     ['.foot .soc', 'Redes', 'Instagram y TikTok en la barra de abajo.']
   ],
   bikinis: [
@@ -193,7 +196,10 @@ function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add
 /* ---------------- product page pieces ---------------- */
 /* her store keeps some photos twice under two names (a copy with a long code at the end): each photo shows once */
 const photoKey = u => u.split('/').pop().replace(/_[0-9a-f]{8}-[0-9a-f-]{27}(?=\.)/, '').replace('AMELIA_TIEON_BOTTOM_FRONT', 'AMELIA_TRIANGLE_BIKINI_TOP_FRONT');
-const uniqPhotos = l => l.filter((u, i) => l.findIndex(v => photoKey(v) === photoKey(u)) === i);
+/* her tight detail shots, framed without the head: they stay in the gallery, after the photos where she is seen whole */
+const TIGHT = ['1.USA2025_1126.jpg', '1._USA_2025_1352.jpg', '1._USA_2025_1581.jpg', '1._USA_2025_1728.jpg', '2._PERU_2025_0029.jpg', '2._PERU_2025_0694.jpg', '2._PERU_2025_0858.jpg', 'Foto_17-09-24_13_56_42.jpg', 'Lola-1.jpg', 'MARINI-TRIANGLE.jpg'];
+const tightLast = l => [...l.filter(u => !TIGHT.includes(photoKey(u.split('?')[0]))), ...l.filter(u => TIGHT.includes(photoKey(u.split('?')[0])))];
+const uniqPhotos = l => tightLast(l.filter((u, i) => l.findIndex(v => photoKey(v) === photoKey(u)) === i));
 /* gallery thumbs: always GAL_N slots, empty ones marked until the shoot */
 function thumbs(list, onIdx, p) {
   const l = list.slice(0, GAL_N);
@@ -224,7 +230,7 @@ function renderMore(p, curIds) {
     : [['Telas recicladas', 'Un bikini equivale a unas 8 botellas recicladas.'], ['Hecho en Perú', 'Confeccionado por mujeres en Perú.'], ['Hecho a mano', 'Kené y mostacillas de artesanas Shipibo-Konibo.'], ['Para el mar', 'Protección UV. Resiste el cloro y el agua de mar.']];
   el.innerHTML = `
     <section class="pstory"><div class="wrap psin">
-      <img src="${men ? modelImg(any) : W(editorial(p), 1100)}" alt="" loading="lazy">
+      <img src="${men ? modelImg(any) : cover(p)}" alt="" loading="lazy">
       <div><h2>${men ? any.pn : 'Estampado ' + any.pn}</h2><p class="meta">${men ? 'Tigrilo × Adventure Seeker' : 'Colección ' + c.n} · ${SEASON[c.h]}</p><p class="st">${STORY[p] || c.line}</p>
         <a class="lnk" href="#colecciones/${c.h}">Conocer la colección ${c.n}</a></div>
     </div></section>
@@ -341,7 +347,7 @@ function single(root, x) {
   function draw() {
     const pi = prodImg(x), fl = FLAT(x.p), second = fl ? fl[1] : x.photo && x.alt;
     const main = st.ph === -2 && second ? second : st.ph < 0 ? pi.src : W(x.img[st.ph], 1100);
-    const keep = uniqPhotos(x.img), rest = x.img.map((f, i) => [W(f, 240), i]).filter(([, i]) => !(x.skip || []).includes(i) && keep.includes(x.img[i]));
+    const keep = uniqPhotos(x.img), rest = keep.map(f => [W(f, 240), x.img.indexOf(f)]).filter(([, i]) => !(x.skip || []).includes(i));
     root.innerHTML = `
       <div class="gal"><div class="stage model"><img class="mod ${st.ph < 0 ? 'prod' : ''}" src="${main}" alt="${pname(x)}"></div>
         ${thumbs([[pi.src, -1], ...(second ? [[second, -2]] : []), ...rest], st.ph, men ? '' : x.p)}</div>
@@ -531,7 +537,7 @@ const VIEWS = {
     </div></section>`).join('')}`;
   },
   inicio() {
-    const tiles = [['hoja-nueva', F('hn-portada')], ['butterfly', F('mariposa-portada')], ['agua-dulce', F('ad-portada-chair')], ['hombre', MEN_PHOTO(900)]];
+    const tiles = [['hoja-nueva', F('hn-portada-v')], ['butterfly', F('mariposa-portada')], ['agua-dulce', F('ad-portada-chair')], ['hombre', MEN_PHOTO(900)]];
     return `
     <section class="hero" id="hero">
       <div class="slide on s1"><picture><source media="(max-width: 819px)" srcset="${F('portada-cacao-m')}"><img src="${F('portada-cacao-wide')}" alt="Bikini Valentina, colección Cacao"></picture>
@@ -548,7 +554,7 @@ const VIEWS = {
     <div class="vals"><span>Telas recicladas</span><span>Producción ética</span><span>Liderado por mujeres</span><span>Detalles hechos a mano</span></div>
     <section class="sec"><div class="wrap">
       <div class="shead"><div><h2>Lo nuevo · Cacao Sunset</h2><p>Compra el set por estampado.</p></div><a class="lnk" href="#bikinis/cacao">Ver la colección</a></div>
-      <div class="prints" id="homePrints">${NEW.map(p => { const x = firstOf(p); return `<a class="pcard" href="#ficha/${x.id}"><div class="im"><img class="ph set" src="../img/cacao/home-${p}.jpg" alt="Set ${x.pn}"><img class="cut" src="${prodImg(x).src}" alt=""></div><div class="ft"><i class="sw" style="${swBg(p)}"></i><div><b>${x.pn}</b><small>${piecesOf(p).length} piezas · desde ${soles(Math.min(...piecesOf(p).map(y => y.price)))}</small></div></div></a>`; }).join('')}</div>
+      <div class="prints" id="homePrints">${NEW.map(p => { const x = firstOf(p); return `<a class="pcard" href="#ficha/${x.id}"><div class="im" style="background:url(../img/cacao/fondo-${p}.jpg) center/cover"><img class="ph set" src="../img/cacao/home-${p}.jpg" alt="Set ${x.pn}">${[x, piecesOf(p).find(y => y.kind === 'bot')].filter(Boolean).map((y, i) => `<img class="cut ${i ? 'cb' : 'ct'}" src="${prodImg(y).src}" alt="">`).join('')}</div><div class="ft"><i class="sw" style="${swBg(p)}"></i><div><b>${x.pn}</b><small>${piecesOf(p).length} piezas · desde ${soles(Math.min(...piecesOf(p).map(y => y.price)))}</small></div></div></a>`; }).join('')}</div>
     </div></section>
     <section class="sec off" id="arma"><div class="wrap">
       <div class="shead"><div><h2>Arma tu bikini</h2><p>El top y el bottom van por separado. Elige forma y talla de cada pieza.</p></div><a class="lnk" href="#arma">Abrir en página completa</a></div>
@@ -564,7 +570,7 @@ const VIEWS = {
     </section>
     <section class="sec"><div class="wrap">
       <div class="shead"><div><h2>Así lo usan</h2><p><a href="https://www.instagram.com/tigrilo.swim/" target="_blank" rel="noopener">@tigrilo.swim</a></p></div></div>
-      <div class="ig">${['mariposa-shirt', 'hn-jungle', 'mariposa-coconut', 'hn-bandeau', 'mariposa-boat'].map(f => `<img src="${F(f)}" alt="" loading="lazy">`).join('')}</div>
+      <div class="ig">${['mariposa-shirt', 'hn-jungle', 'mariposa-coconut', 'hn-azura-lancha', 'mariposa-boat'].map(f => `<img src="${F(f)}" alt="" loading="lazy">`).join('')}</div>
     </div></section>
     <section class="sec off press"><div class="wrap">
       <span class="cap">As featured in</span>
@@ -711,7 +717,7 @@ function renderShop() {
     const gap = (4 - (2 + k) % 4) % 4, hole = gap % 2 === 1, second = gap >= 2 && TWO.includes(p);
     const set = tops(p).length && bots(p).length;
     const fill = hole ? `<a class="settile" href="${set ? '#ficha/' + link : '#arma'}"><i style="${swBg(p)}"></i><b>${set ? 'Set ' + items[0].pn : 'Arma tu bikini'}</b><span>${set ? 'El top y el bottom en una sola página, cada uno en su talla.' : 'Combina top y bottom del mismo estampado.'}</span><em>${set ? 'Armar el set' : 'Empezar'}</em></a>` : '';
-    out += `<section class="pg ${i % 2 ? 'flip' : ''}">${editTile('#ficha/' + link, WIDE(p), items[0].pn, c.n + ' · Ver el set', 1, W(editorial(p), 1000))}${(() => { /* on alternate prints the second photo opens its row on the left, so the two photos never stack */
+    out += `<section class="pg ${i % 2 ? 'flip' : ''}">${editTile('#ficha/' + link, WIDE(p), items[0].pn, c.n + ' · Ver el set', 1, cover(p))}${(() => { /* on alternate prints the second photo opens its row on the left, so the two photos never stack */
       const cards = items.map(card), two = second ? editTile('#ficha/' + link, WIDE(p + '-2'), '', '', 1, '', 'sec2') : '';
       if (i % 2 && two) { cards.splice(hole ? -1 : -2, 0, two); return cards.join('') + fill; }
       return cards.join('') + fill + two; })()}</section>`;
@@ -924,8 +930,8 @@ window.addEventListener('resize', drawComments);
 
 /* announcement bar: the messages rotate */
 setInterval(() => { const l = $$('.ann span'); if (l.length < 2 || document.hidden) return; const i = l.findIndex(x => x.classList.contains('on')); l[i].classList.remove('on'); l[(i + 1) % l.length].classList.add('on'); }, 4500);
-/* on a phone, a tap outside the 10% card closes it and does nothing else */
-document.addEventListener('click', e => { if (innerWidth < 820 && p10.classList.contains('on') && !e.target.closest('#p10,[data-act="p10"],#tk')) { e.preventDefault(); e.stopPropagation(); hideP10(); } }, true);
+/* a click or tap outside the 10% card closes it and does nothing else */
+document.addEventListener('click', e => { if (p10.classList.contains('on') && !e.target.closest('#p10,[data-act="p10"],#tk')) { e.preventDefault(); e.stopPropagation(); hideP10(); } }, true);
 /* card photos on a phone: native swipe, the dots follow. With a mouse (phone view on a computer) the photo can be dragged */
 document.addEventListener('scroll', e => { const t = e.target; if (!t.classList || !t.classList.contains('trk')) return; const i = Math.round(t.scrollLeft / t.clientWidth), p = t.nextElementSibling; if (p && p.classList.contains('pts')) [...p.children].forEach((d, k) => d.classList.toggle('on', k === i)); }, true);
 let drag = null;

@@ -878,3 +878,52 @@ body.cmode .p10{display:none}
   .hero .arr{top:26.3vw}
   .hero .dots{bottom:22px}
 }
+
+/* ---------- v2.17 (2026-12-22): every photo shows the face and the whole bikini ---------- */
+/* no hard dark bands: the name of the print sits on a soft corner shade that never reaches the bikini */
+.edit::after{background:radial-gradient(ellipse 62% 78% at 0 100%,rgba(15,22,17,.52) 0%,rgba(15,22,17,.34) 32%,rgba(15,22,17,.12) 66%,rgba(15,22,17,0) 100%)}
+.vid::after{height:34%;background:linear-gradient(0deg,rgba(0,0,0,.36) 0%,rgba(0,0,0,.2) 40%,rgba(0,0,0,.06) 75%,rgba(0,0,0,0) 100%)}
+.vid img{object-position:50% 8%}
+.pcard .im img.cut.ct{height:50%}
+.pcard .im img.cut.cb{top:48%;height:50%}
+.cim{aspect-ratio:3/4}.clb .cim{aspect-ratio:16/10}
+.ctile img,.cim img{object-position:50% 20%}
+img[src*="mariposa-portada"]{object-position:50% 0}
+img[src*="hn-portada-v"]{object-position:50% 25%}
+.ig img{aspect-ratio:2/3}
+.note img{aspect-ratio:1;object-position:50% 12%}
+.card .tile img.b:not(.bk),.card .tile img.m,.stage .mod,.thumbs img{object-position:50% 8%}
+@media (max-width:819px){
+  /* cover: the whole photo first, then the text on a flat colour. No shade over the photo */
+  .hero{display:grid;height:auto;background:#719c9e}
+  .slide{position:relative;inset:auto;grid-area:1/1}
+  .slide.s1::after,.slide.s2::after{display:none}
+  .slide.s1{background:#719c9e}.slide.s2{background:var(--off)}
+  .slide.s1>picture,.slide.s2>picture{position:absolute;left:0;right:0;top:0;width:100%;height:auto}
+  .slide.s1>picture img{width:100%;height:auto;object-fit:fill}
+  .slide.s2>picture img{width:100%;height:auto;aspect-ratio:10/7;object-fit:cover;object-position:50% 50%}
+  .slide.s1 .tx,.slide.s2 .tx{position:relative;left:auto;right:auto;bottom:auto;padding:76vw 18px 58px;color:#12241b}
+  .slide .cap{color:inherit}
+  .slide p{opacity:1}
+  .slide .btn.light{background:var(--ink);color:#fff}
+  .slide .btn.line,.slide .btn.line:hover{background:none;color:var(--ink);border-color:var(--ink)}
+  .dots button{background:rgba(18,36,27,.28)}.dots button.on{background:#12241b}
+  /* print covers: photo whole, name underneath */
+  .pg .edit,.pg.flip .edit{aspect-ratio:auto;min-height:0;overflow:visible}
+  .edit::after{display:none}
+  .pg .edit img{position:static;display:block;width:100%;height:auto;aspect-ratio:4/5;object-position:50% 50%}
+  .edit span{position:static;display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:12px 0 4px;color:var(--mut);text-shadow:none}
+  .edit span b{margin:0;font-size:32px;color:var(--ink)}
+  .vid img{object-position:50% 0}
+  .ig{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:46%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;padding:0 18px;scroll-padding-left:18px}
+  .ig::-webkit-scrollbar{display:none}
+  .ig img,.ig img:nth-child(n+4){display:block;scroll-snap-align:start}
+}
+@media (max-width:819px){.edit[href*="sundrift"] span{display:block}.edit[href*="sundrift"] span b{margin-bottom:4px}}
+/* the 10% card opens in the middle, over a soft veil, on a computer too (Ale, 2026-12-22) */
+@media (min-width:820px){
+  .p10{left:0;right:0;top:50%;bottom:auto;width:400px;margin:0 auto;padding:44px 36px 36px;z-index:210;transform:translateY(calc(-50% + 14px));box-shadow:0 0 0 100vmax rgba(15,22,17,.38)}
+  .p10.on{transform:translateY(-50%)}
+  .p10 h3{font-size:50px}.p10 p{margin:10px 0 24px;font-size:16.5px}.p10 input{height:50px}
+}
+@media (max-width:819px){.slide.s2>picture img{aspect-ratio:10/8.4}.slide.s2 .tx{padding-top:90vw}}
