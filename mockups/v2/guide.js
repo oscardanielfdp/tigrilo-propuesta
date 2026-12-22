@@ -1,10 +1,12 @@
-/* Review tools: comments on the page, and the computer / phone switch (v2.17, 2026-12-22).
+/* Review tools: comments on the page, and the computer / phone switch (v2.18, 2026-12-22).
    index.html (computer): the site fills the window in an iframe, the bubble sits on top. "Celular" shows it inside a phone.
    site.html opened directly (every phone does this): no iframe, the same bubble runs on the page itself.
    Comments are stored in Supabase (table tigrilo_feedback, bucket tigrilo-feedback). If the database is not reachable,
-   they wait in this browser and are sent on the next visit. */
+   they wait in this browser and are sent on the next visit.
+   The size tables she edits in the site are saved in the same table with route tallas/<kind>/<model>. They are not comments:
+   they never show in the panel and do not count in the numbers. The latest row of each model wins. */
 (() => {
-const VERSION = 'v2.17';
+const VERSION = 'v2.18';
 const frame = document.getElementById('site'), shell = !!frame;
 const TITLES = { inicio: 'Inicio', bikinis: 'Bikinis', enteras: 'Enteras', colecciones: 'Colecciones', ropa: 'Ropa', accesorios: 'Accesorios', collabs: 'Collabs', arma: 'Arma tu bikini', hombre: 'Hombre', ficha: 'Ficha de producto', carrito: 'Carrito', historia: 'Historia', tiendas: 'Dónde encontrarnos' };
 const root = document.createElement('div'); root.id = 'tk'; root.lang = 'es';
@@ -45,21 +47,22 @@ const SB = 'https://amyfljcjdkrxlatgouvx.supabase.co';
 const SBK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFteWZsamNqZGtyeGxhdGdvdXZ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI3NzA3ODAsImV4cCI6MjA5ODM0Njc4MH0.sc9S_R1G2Ae8iHaXc2502kKcf8bD3ZjuFAOz2OB7b_g';
 const H = { apikey: SBK, Authorization: 'Bearer ' + SBK };
 const QKEY = 'tigrilo-comment-queue';
-let cmode = false, list = [], online = false, draft = null, files = [];
+const isSz = c => (c.route || '').startsWith('tallas/');
+let cmode = false, list = [], sizes = [], online = false, draft = null, files = [];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pageName = r => { const k = r.split('/')[0]; const base = TITLES[k] || 'Inicio'; return k === 'ficha' ? base + ' · ' + r.split('/')[1].replace(/-pre-order|-copy/g, '').replace(/-/g, ' ') : r.includes('/') && k !== 'ficha' ? base + ' · ' + r.split('/')[1].replace(/-/g, ' ') : base; };
 const queue = () => { try { return JSON.parse(localStorage.getItem(QKEY) || '[]'); } catch (e) { return []; } };
 const setQueue = q => { try { localStorage.setItem(QKEY, JSON.stringify(q)); return true; } catch (e) { return false; } };
-const numbered = () => { const all = [...list, ...queue().map((c, i) => ({ ...c, id: 'q' + i, pending: true }))].sort((a, b) => new Date(a.created_at) - new Date(b.created_at)); all.forEach((c, i) => c.n = i + 1); return all; };
+const numbered = () => { const all = [...list, ...queue().filter(c => !isSz(c)).map((c, i) => ({ ...c, id: 'q' + i, pending: true }))].sort((a, b) => new Date(a.created_at) - new Date(b.created_at)); all.forEach((c, i) => c.n = i + 1); return all; };
 
 async function load() {
   try {
     const r = await fetch(`${SB}/rest/v1/tigrilo_feedback?select=*&order=created_at.asc`, { headers: H });
     if (!r.ok) throw new Error(r.status);
-    list = await r.json(); online = true;
+    const rows = await r.json(); list = rows.filter(c => !isSz(c)); sizes = rows.filter(isSz); online = true;
     await flush();
   } catch (e) { online = false; }
-  drawList();
+  drawList(); sendSizes();
 }
 async function upload(file) {
   const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -78,10 +81,21 @@ async function flush() {
   const q = queue(); if (!q.length) return;
   const left = [];
   for (const c of q) {
-    try { const urls = []; for (const [i, d] of (c.local || []).entries()) urls.push(await upload(dataUrlToFile(d, i))); const { local, created_at, ...row } = c; list.push(await insert({ ...row, images: urls })); }
+    try { const urls = []; for (const [i, d] of (c.local || []).entries()) urls.push(await upload(dataUrlToFile(d, i))); const { local, created_at, ...row } = c; (isSz(row) ? sizes : list).push(await insert({ ...row, images: urls })); }
     catch (e) { left.push(c); }
   }
   setQueue(left);
+}
+function sendSizes() {
+  const map = {};
+  [...sizes, ...queue().filter(isSz)].sort((a, b) => new Date(a.created_at) - new Date(b.created_at)).forEach(c => { try { map[c.route.slice(7)] = JSON.parse(c.body); } catch (e) { /* not a table */ } });
+  send({ t: 'sizes', map });
+}
+async function saveSize(m) {
+  const row = { author: localStorage.getItem('tigrilo-comment-name') || 'Carito', body: String(m.body), route: 'tallas/' + m.key, device: m.device === 'mob' ? 'mob' : 'desk', x: 0, y: 0, version: VERSION };
+  try { sizes.push(await insert({ ...row, images: [] })); }
+  catch (e) { setQueue([...queue(), { ...row, local: [], status: 'open', created_at: new Date().toISOString() }]); }
+  sendSizes();
 }
 function drawList() {
   const all = numbered(), vis = all.filter(c => c.status !== 'done');
@@ -156,7 +170,8 @@ form.addEventListener('submit', async e => {
 });
 addEventListener('message', e => {
   const m = e.data || {};
-  if (m.t === 'route') { send({ t: 'comments', list: numbered().filter(c => c.status !== 'done') }); if (cmode) send({ t: 'cmode', on: true }); }
+  if (m.t === 'route') { send({ t: 'comments', list: numbered().filter(c => c.status !== 'done') }); sendSizes(); if (cmode) send({ t: 'cmode', on: true }); }
+  if (m.t === 'szsave') saveSize(m);
   if (m.t === 'cnew') openComposer(m);
   if (m.t === 'cfocus') { panel(true); const li = [...root.querySelectorAll('li')].find(x => x.dataset.id === m.id); if (li) { li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); li.classList.add('hl'); setTimeout(() => li.classList.remove('hl'), 1400); } }
 });

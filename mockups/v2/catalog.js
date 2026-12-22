@@ -5,13 +5,18 @@
    3. Alma and Chicha hidden for now. They stay in data.js and in ARCHIVE: in Shopify they are switched off, not deleted. */
 (() => {
   const NOACC = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  /* Illari triángulo and sleek (Carito, 2026-12-22): flats in her Drive, not in her store yet. Price and sizes are examples,
+     taken from the same models in Mariposa. No photo on model yet, so there is nothing to swipe to */
+  const add = (after, x) => PRODS.splice(PRODS.findIndex(y => y.id === after) + 1, 0, { p: 'illari', pn: 'Illari', col: 'butterfly', img: [], alt: null, cut: '', ...x });
+  add('illari-strapless-bandeau-top', { id: 'illari-triangle-top', kind: 'top', shape: 'triángulo', price: 185, sizes: [['XS', 1], ['S', 1], ['M', 1], ['L', 1], ['XL', 1]] });
+  add('illari-gathered-bottom-pre-order', { id: 'illari-sleek-bottom', kind: 'bot', shape: 'sleek', price: 165, sizes: [['S', 1], ['M', 1], ['L', 1]] });
   /* cutouts that exist in img/products/, made with crop-flats.py --mode frame */
   const FLATS = {
     azura: ['triangulo', 'bandeau', 'amarrable', 'clasico', 'recogido', 'sleek'],
     kira: ['triangulo', 'bandeau', 'amarrable', 'clasico', 'sleek'],
     mara: ['triangulo', 'bandeau', 'amarrable', 'clasico', 'recogido', 'sleek'],
     margarita: ['triangulo', 'amarrable', 'clasico', 'recogido', 'sleek'],
-    amelia: ['triangulo', 'sleek', 'clasico'], illari: ['bandeau', 'recogido'], kaikene: ['triangulo', 'amarrable'], kusi: ['bandeau', 'recogido'],
+    amelia: ['triangulo', 'sleek', 'clasico'], illari: ['bandeau', 'triangulo', 'recogido', 'sleek'], kaikene: ['triangulo', 'amarrable'], kusi: ['bandeau', 'recogido'],
     leah: ['triangulo', 'amarrable', 'sleek', 'clasico'], nahla: ['triangulo', 'sleek', 'clasico'], ninakene: ['triangulo', 'amarrable'], sami: ['bandeau', 'recogido'],
     tamarakene: ['triangulo', 'amarrable'], thalia: ['triangulo', 'amarrable', 'clasico', 'sleek']
   };

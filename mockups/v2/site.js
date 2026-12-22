@@ -142,7 +142,7 @@ const NOTES = {
     ['.info .psw', 'Un círculo por estampado', 'Cada estampado sale una sola vez, también en las enteras. Los modelos se eligen abajo, con sus botones.'],
     ['.blk .pills', 'Forma', 'Cada pieza cambia de forma aquí o con las flechas de la foto. Solo salen las formas que existen en ese estampado.'],
     ['.blk .szr', 'Tallas', 'Las tallas agotadas salen tachadas solas, según el stock de Shopify.'],
-    ['.blk .gl', 'Guía de tallas', 'Abre un panel al costado solo con la tabla de ese modelo. Desde el footer se ven todas, separadas en Mujer y Hombre. Las medidas son de ejemplo hasta tener las tuyas.'],
+    ['.blk .gl', 'Guía de tallas', 'Abre un panel al costado solo con la tabla de ese modelo. Desde el footer se ven todas. Toca Editar para poner tus medidas, agregar tallas o un modelo nuevo. En Shopify lo haces igual, sin imágenes.'],
     ['.acc', 'Desplegables', 'Detalles, tela y envíos. El texto sale de las descripciones de la tienda, en español. En Shopify son campos por producto que se traducen al inglés ahí mismo.'],
     ['.pstory', 'Historia del estampado', 'Foto, significado del nombre y enlace a su colección.'],
     ['.stds', 'Estándares', 'Solo afirmaciones que ya están en la tienda: botellas recicladas, hecho en Perú, artesanas Shipibo-Konibo y protección UV.'],
@@ -288,16 +288,17 @@ function builder(root, x, opts = {}) {
   function draw() {
     const sel = [st.t, st.b].filter(Boolean);
     const photos = uniqPhotos(sel.flatMap(y => y.img));
+    if (!photos.length) st.model = false;
     const n = (st.use.t && st.t ? 1 : 0) + (st.use.b && st.b ? 1 : 0);
     const tot = (st.use.t && st.t ? st.t.price : 0) + (st.use.b && st.b ? st.b.price : 0);
     const lead = st.t || st.b, c = colOf(lead.col);
     root.innerHTML = `
       <div class="gal">
         <div class="stage ${st.model ? 'model' : ''}">
-          <div class="seg"><button class="${st.model ? '' : 'on'}" data-model="0">Producto</button><button class="${st.model ? 'on' : ''}" data-model="1">En modelo</button></div>
+          <div class="seg"><button class="${st.model ? '' : 'on'}" data-model="0">Producto</button><button class="${st.model ? 'on' : ''}" data-model="1" ${photos.length ? '' : 'disabled title="Foto con modelo en camino"'}>En modelo</button></div>
           ${REV[st.p] && !st.model ? `<button class="flipb ${st.flip ? 'on' : ''}" data-flip ${(st.t || st.b).back ? '' : 'disabled'} title="${(st.t || st.b).back ? 'Ver el otro lado' : 'Foto del otro lado en camino'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Reversible</button>` : ''}
           ${piece('t')}${piece('b')}
-          <img class="mod" src="${W(photos[st.ph] || photos[0], 1100)}" alt="">
+          ${photos.length ? `<img class="mod" src="${W(photos[st.ph] || photos[0], 1100)}" alt="">` : ''}
         </div>
         ${opts.free ? '' : thumbs(photos.map((f, i) => [W(f, 240), i]), st.model ? st.ph : -2, st.p)}
       </div>
@@ -452,24 +453,74 @@ const GD = {
   one: { t: 'Enteras', h: ['Talla', 'Busto', 'Cintura', 'Cadera', 'US'], r: [['XS', '78 a 82', '60 a 64', '86 a 90', '2'], ['S', '83 a 87', '65 a 69', '91 a 95', '4'], ['M', '88 a 92', '70 a 74', '96 a 100', '6'], ['L', '93 a 97', '75 a 79', '101 a 105', '8'], ['XL', '98 a 102', '80 a 84', '106 a 110', '10']], how: 'Mide el busto en la parte más llena, la cintura en la más angosta y la cadera en la más ancha.' },
   short: { t: 'Hombre', h: ['Talla', 'Cintura', 'US'], r: [['S', '74 a 79', '28 a 30'], ['M', '80 a 85', '31 a 33'], ['L', '86 a 92', '34 a 36'], ['XL', '93 a 99', '37 a 39']], how: 'Mide la cintura donde usas el short.' }
 };
+/* her own tables: SZT['top/triángulo'] = { n, h, r }. The guide tool saves and shares them (route tallas/...), the latest one wins.
+   `off` removes a model she added. Every value is typed by a person, so it is escaped before it is drawn */
+const SZT = {};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const okTable = t => t && Array.isArray(t.h) && Array.isArray(t.r) && t.h.length <= 8 && t.r.length <= 14 && t.r.every(Array.isArray);
+let gArgs = [null, 'm', 'top'], gEd = null; /* gEd: the table being edited { key, n, h, r, add } */
+const gShapes = kind => kind === 'short' ? ['Short reversible'] : [...new Set(PRODS.filter(y => y.kind === kind).map(y => y.shape))];
+const gRead = () => { if (!gEd) return; $$('#guideBd [data-gh]').forEach(i => gEd.h[+i.dataset.gh] = i.value.trim()); $$('#guideBd [data-gc]').forEach(i => { const [r, c] = i.dataset.gc.split(':'); gEd.r[+r][+c] = i.value.trim(); }); const n = $('#guideBd [data-gn]'); if (n) gEd.n = n.value.trim(); };
+const gForm = () => `<section class="gtb ged"><form>${gEd.add ? `<input class="gn" data-gn value="${esc(gEd.n)}" placeholder="Nombre del modelo" aria-label="Nombre del modelo" maxlength="40" required>` : `<h4>${cap1(gEd.n)}</h4>`}
+  <div class="gsc"><table class="sgt"><tr>${gEd.h.map((c, i) => `<th><input data-gh="${i}" value="${esc(c)}" aria-label="Nombre de la columna" maxlength="24">${i ? `<button type="button" data-gdc="${i}" aria-label="Quitar medida">&times;</button>` : ''}</th>`).join('')}<th></th></tr>
+  ${gEd.r.map((r, i) => `<tr>${gEd.h.map((h, c) => `<td><input data-gc="${i}:${c}" value="${esc(r[c] || '')}" aria-label="${esc(h)}" maxlength="24"></td>`).join('')}<td><button type="button" data-gdr="${i}" aria-label="Quitar talla">&times;</button></td></tr>`).join('')}</table></div>
+  <div class="gad"><button type="button" data-gar>+ Talla</button><button type="button" data-gac>+ Medida</button></div>
+  <div class="gok"><button class="btn" type="submit">Guardar</button><button type="button" data-gx>Cancelar</button></div></form></section>`;
 function guide(x, who = 'm', kind = 'top') {
+  const keep = gArgs[0] === x && gArgs[1] === who && gArgs[2] === kind && $('#guide').classList.contains('on') ? $('#guideBd').scrollTop : 0;
+  gArgs = [x, who, kind];
   if (x) { kind = x.kind; who = x.kind === 'short' ? 'h' : 'm'; }
   if (who === 'h') kind = 'short';
   const g = GD[kind];
-  const shapes = kind === 'short' ? ['Short reversible'] : x ? [x.shape] : [...new Set(PRODS.filter(y => y.kind === kind).map(y => y.shape))];
-  const table = s => `<section class="gtb"><h4>${cap1(s)}</h4><table class="sgt"><tr>${g.h.map(c => `<th>${c}</th>`).join('')}</tr>${g.r.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></section>`;
+  const own = Object.keys(SZT).filter(k => k.startsWith(kind + '/') && SZT[k].add && !SZT[k].off).map(k => k.slice(kind.length + 1));
+  const shapes = kind === 'short' && x ? ['Short reversible'] : x ? [x.shape] : [...gShapes(kind), ...own];
+  let sample = false;
+  const table = s => {
+    const key = kind + '/' + s, t = SZT[key] || g;
+    if (gEd && gEd.key === key) return gForm();
+    if (!SZT[key]) sample = true;
+    return `<section class="gtb"><h4>${esc(cap1(t.add ? t.n : s))}<span>${t.add ? `<button data-goff="${esc(key)}">Quitar</button>` : ''}<button data-ged="${esc(key)}">Editar</button></span></h4><table class="sgt"><tr>${t.h.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${t.r.map(r => `<tr>${t.h.map((h, i) => `<td>${esc(r[i] || '')}</td>`).join('')}</tr>`).join('')}</table></section>`;
+  };
+  const tables = shapes.map(table).join('');
   $('#guideBd').innerHTML = `${x ? `<p class="gfor">${pname(x)}</p>` : `<div class="gwho"><button class="${who === 'm' ? 'on' : ''}" data-gwho="m">Mujer</button><button class="${who === 'h' ? 'on' : ''}" data-gwho="h">Hombre</button></div>
     ${who === 'm' ? `<div class="tabs">${['top', 'bot', 'one'].map(k => `<button class="${k === kind ? 'on' : ''}" data-gk="${k}">${GD[k].t}</button>`).join('')}</div>` : ''}`}
     <p class="gnote">Medidas del cuerpo en centímetros.</p>
-    ${shapes.map(table).join('')}
+    ${tables}
+    ${x ? '' : gEd && gEd.add && !SZT[gEd.key] ? gForm() : '<button class="gnew" data-gnew>+ Agregar modelo</button>'}
     <div class="how"><svg viewBox="0 0 110 150" fill="none" stroke="#1f3a2c" stroke-width="1.2"><path d="M40 10c-4 8-4 16 0 22M70 10c4 8 4 16 0 22M36 34c-10 4-14 14-12 30l6 40h50l6-40c2-16-2-26-12-30"/><path d="M26 56h58" stroke-dasharray="3 3" stroke="#c4553b"/><path d="M28 70h54" stroke-dasharray="3 3" stroke="#c4553b"/><path d="M32 104l-2 40M78 104l2 40"/></svg>
     <p>${g.how}</p></div>
-    <p class="ex">Medidas de ejemplo hasta tener la tabla de Tigrilo.</p>
+    ${sample ? '<p class="ex">Medidas de ejemplo hasta tener la tabla de Tigrilo.</p>' : ''}
+    <p class="ex">Editar es para completar tus medidas en esta muestra. Tus clientas no verán esos botones.</p>
     ${x ? `<button class="lnk gall" data-gall="${kind}">Ver todas las tablas</button>` : ''}`;
-  $('#guideBd').scrollTop = 0;
+  $('#guideBd').scrollTop = keep;
   openSide('guide');
 }
-$('#guide').addEventListener('click', e => { const t = e.target.closest('[data-gwho],[data-gk],[data-gall]'); if (!t) return; if (t.dataset.gwho) guide(null, t.dataset.gwho); else if (t.dataset.gk) guide(null, 'm', t.dataset.gk); else guide(null, t.dataset.gall === 'short' ? 'h' : 'm', t.dataset.gall); });
+const gAgain = () => guide(...gArgs);
+const gSave = (key, t) => { SZT[key] = t; parent.postMessage({ t: 'szsave', key, body: JSON.stringify(t), device: devNow() }, '*'); };
+$('#guide').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, kind = gArgs[1] === 'h' ? 'short' : gArgs[0] ? gArgs[0].kind : gArgs[2];
+  if (d.ged) { const s = d.ged.slice(kind.length + 1), t = SZT[d.ged] || GD[kind]; gEd = { key: d.ged, n: t.add ? t.n : s, add: t.add, h: [...t.h], r: t.r.map(r => [...r]) }; return gAgain(); }
+  if (b.hasAttribute('data-gnew')) { gEd = { key: kind + '/' + Date.now().toString(36), n: '', add: 1, h: [...GD[kind].h], r: GD[kind].r.map(r => r.map((c, i) => i ? '' : c)) }; gAgain(); const n = $('#guideBd [data-gn]'); n.scrollIntoView({ block: 'center' }); return n.focus(); }
+  if (d.goff) { gSave(d.goff, { ...SZT[d.goff], off: 1 }); toast('Modelo quitado'); return gAgain(); }
+  if (!gEd) return;
+  if (b.hasAttribute('data-gx')) { gEd = null; return gAgain(); }
+  if (b.hasAttribute('data-gar') || b.hasAttribute('data-gac') || d.gdr || d.gdc) {
+    gRead();
+    if (b.hasAttribute('data-gar') && gEd.r.length < 14) gEd.r.push(gEd.h.map(() => ''));
+    if (b.hasAttribute('data-gac') && gEd.h.length < 8) { gEd.h.push(''); gEd.r.forEach(r => r.push('')); }
+    if (d.gdr) gEd.r.splice(+d.gdr, 1);
+    if (d.gdc) { gEd.h.splice(+d.gdc, 1); gEd.r.forEach(r => r.splice(+d.gdc, 1)); }
+    gAgain();
+  }
+});
+$('#guide').addEventListener('submit', e => {
+  e.preventDefault(); if (!gEd) return; gRead();
+  const { key, n, add, h } = gEd, r = gEd.r.filter(l => l.some(Boolean));
+  if (!h.every(Boolean)) return toast('Ponle nombre a cada medida');
+  if (!r.length) return toast('Agrega al menos una talla');
+  gEd = null; gSave(key, { ...(add ? { add: 1 } : {}), n, h, r }); gAgain(); toast('Tabla guardada');
+});
+$('#guide').addEventListener('click', e => { const t = e.target.closest('[data-gwho],[data-gk],[data-gall]'); if (!t) return; gEd = null; if (t.dataset.gwho) guide(null, t.dataset.gwho); else if (t.dataset.gk) guide(null, 'm', t.dataset.gk); else guide(null, t.dataset.gall === 'short' ? 'h' : 'm', t.dataset.gall); });
 function video(poster) { const box = $('#vmodal .box'); let im = $('#vposter'); if (!im) { im = document.createElement('img'); im.id = 'vposter'; im.alt = ''; box.prepend(im); } im.src = poster; $('#vmodal').classList.add('on'); }
 
 /* ---------------- views ---------------- */
@@ -566,7 +617,7 @@ const VIEWS = {
     </div></section>
     <section class="story">
       <div class="vid" data-video="art-2"><img src="${F('art-2')}" alt=""><span class="pl" aria-hidden="true">&#9654;</span><span class="vl">Video · Artesanas Shipibo-Konibo</span></div>
-      <div class="green"><span class="cap">Artesanas Shipibo-Konibo</span><div><h2>Conoce la historia</h2><p class="q">Sin ellas este sueño no sería posible.</p><p>Colaboramos con artesanas Shipibo-Konibo para transformar el arte ancestral en piezas audaces y duraderas.</p><a class="btn light" href="#historia">Leer más</a></div></div>
+      <div class="green"><span class="cap">Artesanas Shipibo-Konibo</span><div><h2 class="qt">Sin ellas este sueño no sería posible.</h2><p>Colaboramos con artesanas Shipibo-Konibo para transformar el arte ancestral en piezas audaces y duraderas.</p><a class="btn light" href="#historia">Conoce la historia</a></div></div>
     </section>
     <section class="sec"><div class="wrap">
       <div class="shead"><div><h2>Así lo usan</h2><p><a href="https://www.instagram.com/tigrilo.swim/" target="_blank" rel="noopener">@tigrilo.swim</a></p></div></div>
@@ -603,7 +654,7 @@ const VIEWS = {
     return `
     <section class="story tall">
       <div class="vid" data-video="art-2"><img src="${F('art-2')}" alt=""><span class="pl" aria-hidden="true">&#9654;</span><span class="vl">Video · Artesanas Shipibo-Konibo</span></div>
-      <div class="green"><span class="cap">Nuestra historia</span><div><h2>Sin ellas este sueño no sería posible.</h2><p>Colaboramos con artesanas Shipibo-Konibo para transformar el arte ancestral en piezas audaces y duraderas.</p></div><span></span></div>
+      <div class="green"><span class="cap">Nuestra historia</span><div><h2 class="qt">Sin ellas este sueño no sería posible.</h2><p>Colaboramos con artesanas Shipibo-Konibo para transformar el arte ancestral en piezas audaces y duraderas.</p><button class="btn light" data-act="wom">Conoce la historia</button></div></div>
     </section>
     <section class="sec wom"><div class="wrap">
       <div class="sch"><span class="cap">Las mujeres detrás de Tigrilo</span><h2>Cada mujer tiene una historia</h2><p>Sus manos. Sus raíces. Su talento.</p></div>
@@ -820,8 +871,9 @@ document.addEventListener('click', e => {
   if (d.quick || d.plus) e.preventDefault();
   if (d.act === 'menu') { const m = $('#mnav'); m.classList.toggle('on'); t.setAttribute('aria-expanded', m.classList.contains('on')); }
   if (d.act === 'cart') openCart();
-  if (d.act === 'guide') guide(d.gid ? byId[d.gid] : null);
+  if (d.act === 'guide') gEd = null, guide(d.gid ? byId[d.gid] : null);
   if (d.act === 'close') closeSide();
+  if (d.act === 'wom') window.scrollTo({ top: $('.wom').getBoundingClientRect().top + scrollY - $('.hdr').offsetHeight, behavior: 'smooth' });
   if (d.act === 'vclose') $('#vmodal').classList.remove('on');
   if (d.act === 'pay') toast('Aquí sigue el checkout de Shopify.');
   if (d.slide) { slide(+d.slide); startSlider(); }
@@ -892,6 +944,7 @@ window.addEventListener('message', e => {
   if (m.t === 'notes') { notesOn = m.on; document.body.classList.toggle('notes', notesOn); openBub = -1; layoutPins(); }
   if (m.t === 'go') go(m.route);
   if (m.t === 'cmode') setCmode(m.on);
+  if (m.t === 'sizes') { Object.entries(m.map || {}).forEach(([k, t]) => { if (okTable(t)) SZT[k] = t; }); if (!gEd && $('#guide').classList.contains('on')) gAgain(); }
   if (m.t === 'comments') { comments = m.list || []; drawComments(); }
   if (m.t === 'cgo') { const go2 = () => { window.scrollTo({ top: Math.max(0, m.y - 160), behavior: 'smooth' }); cFocus = m.id; drawComments(); }; if (curKey() !== m.route) { location.hash = m.route; setTimeout(go2, 500); } else go2(); }
   if (m.t === 'focus') {
