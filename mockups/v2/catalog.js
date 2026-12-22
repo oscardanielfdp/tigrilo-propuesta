@@ -1,7 +1,7 @@
 /* Overrides on her store feed (data.js), loaded after cacao.js and before site.js. Round of 2026-12-17.
    1. Hoja Nueva and Mariposa flats she uploaded on 2026-12-15, in her Photoshop frame (same scale as Cacao).
       Amelia, Leah and Nahla sleek and clásico are cut from her store flats and placed in the same frame (2026-12-18).
-   2. The "Full One Piece" flats (Azura, Mara, Margarita) as the product photo of each "Entero deportivo".
+   2. Flats, main photo and second photo of each piece, checked one by one on 2026-12-22 (v2.16).
    3. Alma and Chicha hidden for now. They stay in data.js and in ARCHIVE: in Shopify they are switched off, not deleted. */
 (() => {
   const NOACC = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -23,10 +23,38 @@
   /* Agua Dulce: Andi tiro alto, cut from her store flat (2026-12-18) */
   const andi = PRODS.find(y => y.p === 'andi' && y.kind === 'bot' && y.shape === 'tiro alto');
   if (andi) andi.cut = 'andi-midrise';
-  /* one-pieces keep the zoomed-out model photo, except the three "Full" she sent with background */
-  ['azura', 'mara', 'margarita'].forEach(p => {
-    const x = PRODS.find(y => y.p === p && y.kind === 'one' && y.shape === 'deportivo');
-    if (x) x.photo = '../img/photos/entero-full-' + p + '.jpg';
+  /* Agua Dulce bottoms checked one by one against her store photos (2026-12-22): Lola and Marini "clásico" were showing
+     the "tiro alto" flat. Each model has its own flat now, and Marini tiro alto and Inti clásico have theirs (her 2024 flats). */
+  const cutOf = (p, shape, cut) => { const x = PRODS.find(y => y.p === p && y.kind === 'bot' && y.shape === shape); if (x) x.cut = cut; };
+  cutOf('lola', 'clásico', 'lola-classic'); cutOf('lola', 'tiro alto', 'lola-tiroalto');
+  cutOf('marini', 'clásico', 'marini-classic'); cutOf('marini', 'tiro alto', 'marini-tiroalto');
+  cutOf('inti', 'clásico', 'inti-classic');
+  /* 3. One-pieces (2026-12-22): model photo, whole head, cut above the knee, same height and margins in all 15.
+     `photo` is the front, `alt` the back. `skip` are the store photos they come from, so the gallery does not repeat them.
+     The square-neck "Full" is another model: its flats (entero-full-*.jpg) wait for her price and sizes. */
+  const I = '../img/photos/', ONE = { deportivo: 'deportivo', 'con nudo': 'nudo', 'un hombro': 'hombro' };
+  const BACK = { 'mara-deportivo': 2, 'margarita-deportivo': 3, 'kira-deportivo': 2, 'azura-deportivo': 2, 'mara-nudo': 1, 'margarita-nudo': 3, 'kira-nudo': 1, 'azura-nudo': 3, 'mara-hombro': 3, 'margarita-hombro': 2, 'kira-hombro': 2, 'azura-hombro': 3, 'sami-hombro': 2, 'kusi-hombro': 1, 'illari-hombro': 2 };
+  PRODS.filter(x => x.kind === 'one').forEach(x => {
+    const k = x.p + '-' + ONE[x.shape];
+    x.photo = I + 'entera-' + k + '.jpg'; x.alt = I + 'entera-' + k + '-b.jpg'; x.skip = [0, BACK[k]];
+  });
+  /* 4. Second photo of each top and bottom (hover on a computer, swipe on a phone): the front view on model of that same model.
+     Position in her store photos. null: she has no photo of that model on someone yet, so there is nothing to swipe to. */
+  const ALT = {
+    'mara bot clásico': 1, 'margarita bot recogido': 2, 'margarita top bandeau': 2, 'kira bot recogido': 1,
+    'leah bot amarrable': 2, 'amelia bot amarrable': 1, 'nahla bot amarrable': 1, 'tamarakene bot amarrable': 1, 'ninakene bot amarrable': 2, 'kaikene bot amarrable': 2,
+    'marini bot amarrable': 3, 'marini bot tiro alto': null, 'inti top triángulo': 1, 'inti bot clásico': 2, 'inti bot cheeky': 1,
+    'lola top triángulo': 2, 'lola top sostén': 2, 'lola bot amarrable': 1, 'lola bot tiro alto': null, 'lola bot clásico': 4,
+    'andi top triángulo': 5, 'andi bot tiro alto': null, 'andi bot amarrable': 1
+  };
+  ['thalia', 'leah', 'amelia', 'nahla'].forEach(p => ['sleek', 'clásico'].forEach(s => { ALT[p + ' bot ' + s] = null; }));
+  PRODS.filter(x => x.kind === 'top' || x.kind === 'bot').forEach(x => {
+    const k = x.p + ' ' + x.kind + ' ' + x.shape;
+    if (k in ALT) x.alt = ALT[k] === null ? null : x.img[ALT[k]] + '?width=900';
+  });
+  /* 5. Pieces without a flat yet: the whole model instead of a tight detail, framed like the one-pieces */
+  [['margarita', 'top', 'bandeau'], ['kira', 'bot', 'recogido'], ['amelia', 'bot', 'amarrable'], ['nahla', 'bot', 'amarrable']].forEach(([p, k, s]) => {
+    const x = PRODS.find(y => y.p === p && y.kind === k && y.shape === s); if (x) x.photo = I + 'pieza-' + p + '-' + s + '.jpg';
   });
   /* Alma and Chicha: hidden, not deleted */
   const HIDE = ['alma', 'chicha'];

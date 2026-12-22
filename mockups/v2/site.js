@@ -27,7 +27,7 @@ const REV = { aurelia: 1, solana: 1 };
 const FRAMED = x => !!x.cut;
 const swBg = p => REV[p] ? `background-image:url(../img/swatches/${p}-rev.webp);background-size:cover` : `background-image:url(../img/swatches/${p}.webp);background-size:170%;background-position:50% 78%`;
 /* editorial photo per print, picked by hand from her store photos (index into all photos of that print) */
-const EDIT = { aurelia: 0, flora: 0, nativa: 0, solana: 0, torampi: 0, valentina: 0, mara: 1, margarita: 6, kira: 2, azura: 1, sami: 4, kusi: 8, illari: 7, thalia: 3, leah: 1, amelia: 3, nahla: 6, tamarakene: 1, ninakene: 1, kaikene: 1, marini: 7, inti: 0, lola: 7, andi: 2, tita: 5, almendra: 1, lima: 3, usai: 4 };
+const EDIT = { aurelia: 0, flora: 0, nativa: 0, solana: 0, torampi: 0, valentina: 0, mara: 1, margarita: 6, kira: 2, azura: 1, sami: 0, kusi: 0, illari: 1, thalia: 3, leah: 1, amelia: 3, nahla: 6, tamarakene: 1, ninakene: 1, kaikene: 1, marini: 7, inti: 0, lola: 7, andi: 2, tita: 5, almendra: 1, lima: 3, usai: 4 };
 const imgsOf = p => [...new Set(piecesOf(p).flatMap(x => x.img))];
 const editorial = p => { const l = imgsOf(p); return l[EDIT[p]] || l[l.length - 1]; };
 const WOMEN = COLS.filter(c => c.h !== 'hombre');
@@ -37,7 +37,12 @@ const SHORTP = { sundrift: [1, 3], jungleboy: [0, 2], thehumboldt: [0, 3], thean
 /* Men's shorts show flat photos on grey, both sides of the reversible (example photos from her 2024 flats folder) */
 const FLAT = p => ['sundrift', 'theandinist', 'thehumboldt', 'jungleboy'].includes(p) ? ['../img/flats/' + p + '-a.jpg', '../img/flats/' + p + '-b.jpg'] : null;
 const prodImg = x => x.photo ? { src: x.photo } : x.kind === 'short' && FLAT(x.p) ? { src: FLAT(x.p)[0] } : x.cut ? { src: P(x.cut), cut: 1 } : PIECE[x.id] ? { src: '../img/pieces/' + x.id + '.jpg' } : { src: W(x.img[x.kind === 'short' ? SHORTP[x.p][0] : 0]) };
-const modelImg = x => W(x.img[x.kind === 'short' ? SHORTP[x.p][1] : 0]);
+const modelImg = x => x.alt === null ? '' : x.alt || W(x.img[x.kind === 'short' ? SHORTP[x.p][1] : 0], 900);
+/* the photos of a card, in order: the piece, its other side when it is reversible, and the model. Hover shows the second, a phone swipes through all */
+const slidesOf = x => [[prodImg(x).src, 'a'], ...(x.back ? [[P(x.back), 'b bk']] : []), ...(modelImg(x) ? [[modelImg(x), x.back ? 'm' : 'b']] : [])];
+/* landscape photo on model per print for the shop on a computer (img/photos/ancho-*.jpg). TWO: prints that need a second one to close the row */
+const WIDE = p => F('ancho-' + p);
+const TWO = ['sami', 'kusi', 'illari', 'thalia', 'leah', 'amelia', 'nahla', 'inti', 'andi'];
 const MEN_PHOTO = w => W(PRODS.find(x => x.p === 'theandinist').img[5], w);
 const GAL_N = 6; /* every product page shows the same number of photos */
 
@@ -79,20 +84,20 @@ const COLLABS = [
 /* ---------------- notes per view ---------------- */
 const NOTES = {
   inicio: [
-    ['.ann', 'Barra de anuncios', 'Varios mensajes que van rotando solos. En Shopify los cambias para fechas especiales, promociones o envío gratis. Los de ahora son de ejemplo.'],
+    ['.ann', 'Barra de anuncios', 'El primer mensaje es el 10% OFF y al tocarlo abre la ventana del correo. Rotan solos y los cambias en Shopify para fechas especiales, promociones o envío gratis.'],
     ['.hero', 'Portada', 'Dos diapositivas, cada una con su frase y sus botones. La primera es tu foto de portada, con el fondo turquesa extendido a la izquierda para que el texto no tape tu cara ni el bikini. La segunda es una foto tuya de Hoja Nueva junto al río. Cada una puede ser un video: primero carga la foto y luego el video, así la página no se pone lenta.'],
     ['.slide.on .play', 'Video', 'Mientras llegan los videos, queda la foto con este botón. Al tocarlo se abre el video.'],
     ['.hdr .srch', 'Buscar', 'La lupa abre el buscador. En el celular el buscador está arriba del menú. Aquí es solo la muestra, la búsqueda funcionará en la tienda.'],
     ['.hdr nav', 'Menú', 'Mujer, Hombre, Accesorios, Colecciones e Historia. Mujer y Accesorios abren su lista al pasar el mouse. En Mujer, Enteras lleva directo a las enteras. Ropa y Accesorios ya tienen su lugar y se llenan cuando suban productos. Collabs y Tiendas van en el footer.'],
-    ['.hdr .cur', 'País, moneda e idioma', 'La clienta elige Perú (S/) o Estados Unidos (US$), y español o inglés. Los precios en US$ son de ejemplo hasta que pongas los tuyos por región. En inglés cambian menús, botones y títulos. Tus textos largos siguen en español hasta tener tu versión en inglés.'],
-    ['#homePrints', 'Lo nuevo', 'Los estampados de Cacao con tus fotos de e-commerce. Al pasar el mouse se ve el producto. Cada uno lleva a su ficha.'],
+    ['.hdr .cur', 'País, moneda e idioma', 'La clienta elige Perú (S/) o Estados Unidos (US$), y español o inglés. En inglés cambia todo. Los textos largos en inglés son nuestra traducción de ejemplo hasta tener la tuya, igual que los precios en US$.'],
+    ['#homePrints', 'Lo nuevo', 'Los estampados de Cacao con tus fotos, cortadas arriba de la rodilla. Al pasar el mouse se ve el producto. Cada uno lleva a su ficha.'],
     ['#homeBuilder .stage', 'Arma tu bikini', 'Es la misma herramienta de la página Arma tu bikini y de la ficha de producto. En Shopify es una sola sección que se usa en los tres lugares.'],
     ['.ctiles', 'Colecciones', 'Cada colección con su foto y su temporada (SS26, primavera-verano 2026). Al tocarla se abre Bikinis con esa colección. «Ver todas» lleva a la página de colecciones.'],
-    ['.story .vid', 'Historia', 'Las artesanas como protagonistas, con un video en vez de la foto grande.'],
+    ['.story .vid', 'Conoce la historia', 'Las artesanas como protagonistas, con un video en vez de la foto grande. Lleva a la página de Historia.'],
     ['.ig', 'Así lo usan', 'Las fotos se eligen y se suben desde Shopify, sin app. Que se actualice solo con Instagram queda para la segunda etapa.'],
     ['.plogos', 'Prensa', 'Un banner chico y fijo con Vogue, Cover, Asia Sur, COSAS y La Parlanchina.'],
     ['.news h2', 'Descuento de bienvenida', 'Quien deja su correo recibe un código de 10% OFF para su primera compra. Shopify lo envía solo.'],
-    ['.m10', '10% OFF en el celular', 'Una pestaña al costado que invita a registrarse, como en tu referencia. Sale en la portada y se esconde al bajar, así no tapa productos ni botones. Se cierra con la x y no vuelve a salir en esa visita.'],
+    ['#p10', 'Ventana del 10%', 'Se abre sola una vez por visita, con el correo y una x para cerrarla. No tapa toda la pantalla. Reemplaza el cuadradito del celular.'],
     ['.foot .soc', 'Redes', 'Instagram y TikTok en la barra de abajo.']
   ],
   bikinis: [
@@ -102,8 +107,8 @@ const NOTES = {
     ['.dds .dd + .dd .ddb', 'Color', 'Nueve colores, cada uno con los estampados que lo llevan. Cada estampado está en su color principal. Los reversibles salen en sus dos colores.'],
     ['.bar .cnt', 'Cuántas piezas', 'Cuenta lo que queda con los filtros y deja quitarlos de un toque.'],
     ['.chap', 'Por colección', 'La página va por capítulos con el nombre y la temporada de cada colección. «Ver solo» deja esa colección, que se quita con la x de arriba.'],
-    ['.pg .edit', 'Foto en modelo', 'Una sola foto grande en modelo por estampado. El resto son fotos del producto. Lleva a la ficha del set. Al filtrar por pieza, estilo o color, estas fotos se apartan y las piezas quedan juntas, sin espacios vacíos.'],
-    ['.pg .card .tile', 'Producto primero', 'La foto principal es la pieza. Al pasar el mouse se ve puesta, con las tallas para agregar sin entrar a la ficha, en una barra más baja que tapa menos la foto. En el celular, el + abre las tallas para elegir.'],
+    ['.pg .edit', 'Foto en modelo', 'En la computadora, cada estampado abre con una foto horizontal, del alto de una fila, igual en todas las colecciones. En el celular va vertical. La foto la cambias cuando quieras, el formato es el mismo para todas. Al filtrar, estas fotos se apartan y las piezas quedan juntas.'],
+    ['.pg .card .tile', 'Producto primero', 'La foto principal es la pieza. En la computadora, al pasar el mouse se ve puesta y salen las tallas. En el celular se desliza la foto con el dedo y los puntitos avisan que hay más. El + abre las tallas. Donde falta la foto con modelo, no hay nada que deslizar.'],
     ['.more .btn', 'Ver más', 'Se ven seis estampados y luego «Ver más». La página carga rápido y el footer queda a la mano.']
   ],
   colecciones: [
@@ -129,12 +134,12 @@ const NOTES = {
   ],
   ficha: [
     ['.info h1', 'Ficha de producto', 'Se abre al tocar cualquier producto. Top y bottom del mismo estampado en una sola página, cada uno con su talla, un total y un solo botón.'],
-    ['.gal .seg', 'Producto o en modelo', 'Abre en «Producto»: las dos piezas completas, cada una con flechas para cambiar de forma. «En modelo» muestra las fotos.'],
+    ['.gal .seg', 'Producto o en modelo', 'Abre en «Producto»: las dos piezas completas, cada una con flechas para cambiar de forma. «En modelo» muestra las fotos. En las enteras la foto es siempre con modelo, a la misma altura en todas.'],
     ['.gal .thumbs', 'Seis fotos', 'Todas las fichas muestran seis fotos. Si una pieza tiene menos, el espacio queda marcado hasta el shooting.'],
-    ['.info .psw', 'Mismo estampado', 'Solo se combina el mismo estampado. Al cambiar el círculo cambian las dos piezas.'],
+    ['.info .psw', 'Un círculo por estampado', 'Cada estampado sale una sola vez, también en las enteras. Los modelos se eligen abajo, con sus botones.'],
     ['.blk .pills', 'Forma', 'Cada pieza cambia de forma aquí o con las flechas de la foto. Solo salen las formas que existen en ese estampado.'],
     ['.blk .szr', 'Tallas', 'Las tallas agotadas salen tachadas solas, según el stock de Shopify.'],
-    ['.blk .gl', 'Guía de tallas', 'Se abre en un panel al costado que no tapa toda la pantalla.'],
+    ['.blk .gl', 'Guía de tallas', 'Abre un panel al costado solo con la tabla de ese modelo. Desde el footer se ven todas, separadas en Mujer y Hombre. Las medidas son de ejemplo hasta tener las tuyas.'],
     ['.acc', 'Desplegables', 'Detalles, tela y envíos. El texto sale de las descripciones de la tienda, en español. En Shopify son campos por producto que se traducen al inglés ahí mismo.'],
     ['.pstory', 'Historia del estampado', 'Foto, significado del nombre y enlace a su colección.'],
     ['.stds', 'Estándares', 'Solo afirmaciones que ya están en la tienda: botellas recicladas, hecho en Perú, artesanas Shipibo-Konibo y protección UV.'],
@@ -148,11 +153,13 @@ const NOTES = {
   ],
   historia: [
     ['.story .vid', 'Video', 'Un video de las artesanas en vez de la foto grande. Solo se carga si lo tocan.'],
-    ['.strip', 'Fotos', 'Fotos del Instagram. Los nombres de cada artesana se confirman antes de publicar.'],
+    ['.wom .w3', 'Cada mujer tiene una historia', 'Una tarjeta por artesana, con su nombre, su foto y su historia. Las fotos son provisionales y los textos los mandas tú, también por audio.'],
+    ['.grow .nums', 'Creciendo juntas', 'Tres cifras: cuántas artesanas, cuántos años juntas y cuántas horas lleva cada bordado. Los 00 esperan tus números.'],
+    ['.began h2', 'Donde todo empezó', 'Cómo las conociste y cómo ha crecido la relación. La foto es provisional.'],
     ['.snotes', 'Notas del estudio', 'Es el blog de Shopify, sin costo extra. Los títulos son de ejemplo.'],
     ['.mv', 'Misión y visión', 'La sección ya está lista. Solo falta tu texto.'],
     ['.nums .b8', 'Tus pilares', 'La franja de tu banner: Kené, las 8 botellas por bikini y Conservación. Va armada en la página, no como imagen, así se lee bien en el celular.'],
-    ['.found p', 'Fundadora', 'El párrafo va justificado y del mismo ancho que la cita.']
+    ['.meet h2', 'Conoce a Carito', 'Tu foto, tu frase y tu texto de siempre. Debajo va lo que nos cuentes de ti y de cómo nació Tigrilo.']
   ],
   ropa: [
     ['.chead h1', 'Ropa', 'Vestidos, tops y bottoms. La página ya existe en el menú y se llena sola cuando subas los productos con su tipo.'],
@@ -184,6 +191,9 @@ if (notesOn) document.body.classList.add('notes');
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
 
 /* ---------------- product page pieces ---------------- */
+/* her store keeps some photos twice under two names (a copy with a long code at the end): each photo shows once */
+const photoKey = u => u.split('/').pop().replace(/_[0-9a-f]{8}-[0-9a-f-]{27}(?=\.)/, '').replace('AMELIA_TIEON_BOTTOM_FRONT', 'AMELIA_TRIANGLE_BIKINI_TOP_FRONT');
+const uniqPhotos = l => l.filter((u, i) => l.findIndex(v => photoKey(v) === photoKey(u)) === i);
 /* gallery thumbs: always GAL_N slots, empty ones marked until the shoot */
 function thumbs(list, onIdx, p) {
   const l = list.slice(0, GAL_N);
@@ -204,8 +214,11 @@ function accHTML(items) {
 function renderMore(p, curIds) {
   const el = $('#pdpMore'); if (!el) return;
   const any = firstOf(p), c = colOf(any.col), men = any.col === 'hombre';
-  const others = printsIn(PRODS.filter(y => y.col === any.col && y.p !== p)).map(firstOf);
-  const rel = [...piecesOf(p).filter(y => !curIds.includes(y.id) && (y.kind === 'one' || y.kind === 'short')), ...others].slice(0, 4);
+  /* each print shows up once. A bikini is completed with the one-piece of its print, a one-piece with the top (and there, its bottom) */
+  const cur = byId[curIds[0]] || any, isOne = cur.kind === 'one';
+  const same = piecesOf(p).find(y => !curIds.includes(y.id) && y.kind === (isOne ? 'top' : 'one'));
+  const others = printsIn(PRODS.filter(y => y.col === any.col && y.p !== p)).map(q => { const l = isOne ? piecesOf(q).filter(y => y.kind === 'one') : []; return l.find(y => y.shape === cur.shape) || l[0] || firstOf(q); });
+  const rel = [...(same ? [same] : []), ...others].slice(0, 4);
   const std = men
     ? [['Poliéster reciclado', '96% de botellas PET y 4% Lycra.'], ['OEKO-TEX', 'Tela con certificado Standard 100.'], ['Reversible', 'Dos shorts en uno.'], ['Hecho en Perú', 'Junto a Adventure Seeker.']]
     : [['Telas recicladas', 'Un bikini equivale a unas 8 botellas recicladas.'], ['Hecho en Perú', 'Confeccionado por mujeres en Perú.'], ['Hecho a mano', 'Kené y mostacillas de artesanas Shipibo-Konibo.'], ['Para el mar', 'Protección UV. Resiste el cloro y el agua de mar.']];
@@ -257,7 +270,7 @@ function builder(root, x, opts = {}) {
     return `<div class="blk ${st.use[k] ? '' : 'off'}" data-k="${k}">
       <div class="hd"><input type="checkbox" ${st.use[k] ? 'checked' : ''} data-use="${k}" aria-label="Incluir ${pname(y)}"><b>${pname(y)}</b><span>${soles(y.price)}</span></div>
       <div class="bd"><div class="pills">${list.map(z => `<button class="${z === y ? 'on' : ''}" data-shape="${k}:${z.id}">${z.shape[0].toUpperCase() + z.shape.slice(1)}</button>`).join('')}</div>
-      <div class="szr">${y.sizes.map(([z, a]) => `<button class="sz ${st.size[k] === z ? 'on' : ''} ${a ? '' : 'out'}" data-size="${k}:${z}" ${a ? '' : 'aria-disabled="true"'}>${z}</button>`).join('')}<a class="gl" data-act="guide" data-tab="${k}">Guía de tallas</a></div></div></div>`;
+      <div class="szr">${y.sizes.map(([z, a]) => `<button class="sz ${st.size[k] === z ? 'on' : ''} ${a ? '' : 'out'}" data-size="${k}:${z}" ${a ? '' : 'aria-disabled="true"'}>${z}</button>`).join('')}<a class="gl" data-act="guide" data-gid="${y.id}" role="button" tabindex="0">Guía de tallas</a></div></div></div>`;
   };
   /* each piece is shown whole: floating cutout where it exists, else the full product photo of the piece */
   const piece = k => {
@@ -268,7 +281,7 @@ function builder(root, x, opts = {}) {
   };
   function draw() {
     const sel = [st.t, st.b].filter(Boolean);
-    const photos = [...new Set(sel.flatMap(y => y.img))];
+    const photos = uniqPhotos(sel.flatMap(y => y.img));
     const n = (st.use.t && st.t ? 1 : 0) + (st.use.b && st.b ? 1 : 0);
     const tot = (st.use.t && st.t ? st.t.price : 0) + (st.use.b && st.b ? st.b.price : 0);
     const lead = st.t || st.b, c = colOf(lead.col);
@@ -317,25 +330,28 @@ function builder(root, x, opts = {}) {
   draw();
 }
 
-/* single product page: one-pieces and men's shorts */
+/* single product page: one-pieces and men's shorts. One-pieces work like the set page: one circle per print, and the models as pills */
 function single(root, x) {
   const st = { size: firstAvail(x), ph: -1 };
   const c = colOf(x.col), men = x.col === 'hombre';
-  const others = PRODS.filter(y => y.col === x.col && y.kind === x.kind);
-  const pi = prodImg(x);
+  const family = PRODS.filter(y => y.col === x.col && y.kind === x.kind);
+  const inPrint = p => family.filter(y => y.p === p);
+  /* another print keeps the model when it exists there */
+  const swap = y => { const keep = st.size; x = y; st.ph = -1; st.size = x.sizes.some(([z, a]) => z === keep && a) ? keep : firstAvail(x); history.replaceState(null, '', '#ficha/' + x.id); draw(); renderMore(x.p, [x.id]); setTimeout(drawComments, 60); };
   function draw() {
-    const fl = FLAT(x.p);
-    const main = st.ph === -2 && fl ? fl[1] : st.ph < 0 ? pi.src : W(x.img[st.ph], 1100);
+    const pi = prodImg(x), fl = FLAT(x.p), second = fl ? fl[1] : x.photo && x.alt;
+    const main = st.ph === -2 && second ? second : st.ph < 0 ? pi.src : W(x.img[st.ph], 1100);
+    const keep = uniqPhotos(x.img), rest = x.img.map((f, i) => [W(f, 240), i]).filter(([, i]) => !(x.skip || []).includes(i) && keep.includes(x.img[i]));
     root.innerHTML = `
       <div class="gal"><div class="stage model"><img class="mod ${st.ph < 0 ? 'prod' : ''}" src="${main}" alt="${pname(x)}"></div>
-        ${thumbs([[pi.src, -1], ...(fl ? [[fl[1], -2]] : []), ...x.img.map((f, i) => [W(f, 240), i])], st.ph, men ? '' : x.p)}</div>
+        ${thumbs([[pi.src, -1], ...(second ? [[second, -2]] : []), ...rest], st.ph, men ? '' : x.p)}</div>
       <div class="info">
-        <span class="crumb">${men ? '<a href="#hombre">Hombre</a>' : `<a href="#bikinis">Bikinis</a> / <a href="#bikinis/${c.h}">${c.n}</a>`}</span>
+        <span class="crumb">${men ? '<a href="#hombre">Hombre</a>' : `<a href="#enteras">Enteras</a> / <a href="#bikinis/${c.h}">${c.n}</a>`}</span>
         ${colabTag(x)}<h1>${x.pn}</h1><p class="sub">${pname(x)} · ${men ? SEASON.hombre : 'Colección ' + c.n + ' · ' + SEASON[c.h]}</p>
-        ${men ? `<span class="cap">Otros shorts</span><div class="psw men">${others.map(y => `<a class="${y === x ? 'on' : ''}" href="#ficha/${y.id}" title="${y.pn}" aria-label="${pname(y)}" style="background-image:url(${prodImg(y).src});background-size:cover"></a>`).join('')}</div>`
-        : `<span class="cap">Estampado · ${x.pn}</span><div class="psw">${others.map(y => `<a class="${y === x ? 'on' : ''}" href="#ficha/${y.id}" title="${y.pn}" aria-label="${pname(y)}" style="${swBg(y.p)}"></a>`).join('')}</div>`}
+        ${men ? `<span class="cap">Otros shorts</span><div class="psw men">${family.map(y => `<a class="${y === x ? 'on' : ''}" href="#ficha/${y.id}" title="${y.pn}" aria-label="${pname(y)}" style="background-image:url(${prodImg(y).src});background-size:cover"></a>`).join('')}</div>`
+        : `<span class="cap">Estampado · ${x.pn}</span><div class="psw">${printsIn(family).map(p => `<button class="${p === x.p ? 'on' : ''}" data-oprint="${p}" title="${firstOf(p).pn}" aria-label="Estampado ${firstOf(p).pn}" style="${swBg(p)}"></button>`).join('')}</div>`}
         <div class="blk"><div class="hd"><b>${pname(x)}</b><span>${soles(x.price)}</span></div>
-          <div class="bd"><div class="szr">${x.sizes.map(([z, a]) => `<button class="sz ${st.size === z ? 'on' : ''} ${a ? '' : 'out'}" data-size="${z}">${z}</button>`).join('')}<a class="gl" data-act="guide" data-tab="${men ? 'h' : 't'}">Guía de tallas</a></div></div></div>
+          <div class="bd">${men ? '' : `<div class="pills">${inPrint(x.p).map(y => `<button class="${y === x ? 'on' : ''}" data-oshape="${y.id}">${cap1(y.shape)}</button>`).join('')}</div>`}<div class="szr">${x.sizes.map(([z, a]) => `<button class="sz ${st.size === z ? 'on' : ''} ${a ? '' : 'out'}" data-size="${z}">${z}</button>`).join('')}<a class="gl" data-act="guide" data-gid="${x.id}" role="button" tabindex="0">Guía de tallas</a></div></div></div>
         <button class="btn full" data-add>Agregar a la bolsa</button>
         <div class="ship"><span>Envíos a todo el Perú</span><span>Hecho en Perú</span><span>Telas recicladas</span></div>
         ${accHTML([x])}
@@ -346,6 +362,8 @@ function single(root, x) {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.ph !== undefined) { st.ph = +b.dataset.ph; draw(); }
     if (b.dataset.size) { st.size = b.dataset.size; draw(); }
+    if (b.dataset.oprint) { const l = inPrint(b.dataset.oprint); swap(l.find(y => y.shape === x.shape) || l[0]); }
+    if (b.dataset.oshape) swap(byId[b.dataset.oshape]);
     if (b.hasAttribute('data-add')) { addToCart(x, st.size); openCart(); }
   });
   draw();
@@ -420,20 +438,32 @@ $('#cart').addEventListener('change', e => { const i = e.target.dataset.csize; i
 function openSide(id) { $$('.side').forEach(s => s.classList.toggle('on', s.id === id)); $('#dim').classList.add('on'); setTimeout(layoutPins, 400); }
 function closeSide() { $$('.side').forEach(s => s.classList.remove('on')); $('#dim').classList.remove('on'); if (route === 'carrito') go('ficha/' + SET_DEFAULT, true); setTimeout(layoutPins, 400); }
 function openCart() { renderCart(); openSide('cart'); }
-function guide(tab = 't') {
-  const T = [['XS', '78 a 82', '66 a 70', '2'], ['S', '83 a 87', '71 a 75', '4'], ['M', '88 a 92', '76 a 80', '6'], ['L', '93 a 97', '81 a 85', '8'], ['XL', '98 a 102', '86 a 90', '10']];
-  const B = [['XS', '60 a 64', '86 a 90', '2'], ['S', '65 a 69', '91 a 95', '4'], ['M', '70 a 74', '96 a 100', '6'], ['L', '75 a 79', '101 a 105', '8'], ['XL', '80 a 84', '106 a 110', '10']];
-  const H = [['S', '74 a 79', '28 a 30'], ['M', '80 a 85', '31 a 33'], ['L', '86 a 92', '34 a 36'], ['XL', '93 a 99', '37 a 39']];
-  const rows = tab === 't' ? T : tab === 'b' ? B : H, h = tab === 't' ? ['Talla', 'Busto', 'Bajo busto', 'US'] : tab === 'b' ? ['Talla', 'Cintura', 'Cadera', 'US'] : ['Talla', 'Cintura', 'US'];
-  $('#guideBd').innerHTML = `<div class="tabs"><button class="${tab === 't' ? 'on' : ''}" data-gtab="t">Tops</button><button class="${tab === 'b' ? 'on' : ''}" data-gtab="b">Bottoms</button><button class="${tab === 'h' ? 'on' : ''}" data-gtab="h">Hombre</button></div>
+/* size guide. From a product: only the table of that model. From the footer: Mujer or Hombre, and in Mujer one table per model.
+   Example numbers until she sends her measurements. In Shopify each model is one size chart she edits, linked to its products */
+const GD = {
+  top: { t: 'Tops', h: ['Talla', 'Busto', 'Bajo busto', 'US'], r: [['XS', '78 a 82', '66 a 70', '2'], ['S', '83 a 87', '71 a 75', '4'], ['M', '88 a 92', '76 a 80', '6'], ['L', '93 a 97', '81 a 85', '8'], ['XL', '98 a 102', '86 a 90', '10']], how: 'Mide el busto en la parte más llena y el bajo busto justo debajo, con la cinta paralela al piso.' },
+  bot: { t: 'Bottoms', h: ['Talla', 'Cintura', 'Cadera', 'US'], r: [['XS', '60 a 64', '86 a 90', '2'], ['S', '65 a 69', '91 a 95', '4'], ['M', '70 a 74', '96 a 100', '6'], ['L', '75 a 79', '101 a 105', '8'], ['XL', '80 a 84', '106 a 110', '10']], how: 'Mide la cintura en la parte más angosta y la cadera en la parte más ancha.' },
+  one: { t: 'Enteras', h: ['Talla', 'Busto', 'Cintura', 'Cadera', 'US'], r: [['XS', '78 a 82', '60 a 64', '86 a 90', '2'], ['S', '83 a 87', '65 a 69', '91 a 95', '4'], ['M', '88 a 92', '70 a 74', '96 a 100', '6'], ['L', '93 a 97', '75 a 79', '101 a 105', '8'], ['XL', '98 a 102', '80 a 84', '106 a 110', '10']], how: 'Mide el busto en la parte más llena, la cintura en la más angosta y la cadera en la más ancha.' },
+  short: { t: 'Hombre', h: ['Talla', 'Cintura', 'US'], r: [['S', '74 a 79', '28 a 30'], ['M', '80 a 85', '31 a 33'], ['L', '86 a 92', '34 a 36'], ['XL', '93 a 99', '37 a 39']], how: 'Mide la cintura donde usas el short.' }
+};
+function guide(x, who = 'm', kind = 'top') {
+  if (x) { kind = x.kind; who = x.kind === 'short' ? 'h' : 'm'; }
+  if (who === 'h') kind = 'short';
+  const g = GD[kind];
+  const shapes = kind === 'short' ? ['Short reversible'] : x ? [x.shape] : [...new Set(PRODS.filter(y => y.kind === kind).map(y => y.shape))];
+  const table = s => `<section class="gtb"><h4>${cap1(s)}</h4><table class="sgt"><tr>${g.h.map(c => `<th>${c}</th>`).join('')}</tr>${g.r.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></section>`;
+  $('#guideBd').innerHTML = `${x ? `<p class="gfor">${pname(x)}</p>` : `<div class="gwho"><button class="${who === 'm' ? 'on' : ''}" data-gwho="m">Mujer</button><button class="${who === 'h' ? 'on' : ''}" data-gwho="h">Hombre</button></div>
+    ${who === 'm' ? `<div class="tabs">${['top', 'bot', 'one'].map(k => `<button class="${k === kind ? 'on' : ''}" data-gk="${k}">${GD[k].t}</button>`).join('')}</div>` : ''}`}
     <p class="gnote">Medidas del cuerpo en centímetros.</p>
-    <table class="sgt"><tr>${h.map(c => `<th>${c}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>
+    ${shapes.map(table).join('')}
     <div class="how"><svg viewBox="0 0 110 150" fill="none" stroke="#1f3a2c" stroke-width="1.2"><path d="M40 10c-4 8-4 16 0 22M70 10c4 8 4 16 0 22M36 34c-10 4-14 14-12 30l6 40h50l6-40c2-16-2-26-12-30"/><path d="M26 56h58" stroke-dasharray="3 3" stroke="#c4553b"/><path d="M28 70h54" stroke-dasharray="3 3" stroke="#c4553b"/><path d="M32 104l-2 40M78 104l2 40"/></svg>
-    <p>${tab === 't' ? 'Mide el busto en la parte más llena y el bajo busto justo debajo, con la cinta paralela al piso.' : 'Mide la cintura en la parte más angosta y la cadera en la parte más ancha.'}</p></div>
-    <p class="ex">Medidas de ejemplo hasta tener la tabla de Tigrilo.</p>`;
+    <p>${g.how}</p></div>
+    <p class="ex">Medidas de ejemplo hasta tener la tabla de Tigrilo.</p>
+    ${x ? `<button class="lnk gall" data-gall="${kind}">Ver todas las tablas</button>` : ''}`;
+  $('#guideBd').scrollTop = 0;
   openSide('guide');
 }
-$('#guide').addEventListener('click', e => { const t = e.target.closest('[data-gtab]'); if (t) guide(t.dataset.gtab); });
+$('#guide').addEventListener('click', e => { const t = e.target.closest('[data-gwho],[data-gk],[data-gall]'); if (!t) return; if (t.dataset.gwho) guide(null, t.dataset.gwho); else if (t.dataset.gk) guide(null, 'm', t.dataset.gk); else guide(null, t.dataset.gall === 'short' ? 'h' : 'm', t.dataset.gall); });
 function video(poster) { const box = $('#vmodal .box'); let im = $('#vposter'); if (!im) { im = document.createElement('img'); im.id = 'vposter'; im.alt = ''; box.prepend(im); } im.src = poster; $('#vmodal').classList.add('on'); }
 
 /* ---------------- views ---------------- */
@@ -518,7 +548,7 @@ const VIEWS = {
     <div class="vals"><span>Telas recicladas</span><span>Producción ética</span><span>Liderado por mujeres</span><span>Detalles hechos a mano</span></div>
     <section class="sec"><div class="wrap">
       <div class="shead"><div><h2>Lo nuevo · Cacao Sunset</h2><p>Compra el set por estampado.</p></div><a class="lnk" href="#bikinis/cacao">Ver la colección</a></div>
-      <div class="prints" id="homePrints">${NEW.map(p => { const x = firstOf(p); return `<a class="pcard" href="#ficha/${x.id}"><div class="im"><img class="ph set" src="${modelImg(x)}" alt="Set ${x.pn}"><img class="cut" src="${prodImg(x).src}" alt=""></div><div class="ft"><i class="sw" style="${swBg(p)}"></i><div><b>${x.pn}</b><small>${piecesOf(p).length} piezas · desde ${soles(Math.min(...piecesOf(p).map(y => y.price)))}</small></div></div></a>`; }).join('')}</div>
+      <div class="prints" id="homePrints">${NEW.map(p => { const x = firstOf(p); return `<a class="pcard" href="#ficha/${x.id}"><div class="im"><img class="ph set" src="../img/cacao/home-${p}.jpg" alt="Set ${x.pn}"><img class="cut" src="${prodImg(x).src}" alt=""></div><div class="ft"><i class="sw" style="${swBg(p)}"></i><div><b>${x.pn}</b><small>${piecesOf(p).length} piezas · desde ${soles(Math.min(...piecesOf(p).map(y => y.price)))}</small></div></div></a>`; }).join('')}</div>
     </div></section>
     <section class="sec off" id="arma"><div class="wrap">
       <div class="shead"><div><h2>Arma tu bikini</h2><p>El top y el bottom van por separado. Elige forma y talla de cada pieza.</p></div><a class="lnk" href="#arma">Abrir en página completa</a></div>
@@ -530,7 +560,7 @@ const VIEWS = {
     </div></section>
     <section class="story">
       <div class="vid" data-video="art-2"><img src="${F('art-2')}" alt=""><span class="pl" aria-hidden="true">&#9654;</span><span class="vl">Video · Artesanas Shipibo-Konibo</span></div>
-      <div class="green"><span class="cap">Nuestra historia</span><div><h2>Sin ellas este sueño no sería posible.</h2><p>Colaboramos con artesanas Shipibo-Konibo para transformar el arte ancestral en piezas audaces y duraderas.</p><a class="btn light" href="#historia">Conocer la historia</a></div></div>
+      <div class="green"><span class="cap">Artesanas Shipibo-Konibo</span><div><h2>Conoce la historia</h2><p class="q">Sin ellas este sueño no sería posible.</p><p>Colaboramos con artesanas Shipibo-Konibo para transformar el arte ancestral en piezas audaces y duraderas.</p><a class="btn light" href="#historia">Leer más</a></div></div>
     </section>
     <section class="sec"><div class="wrap">
       <div class="shead"><div><h2>Así lo usan</h2><p><a href="https://www.instagram.com/tigrilo.swim/" target="_blank" rel="noopener">@tigrilo.swim</a></p></div></div>
@@ -560,25 +590,34 @@ const VIEWS = {
   bikinis: shopSkeleton,
   hombre: shopSkeleton,
   ficha() { return `<div class="wrap"><div class="pdp" id="pdp"></div></div><div id="pdpMore"></div>`; },
+  /* Our Story, in the order of Ale's proposal (2026-12-21). The structure is ready. Every .ph2 text waits for Carito's own words, and the
+     photos are the ones we already had, until hers arrive */
   historia() {
+    const W3 = [['art-1', 'Kené · Pucallpa'], ['artisan-hands', 'Mostacilla'], ['art-3', 'Bordado · Cantagallo']];
     return `
     <section class="story tall">
       <div class="vid" data-video="art-2"><img src="${F('art-2')}" alt=""><span class="pl" aria-hidden="true">&#9654;</span><span class="vl">Video · Artesanas Shipibo-Konibo</span></div>
       <div class="green"><span class="cap">Nuestra historia</span><div><h2>Sin ellas este sueño no sería posible.</h2><p>Colaboramos con artesanas Shipibo-Konibo para transformar el arte ancestral en piezas audaces y duraderas.</p></div><span></span></div>
     </section>
-    <section class="sec"><div class="wrap">
-      <div class="strip">${[['art-1', 'Kené · Pucallpa'], ['art-3', 'Bordado · Cantagallo'], ['art-jovita', 'Cantagallo'], ['carito-sucy', 'Carito y Sucy']].map(([f, t]) => `<figure><img src="${F(f)}" alt="" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('')}</div>
+    <section class="sec wom"><div class="wrap">
+      <div class="sch"><span class="cap">Las mujeres detrás de Tigrilo</span><h2>Cada mujer tiene una historia</h2><p>Sus manos. Sus raíces. Su talento.</p></div>
+      <div class="w3">${W3.map(([f, t]) => `<article><img src="${F(f)}" alt="" loading="lazy"><span class="cap">${t}</span><h3>Su nombre</h3><details><summary>Conoce su historia</summary><p class="ph2">Aquí va su historia: de dónde es, su familia, quién le enseñó a bordar y desde cuándo es parte de Tigrilo.</p></details></article>`).join('')}</div>
     </div></section>
+    <section class="sec off grow"><div class="wrap">
+      <div class="sch"><h2>Creciendo juntas</h2></div>
+      <div class="nums"><div><b class="ph2">00</b><span>mujeres artesanas</span></div><div><b class="ph2">00</b><span>años juntas</span></div><div><b class="ph2">00</b><span>horas en cada bordado</span></div></div>
+    </div></section>
+    <section class="sec meet"><div class="wrap found"><img src="${F('carito-boat')}" alt="Carito" loading="lazy"><div><span class="cap">Carito, fundadora</span><h2>Conoce a Carito</h2><p class="q">No creo en la moda pasajera, sino en prendas que cuentan historias y te hacen sentir parte de algo más grande.</p><p>Siempre soñé con crear una colección que reuniera la riqueza de la biodiversidad peruana, el compromiso con la conservación y el talento de nuestras artesanas. Una visión que hoy define la esencia de Tigrilo y continúa inspirándonos a crear con propósito.</p><p class="ph2">Aquí va tu historia: quién eres más allá de Tigrilo, cómo nació la marca y por qué se llama así.</p></div></div></section>
+    <section class="sec began"><div class="wrap found rev"><img src="${F('carito-sucy')}" alt="Carito y Sucy" loading="lazy"><div><span class="cap">Cómo se cruzaron nuestros caminos</span><h2>Donde todo empezó</h2><p class="ph2">Aquí va cómo conociste a las artesanas, qué recuerdas de ese primer encuentro y cómo ha crecido su relación con los años.</p><p class="sign">Con amor, Carito.</p></div></div></section>
     <section class="pil"><div class="wrap"><div class="nums"><div><b>Kené</b><span>Colaboraciones<br>Shipibo - Konibo</span></div><div><b class="b8">8<img class="btl" src="../img/photos/botella.png" alt=""></b><span>Botellas Recicladas<em>POR CADA BIKINI</em></span></div><div><b>Conservación</b><span>Compromiso con<br>la Amazonía</span></div></div></div></section>
-    <section class="sec"><div class="wrap found"><img src="${F('carito-boat')}" alt="" loading="lazy"><div><span class="cap">Carito, fundadora</span><h2>No creo en la moda pasajera, sino en prendas que cuentan historias y te hacen sentir parte de algo más grande.</h2><p>Siempre soñé con crear una colección que reuniera la riqueza de la biodiversidad peruana, el compromiso con la conservación y el talento de nuestras artesanas. Una visión que hoy define la esencia de Tigrilo y continúa inspirándonos a crear con propósito.</p></div></div></section>
-    <section class="sec off mv"><div class="wrap mvg">
+    <section class="sec mv"><div class="wrap mvg">
       <div><span class="cap">Misión</span><p class="mvt">Aquí va tu misión.</p></div>
       <div><span class="cap">Visión</span><p class="mvt">Aquí va tu visión.</p></div>
     </div></section>
-    <section class="sec"><div class="wrap clbband"><div><span class="colab">Alianzas creativas</span><h2>Creemos en crear con propósito.</h2><p>Colaboramos con marcas y proyectos que comparten nuestra admiración por la naturaleza, el valor de nuestra cultura y el espíritu de exploración.</p><p>Descubre nuestras colaboraciones con Lovie Chocolate, Fringe Mod, Hoja Nueva y Adventure Seeker.</p></div><a class="btn line" href="#collabs">Ver las collabs</a></div></section>
+    <section class="sec alz"><div class="wrap clbband"><div><span class="colab">Alianzas creativas</span><h2>Creemos en crear con propósito.</h2><p>Colaboramos con marcas y proyectos que comparten nuestra admiración por la naturaleza, el valor de nuestra cultura y el espíritu de exploración.</p><p>Descubre nuestras colaboraciones con Lovie Chocolate, Fringe Mod, Hoja Nueva y Adventure Seeker.</p></div><a class="btn line" href="#collabs">Ver las collabs</a></div></section>
     <section class="sec off"><div class="wrap">
       <div class="shead"><div><h2>Notas del estudio</h2></div><a class="lnk">Ver todas</a></div>
-      <div class="snotes">${[['ink', 'Alma', 'Pintado a mano con tinta natural de caoba.'], ['art-jovita', 'Kené con Jovita Maynas', 'Cómo nace un estampado en Pucallpa.'], ['amazon-green', 'Hoja Nueva', 'Cada traje de baño apoya la rehabilitación de felinos silvestres.']].map(([f, t, d]) => `<article class="note"><img src="${F(f)}" alt="" loading="lazy"><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
+      <div class="snotes">${[['ink', 'Alma', 'Pintado a mano con tinta natural de caoba.'], ['pattern', 'Kené con Jovita Maynas', 'Cómo nace un estampado en Pucallpa.'], ['amazon-green', 'Hoja Nueva', 'Cada traje de baño apoya la rehabilitación de felinos silvestres.']].map(([f, t, d]) => `<article class="note"><img src="${F(f)}" alt="" loading="lazy"><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
     </div></section>`;
   },
   tiendas() {
@@ -590,8 +629,8 @@ const VIEWS = {
 };
 
 function card(x) {
-  const pi = prodImg(x);
-  return `<div class="card" data-id="${x.id}"><a class="tile ${pi.cut ? 'cut' : ''} ${FRAMED(x) ? 'fr' : ''}" href="#ficha/${x.id}"><img class="a" src="${pi.src}" alt="${pname(x)}" loading="lazy"><img class="b${x.back ? ' bk' : ''}" src="${x.back ? P(x.back) : modelImg(x)}" alt="" loading="lazy">${REV[x.p] ? '<span class="revtag">Reversible</span>' : ''}
+  const pi = prodImg(x), sl = slidesOf(x);
+  return `<div class="card" data-id="${x.id}"><a class="tile ${pi.cut ? 'cut' : ''} ${FRAMED(x) ? 'fr' : ''} ${sl.length > 1 ? 'two' : ''}" href="#ficha/${x.id}" draggable="false"><span class="trk">${sl.map(([src, c], i) => `<img class="${c}" src="${src}" alt="${i ? '' : pname(x)}" loading="lazy" draggable="false">`).join('')}</span>${sl.length > 1 ? `<span class="pts" aria-hidden="true">${sl.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</span>` : ''}${REV[x.p] ? '<span class="revtag">Reversible</span>' : ''}
     <div class="qa"><small>Agregar rápido</small><div class="szs">${x.sizes.map(([z, a]) => `<button class="${a ? '' : 'out'}" data-quick="${x.id}:${z}" ${a ? '' : 'disabled'}>${z}</button>`).join('')}</div></div>
     <div class="szb">${x.sizes.map(([z, a]) => `<button class="${a ? '' : 'out'}" data-quick="${x.id}:${z}" ${a ? '' : 'disabled'}>${z}</button>`).join('')}</div>
     <button class="plus" data-plus="${x.id}" aria-label="Elegir talla de ${pname(x)}" aria-expanded="false">+</button></a>
@@ -620,7 +659,7 @@ function renderHead() {
 }
 function dd(key, label, value, body) {
   const on = shop.open === key;
-  return `<div class="dd ${on ? 'on' : ''} ${value ? 'set' : ''}"><button class="ddb" data-ddt="${key}" aria-expanded="${on}" aria-haspopup="true">${label}${value ? `<span>: ${value}</span>` : ''}<i aria-hidden="true"></i></button><div class="ddp" role="menu">${body}</div></div>`;
+  return `<div class="dd ${on ? 'on' : ''} ${value ? 'set' : ''}"><button class="ddb" data-ddt="${key}" aria-expanded="${on}" aria-haspopup="true">${label}${value ? `<span>: <span>${value}</span></span>` : ''}<i aria-hidden="true"></i></button><div class="ddp" role="menu">${body}</div></div>`;
 }
 function renderFilters() {
   const el = $('#filt'); if (!el) return;
@@ -642,8 +681,9 @@ function renderFilters() {
     (men() ? '' : `<div class="dds">${dd('shape', 'Estilo', shop.shape ? cap1(shop.shape) : '', shapeBody)}${dd('color', 'Color', colorLabel, colorBody)}</div>`) + chip +
     `<span class="cnt">${n} ${n === 1 ? 'pieza' : 'piezas'}${any && !men() ? ` · <button class="clr" data-clear>Quitar filtros</button>` : ''}</span>`;
 }
-function editTile(href, src, title, sub, rows = 2) {
-  return `<a class="edit" href="${href}" style="grid-row:span ${rows}"><img src="${src}" alt="" loading="lazy"><span><b>${title}</b>${sub}</span></a>`;
+/* src is the computer photo, msrc the phone one (portrait) when it is another file */
+function editTile(href, src, title, sub, rows = 2, msrc = '', cls = '') {
+  return `<a class="edit ${cls}" href="${href}" style="grid-row:span ${rows}">${msrc ? `<picture><source media="(max-width: 819px)" srcset="${msrc}"><img src="${src}" alt="" loading="lazy"></picture>` : `<img src="${src}" alt="" loading="lazy">`}<span><b>${title}</b>${sub}</span></a>`;
 }
 function renderShop() {
   const body = $('#colBody'); if (!body) return;
@@ -666,12 +706,15 @@ function renderShop() {
   vis.forEach((p, i) => {
     const items = sc.filter(x => x.p === p), c = colOf(items[0].col);
     if (!shop.col && c.h !== lastCol) { out += `<header class="chap"><div><h2>${c.n}</h2><span class="yr">${SEASON[c.h]}</span></div><p>${c.line}</p><button class="lnk" data-col="${c.h}">Ver solo ${c.n}</button></header>`; lastCol = c.h; }
-    const link = (items.find(x => x.kind === 'top') || items[0]).id, k = items.length, m = k % 4;
-    const rows = m === 2 ? (k >= 6 ? 3 : 1) : m === 1 ? (k >= 5 ? 3 : 1) : 2;
-    const hole = (4 - (2 * rows + k) % 4) % 4 === 1;
+    const link = (items.find(x => x.kind === 'top') || items[0]).id, k = items.length;
+    /* every print: one landscape photo, one row high (Carito, 2026-12-21). Empty cells in the last row: 1, the set tile. 2, a second landscape photo. 3, both */
+    const gap = (4 - (2 + k) % 4) % 4, hole = gap % 2 === 1, second = gap >= 2 && TWO.includes(p);
     const set = tops(p).length && bots(p).length;
     const fill = hole ? `<a class="settile" href="${set ? '#ficha/' + link : '#arma'}"><i style="${swBg(p)}"></i><b>${set ? 'Set ' + items[0].pn : 'Arma tu bikini'}</b><span>${set ? 'El top y el bottom en una sola página, cada uno en su talla.' : 'Combina top y bottom del mismo estampado.'}</span><em>${set ? 'Armar el set' : 'Empezar'}</em></a>` : '';
-    out += `<section class="pg ${i % 2 ? 'flip' : ''}">${editTile('#ficha/' + link, W(editorial(p), 1000), items[0].pn, c.n + ' · Ver el set', rows)}${items.map(card).join('')}${fill}</section>`;
+    out += `<section class="pg ${i % 2 ? 'flip' : ''}">${editTile('#ficha/' + link, WIDE(p), items[0].pn, c.n + ' · Ver el set', 1, W(editorial(p), 1000))}${(() => { /* on alternate prints the second photo opens its row on the left, so the two photos never stack */
+      const cards = items.map(card), two = second ? editTile('#ficha/' + link, WIDE(p + '-2'), '', '', 1, '', 'sec2') : '';
+      if (i % 2 && two) { cards.splice(hole ? -1 : -2, 0, two); return cards.join('') + fill; }
+      return cards.join('') + fill + two; })()}</section>`;
   });
   body.innerHTML = ps.length ? out + `<div class="more"><span class="count">Viendo ${vis.length} de ${ps.length} ${ps.length === 1 ? 'estampado' : 'estampados'}</span>${ps.length > shop.shownP ? `<div class="pb"><i style="width:${vis.length / ps.length * 100}%"></i></div><button class="btn line" data-more>Ver más estampados</button>` : ''}</div>`
     : `<div class="empty"><p>No hay piezas con esos filtros.</p><button class="btn line" data-clear>Quitar filtros</button></div>`;
@@ -750,9 +793,13 @@ function slide(d, to) {
   layoutPins();
 }
 
-/* mobile: the + opens size bubbles on its card; the 10% OFF side tab hides for the visit once closed */
+/* mobile: the + opens size bubbles on its card */
 function closePicks() { $$('.card.pick').forEach(k => { k.classList.remove('pick'); $('.plus', k).setAttribute('aria-expanded', 'false'); }); }
-function hideM10() { sessionStorage.m10 = 1; $('#m10').hidden = true; }
+/* welcome card: 10% OFF for an email. Opens once per visit, never over the bag, the size guide or the comment mode. The bar on top opens it again */
+const p10 = $('#p10');
+function showP10() { if (document.body.classList.contains('cmode') || $('.side.on')) return; sessionStorage.p10 = 1; p10.classList.add('on'); }
+function hideP10() { p10.classList.remove('on'); }
+if (!sessionStorage.p10 && !/nopop/.test(location.search)) setTimeout(() => { if (!sessionStorage.p10) showP10(); }, 1400);
 
 /* ---------------- global clicks ---------------- */
 document.addEventListener('click', e => {
@@ -767,7 +814,7 @@ document.addEventListener('click', e => {
   if (d.quick || d.plus) e.preventDefault();
   if (d.act === 'menu') { const m = $('#mnav'); m.classList.toggle('on'); t.setAttribute('aria-expanded', m.classList.contains('on')); }
   if (d.act === 'cart') openCart();
-  if (d.act === 'guide') guide(d.tab || 't');
+  if (d.act === 'guide') guide(d.gid ? byId[d.gid] : null);
   if (d.act === 'close') closeSide();
   if (d.act === 'vclose') $('#vmodal').classList.remove('on');
   if (d.act === 'pay') toast('Aquí sigue el checkout de Shopify.');
@@ -789,10 +836,10 @@ document.addEventListener('click', e => {
   if (d.quick) { const [id, z] = d.quick.split(':'), x = byId[id]; addToCart(x, z); toast(pname(x) + ', talla ' + z + ', agregado'); }
   if (d.plus) { const c = t.closest('.card'), on = !c.classList.contains('pick'); closePicks(); c.classList.toggle('pick', on); t.setAttribute('aria-expanded', on); }
   if (d.quick) closePicks();
-  if (d.act === 'm10') { hideM10(); go('inicio'); setTimeout(() => { const n = $('.news'); if (n) window.scrollTo({ top: n.getBoundingClientRect().top + scrollY - 120, behavior: 'smooth' }); }, 120); }
-  if (d.act === 'm10x') hideM10();
+  if (d.act === 'p10') showP10();
+  if (d.act === 'p10x') hideP10();
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('.side.on')) closeSide(); $('#vmodal').classList.remove('on'); if (shop.open) { shop.open = ''; renderFilters(); } } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('a[data-act]:not([href])')) { e.preventDefault(); e.target.click(); } if (e.key === 'Escape') { hideP10(); if ($('.side.on')) closeSide(); $('#vmodal').classList.remove('on'); if (shop.open) { shop.open = ''; renderFilters(); } } });
 
 /* ---------------- guide pins ---------------- */
 let openBub = -1;
@@ -835,6 +882,7 @@ new ResizeObserver(() => layoutPins()).observe(document.body);
 document.addEventListener('toggle', layoutPins, true);
 window.addEventListener('message', e => {
   const m = e.data || {};
+  if (m.t === 'esc') hideP10();
   if (m.t === 'notes') { notesOn = m.on; document.body.classList.toggle('notes', notesOn); openBub = -1; layoutPins(); }
   if (m.t === 'go') go(m.route);
   if (m.t === 'cmode') setCmode(m.on);
@@ -853,6 +901,7 @@ let comments = [], cFocus = '', cTemp = null;
 const curKey = () => (location.hash || '#inicio').slice(1) || 'inicio';
 const devNow = () => innerWidth < 820 ? 'mob' : 'desk';
 function setCmode(on) {
+  if (on) hideP10();
   document.body.classList.toggle('cmode', on);
   let sh = $('#cshield');
   if (on && !sh) { sh = document.createElement('div'); sh.id = 'cshield'; sh.innerHTML = '<span>Toca el punto que quieres comentar</span>'; document.body.appendChild(sh); sh.addEventListener('click', cClick); }
@@ -867,7 +916,7 @@ function drawComments() {
   let layer = $('#cpins');
   if (!layer) { layer = document.createElement('div'); layer.id = 'cpins'; document.body.appendChild(layer); layer.addEventListener('click', e => { const p = e.target.closest('.cpin[data-id]'); if (p) { cFocus = p.dataset.id; drawComments(); parent.postMessage({ t: 'cfocus', id: p.dataset.id }, '*'); } }); }
   const here = comments.filter(c => c.route === curKey() && c.device === devNow());
-  layer.innerHTML = here.map(c => `<button class="cpin ${c.status === 'done' ? 'done' : ''} ${c.id === cFocus ? 'on' : ''}" data-id="${c.id}" style="left:${c.x * 100}%;top:${c.y}px" aria-label="Comentario ${c.n}">${c.n}</button>`).join('') +
+  layer.innerHTML = here.map(c => `<button class="cpin ${c.status === 'done' ? 'done' : ''} ${c.id === cFocus ? 'on' : ''}" data-id="${c.id}" style="left:min(${c.x * 100}%, calc(100% - 32px));top:${c.y}px" aria-label="Comentario ${c.n}">${c.n}</button>`).join('') +
     (cTemp ? `<span class="cpin new" style="left:${cTemp.x * 100}%;top:${cTemp.y}px">+</span>` : '');
 }
 window.addEventListener('hashchange', () => { cTemp = null; setTimeout(drawComments, 80); });
@@ -875,10 +924,14 @@ window.addEventListener('resize', drawComments);
 
 /* announcement bar: the messages rotate */
 setInterval(() => { const l = $$('.ann span'); if (l.length < 2 || document.hidden) return; const i = l.findIndex(x => x.classList.contains('on')); l[i].classList.remove('on'); l[(i + 1) % l.length].classList.add('on'); }, 4500);
-if (sessionStorage.m10) $('#m10').hidden = true;
-/* the 10% tab shows only over the home cover, so it never covers products, prices or arrows */
-const m10Spot = () => { const h = $('#hero'); $('#m10').classList.toggle('away', !h || h.getBoundingClientRect().bottom < innerHeight * .55); };
-addEventListener('scroll', m10Spot, { passive: true }); addEventListener('hashchange', () => setTimeout(m10Spot, 120)); setTimeout(m10Spot, 300);
+/* on a phone, a tap outside the 10% card closes it and does nothing else */
+document.addEventListener('click', e => { if (innerWidth < 820 && p10.classList.contains('on') && !e.target.closest('#p10,[data-act="p10"],#tk')) { e.preventDefault(); e.stopPropagation(); hideP10(); } }, true);
+/* card photos on a phone: native swipe, the dots follow. With a mouse (phone view on a computer) the photo can be dragged */
+document.addEventListener('scroll', e => { const t = e.target; if (!t.classList || !t.classList.contains('trk')) return; const i = Math.round(t.scrollLeft / t.clientWidth), p = t.nextElementSibling; if (p && p.classList.contains('pts')) [...p.children].forEach((d, k) => d.classList.toggle('on', k === i)); }, true);
+let drag = null;
+document.addEventListener('pointerdown', e => { const t = e.pointerType === 'mouse' && e.button === 0 && innerWidth < 820 && e.target.closest('.trk'); drag = t ? { t, x: e.clientX, l: t.scrollLeft, moved: false } : null; });
+document.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) { drag.moved = true; drag.t.classList.add('drag'); } if (drag.moved) drag.t.scrollLeft = drag.l - dx; });
+document.addEventListener('pointerup', e => { if (!drag) return; const { t, x, l, moved } = drag; drag = null; if (!moved) return; const w = t.clientWidth, dx = e.clientX - x, n = Math.max(0, Math.min(t.children.length - 1, Math.round(l / w) + (dx < -30 ? 1 : dx > 30 ? -1 : 0))); t.scrollTo({ left: n * w, behavior: 'smooth' }); setTimeout(() => t.classList.remove('drag'), 350); const stop = ev => { ev.preventDefault(); ev.stopPropagation(); }; addEventListener('click', stop, true); setTimeout(() => removeEventListener('click', stop, true), 60); });
 renderCart();
 render();
 drawComments();

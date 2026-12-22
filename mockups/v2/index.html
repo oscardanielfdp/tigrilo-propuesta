@@ -4,92 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Tigrilo · Prueba funcional</title>
+<title>Tigrilo Swim</title>
+<!-- On a phone there is no frame around the site: the real mobile site opens directly -->
+<script>if (matchMedia('(max-width:819px),(max-height:500px) and (pointer:coarse)').matches) location.replace('site.html' + location.search + location.hash);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="guide.css?v=2.15.1">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide.css?v=2.16">
 </head>
-<body>
-<header class="top">
-  <div class="brand"><span class="wm">TIGRILO</span><span class="tag">Prueba funcional · v2.15.1</span></div>
-  <div class="ctl">
-    <div class="sw2" id="dev"><button data-d="desk" class="on">Escritorio</button><button data-d="mob">Celular</button></div>
-    <button class="fbt" id="fbt" aria-pressed="false" title="Ver la web a tamaño real, como en un navegador"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Página completa</span></button>
-    <button class="cbt" id="cbt" aria-pressed="false"><b>+</b>Comentar</button>
-    <button class="shp line" data-rec>Para conversar</button>
-    <button class="shp" data-admin>Cómo lo manejas en Shopify</button>
-  </div>
-</header>
-
-<main class="lay">
-  <section class="stage" id="stage">
-    <div class="frame desk" id="frame">
-      <div class="bbar"><i></i><i></i><i></i><span>tigriloswim.com</span></div>
-      <div class="vp" id="vp"><iframe id="site" src="site.html" title="Prueba de la web de Tigrilo"></iframe></div>
-    </div>
-  </section>
-  <aside class="panel" id="panel">
-    <form class="comp" id="comp" hidden>
-      <div class="chd"><b>Nuevo comentario</b><span id="compWhere"></span></div>
-      <textarea id="compTx" rows="4" placeholder="¿Qué cambiarías aquí?" required></textarea>
-      <div class="drop" id="drop"><input type="file" id="compImg" accept="image/*" multiple hidden><button type="button" id="compAdd">Adjuntar imágenes</button><span>o arrástralas o pégalas aquí</span></div>
-      <div class="cths" id="compThumbs"></div>
-      <label class="nm">Tu nombre <input id="compName" maxlength="60"></label>
-      <div class="cft"><button type="button" class="ccancel" id="compCancel">Cancelar</button><button class="shp" id="compSend">Enviar comentario</button></div>
-    </form>
-    <div class="pcard" id="pCom">
-      <div class="phd"><h2>Comentarios</h2><button class="px" id="pClose" aria-label="Cerrar">&times;</button></div>
-      <p class="cinfo" id="cinfo">Toca «Comentar» y luego el punto de la página que quieres comentar.</p>
-      <ol class="cl" id="clist"></ol>
-    </div>
-  </aside>
-</main>
-<button class="cfab" id="cfab" aria-expanded="false">Comentarios <span id="ccount"></span></button>
-
-<div class="am" id="am">
-  <div class="amb">
-    <button class="amx" data-amclose>&times;</button>
-    <p class="amk">Así se ve en tu Shopify (simplificado)</p>
-    <h3>Al subir un producto llenas esto. Nada más.</h3>
-    <div class="adm">
-      <div class="col">
-        <div class="box"><label>Título</label><div class="f">Top triángulo Kira</div></div>
-        <div class="box"><label>Fotos</label><div class="ph"><img src="https://cdn.shopify.com/s/files/1/0673/5252/7125/files/1._USA_2025_2184.jpg?width=200" alt=""><img src="https://cdn.shopify.com/s/files/1/0673/5252/7125/files/1._USA_2025_2004.jpg?width=200" alt=""><img src="https://cdn.shopify.com/s/files/1/0673/5252/7125/files/Kira2.jpg?width=200" alt=""><span>+</span></div></div>
-        <div class="box"><label>Tallas y stock</label><div class="st"><span>XS <b>4</b></span><span>S <b>6</b></span><span>M <b>0</b></span><span>L <b>3</b></span><span>XL <b>2</b></span></div><small>Si pones 0, la talla sale tachada sola.</small></div>
-        <div class="box"><label>Precio</label><div class="f">S/ 185</div></div>
-      </div>
-      <div class="col">
-        <div class="box hl"><label>Colección</label><div class="f dd">Hoja Nueva</div><label>Estampado</label><div class="f dd">Kira</div><label>Pieza</label><div class="f dd">Top</div><label>Forma</label><div class="f dd">Triángulo</div><small>Con estos cuatro campos, la tienda, los filtros, la ficha del set y Arma tu bikini se arman solos. Hoy en tu tienda algunos bottoms están marcados como «Top» (por ejemplo Mara amarrable). Con estos campos eso queda ordenado.</small></div>
-        <div class="box"><label>Guía de tallas</label><div class="f dd">Tops</div></div>
-        <div class="box"><label>Composición</label><div class="f">Botellas recicladas</div><label>Cuidado</label><div class="f">Lavar a mano en agua fría</div><small>Se traducen al inglés en el mismo panel.</small></div>
-      </div>
-    </div>
-    <p class="amf">Textos, fotos, videos y el orden de las secciones de la portada los cambias desde el editor visual, sin código. En la capacitación subes un producto tú sola, de principio a fin.</p>
+<body class="shell">
+<div class="stg" id="stage">
+  <div class="dvc" id="frame">
+    <div class="stb" aria-hidden="true"><b>9:41</b><i class="isl"></i><svg viewBox="0 0 66 14" width="66" height="14"><path d="M0 9h3v4H0zM5 7h3v6H5zM10 4h3v9h-3zM15 1h3v12h-3z"/><path d="M32 3.2c2.6 0 5 1 6.800 2.700l1.300-1.400A11.600 11.600 0 0 0 32 1.300a11.600 11.600 0 0 0-8.100 3.200l1.300 1.400A9.800 9.800 0 0 1 32 3.200zm0 4c1.500 0 2.900.6 3.900 1.500l1.300-1.400A7.600 7.600 0 0 0 32 5.300a7.600 7.600 0 0 0-5.200 2l1.300 1.400c1-.9 2.400-1.500 3.900-1.500zm0 3.700l2.300-2.300a3.300 3.300 0 0 0-4.600 0z"/><rect x="45.500" y="1.500" width="17" height="10.500" rx="3" fill="none" stroke="currentColor"/><rect x="47.200" y="3.200" width="13.600" height="7.100" rx="1.600"/><path d="M64 5v3.500c.8-.3 1.300-1 1.300-1.750S64.800 5.300 64 5z"/></svg></div>
+    <iframe id="site" title="Tigrilo Swim"></iframe>
+    <i class="hmb" aria-hidden="true"></i>
   </div>
 </div>
-<div class="am" id="rec">
-  <div class="amb rec">
-    <button class="amx" data-recclose aria-label="Cerrar">&times;</button>
-    <p class="amk">Para conversar</p>
-    <h3>Lo que conviene definir juntas, y cómo lo resolveríamos.</h3>
-    <div class="rgrid">
-      <article class="rc wide">
-        <h4>Combos con chocolate para San Valentín y el Día de la Madre</h4>
-        <p class="rq">Lo que buscas: que con un bikini venga un chocolate Lovie como promoción.</p>
-        <div class="ropts">
-          <div class="ro best"><span class="rt">Recomendado para campañas</span><b>A. Set de regalo</b><p>Un producto aparte, «Set San Valentín», con el bikini y el chocolate juntos. La clienta elige estampado y talla y el chocolate va incluido. Se arma con Bundles, la app gratuita de Shopify, y el stock de cada parte se descuenta solo. Lo prendes y lo apagas por fecha.</p><em>Sin desarrollo · Sin costo extra</em></div>
-          <div class="ro"><span class="rt">Recomendado todo el año</span><b>B. Descuento automático</b><p>La clienta agrega el bikini y el chocolate, y la bolsa aplica la promoción sola, por ejemplo el chocolate a mitad de precio. Desde la bolsa le sugerimos el chocolate como complemento. Viene con Shopify.</p><em>Sin desarrollo · Sin costo extra</em></div>
-          <div class="ro"><span class="rt">Desarrollo aparte</span><b>C. El chocolate entra solo a la bolsa</b><p>Al agregar un bikini, el chocolate aparece solo, gratis o con descuento. Shopify no lo trae: necesita una app de pago mensual o un desarrollo a medida, y hay que cubrir casos como chocolate agotado o una clienta que lo quita.</p><em>Se cotiza aparte</em></div>
-        </div>
-      </article>
-      <article class="rc"><h4>Collabs</h4><p>Cada producto lleva la marca en el campo «Proveedor» de Shopify, que ya usas en los shorts de Adventure Seeker. Con eso sale «Tigrilo × Marca» en la tienda, en la ficha y en la página de Collabs. El producto sigue en su categoría: los pareos de Fringe Mod y de Lovie Chocolate viven juntos en Pareos.</p></article>
-      <article class="rc"><h4>Selección Tigrilo</h4><p>Bloqueadores, repelentes y otros productos de marcas que eliges. Van en Accesorios con el nombre de su marca, sin la «×», para que no se confundan con las collabs. Se manejan igual que cualquier producto con inventario propio.</p></article>
-      <article class="rc"><h4>Filtro de color</h4><p>Proponemos ocho colores: verde, azul, turquesa, rosa, naranja, amarillo, tierra y blanco. Cada estampado va en su color principal, y en el filtro se ve cada color con sus estampados.</p></article>
-      <article class="rc"><h4>Temporadas</h4><p>Las colecciones llevan su temporada (SS26 es primavera-verano 2026, sin barra para que no se confunda con soles) y no fechas, piezas ni precios. Cacao ya tiene su lugar como SS27, con su portada y sus piezas.</p></article>
-      <article class="rc wide"><h4>Sugerencias en la bolsa</h4><p>Salen de lo que la clienta ya eligió. Un top sugiere el bottom del mismo estampado, y al revés. Un bikini o un enterizo sugiere el pareo. Un short de hombre sugiere otro short y, más adelante, algo de Para aventuras. En Shopify se arma con la app gratuita Search &amp; Discovery: a cada producto le marcas sus complementos. Lo terminamos de definir cuando estén todos los productos.</p></article>
-    </div>
-  </div>
-</div>
-<script src="guide.js?v=2.15.1"></script>
+<script src="guide.js?v=2.16"></script>
 </body>
 </html>
