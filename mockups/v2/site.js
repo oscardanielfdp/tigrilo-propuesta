@@ -97,7 +97,7 @@ const NOTES = {
     ['#homeBuilder .stage', 'Arma tu bikini', 'Es la misma herramienta de la página Arma tu bikini y de la ficha de producto. En Shopify es una sola sección que se usa en los tres lugares.'],
     ['.ctiles', 'Colecciones', 'Cada colección con su foto y su temporada (SS26, primavera-verano 2026). Al tocarla se abre Bikinis con esa colección. «Ver todas» lleva a la página de colecciones.'],
     ['.story .vid', 'Conoce la historia', 'Las artesanas como protagonistas, con un video en vez de la foto grande. Lleva a la página de Historia.'],
-    ['.ig', 'Así lo usan', 'Las fotos se eligen y se suben desde Shopify, sin app. Que se actualice solo con Instagram queda para la segunda etapa.'],
+    ['.ig', 'Tigrilo Bajo el Sol', 'Usamos la primera de tus dos ideas. La otra es «Tigrilo en el Paraíso». Las fotos se eligen y se suben desde Shopify, sin app. Que se actualice solo con Instagram queda para la segunda etapa.'],
     ['.plogos', 'Prensa', 'Un banner chico y fijo con Vogue, Cover, Asia Sur, COSAS y La Parlanchina.'],
     ['.news h2', 'Descuento de bienvenida', 'Quien deja su correo recibe un código de 10% OFF para su primera compra. Shopify lo envía solo.'],
     ['#p10', 'Ventana del 10%', 'Se abre sola una vez por visita, con el correo y una x para cerrarla. También se cierra tocando fuera. Reemplaza el cuadradito del celular.'],
@@ -142,7 +142,7 @@ const NOTES = {
     ['.info .psw', 'Un círculo por estampado', 'Cada estampado sale una sola vez, también en las enteras. Los modelos se eligen abajo, con sus botones.'],
     ['.blk .pills', 'Forma', 'Cada pieza cambia de forma aquí o con las flechas de la foto. Solo salen las formas que existen en ese estampado.'],
     ['.blk .szr', 'Tallas', 'Las tallas agotadas salen tachadas solas, según el stock de Shopify.'],
-    ['.blk .gl', 'Guía de tallas', 'Abre un panel al costado solo con la tabla de ese modelo. Desde el footer se ven todas. Toca Editar para poner tus medidas, agregar tallas o un modelo nuevo. En Shopify lo haces igual, sin imágenes.'],
+    ['.blk .gl', 'Guía de tallas', 'Abre un panel al costado solo con la tabla de ese modelo. Desde el footer se ven todas. Solo tú las editas, con tu enlace privado. En Shopify lo haces desde tu cuenta, sin imágenes.'],
     ['.acc', 'Desplegables', 'Detalles, tela y envíos. El texto sale de las descripciones de la tienda, en español. En Shopify son campos por producto que se traducen al inglés ahí mismo.'],
     ['.pstory', 'Historia del estampado', 'Foto, significado del nombre y enlace a su colección.'],
     ['.stds', 'Estándares', 'Solo afirmaciones que ya están en la tienda: botellas recicladas, hecho en Perú, artesanas Shipibo-Konibo y protección UV.'],
@@ -159,7 +159,6 @@ const NOTES = {
     ['.wom .w3', 'Cada mujer tiene una historia', 'Una tarjeta por artesana, con su nombre, su foto y su historia. Las fotos son provisionales y los textos los mandas tú, también por audio.'],
     ['.grow .nums', 'Creciendo juntas', 'Tres cifras: cuántas artesanas, cuántos años juntas y cuántas horas lleva cada bordado. Los 00 esperan tus números.'],
     ['.began h2', 'Donde todo empezó', 'Cómo las conociste y cómo ha crecido la relación. La foto es provisional.'],
-    ['.snotes', 'Notas del estudio', 'Es el blog de Shopify, sin costo extra. Los títulos son de ejemplo.'],
     ['.mv', 'Misión y visión', 'La sección ya está lista. Solo falta tu texto.'],
     ['.nums .b8', 'Tus pilares', 'La franja de tu banner: Kené, las 8 botellas por bikini y Conservación. Va armada en la página, no como imagen, así se lee bien en el celular.'],
     ['.meet h2', 'Conoce a Carito', 'Tu foto, tu frase y tu texto de siempre. Debajo va lo que nos cuentes de ti y de cómo nació Tigrilo.']
@@ -177,6 +176,20 @@ const NOTES = {
     ['.chead h1', 'Collabs', 'Una página para las marcas con las que trabajas. Siempre tiene al menos una activa, así nunca queda vacía. Se llega desde el footer y desde Historia, no desde el menú.'],
     ['.clb .colab', 'La etiqueta', 'El mismo «Tigrilo × Marca» sale en la tienda y en la ficha de cada producto de la collab.'],
     ['.clb.soon .cim', 'Próximas', 'Fringe Mod y Lovie Chocolate esperan sus fotos.']
+  ],
+  notas: [
+    ['.chead h1', 'Notas del estudio', 'Su propia página, separada de Historia. Es el blog de Shopify, sin costo extra. Se llega desde el footer.'],
+    ['.notas .tabs', 'Filtros', 'Artículos, reseñas y prensa. En Shopify le pones la etiqueta a cada nota y se ordena sola.'],
+    ['.notas .note', 'Tus publicaciones', 'Son las nueve que ya tienes en tu web, con tus títulos y fotos. Cada una abre la nota completa.']
+  ],
+  contacto: [
+    ['.ct3 article', 'Contacto', 'Los tres motivos que nos diste. El texto y el correo son los de tu web actual, traducidos. Todo se edita desde Shopify.'],
+    ['.ct3 .ph2', 'Wholesale', 'Falta tu texto. Puede ser una frase.'],
+    ['.cform', 'Formulario', 'El mismo de tu web, con el motivo para que sepas de qué se trata. Llega a tu correo.']
+  ],
+  envios: [
+    ['.pol h2', 'Envíos y cambios', 'Es la política de tu web actual, traducida. Todo es texto que editas desde Shopify.'],
+    ['.pol:nth-of-type(4) h2', 'Cambios', 'Tu política actual dice que no haces cambios, solo devoluciones de tops. Confírmanos si sigue así.']
   ],
   tiendas: [
     ['.stores', 'Tiendas', 'Una página simple con las tiendas. Cuando se suma una, se agrega desde Shopify. No necesita app.'],
@@ -211,7 +224,7 @@ function accHTML(items) {
   const pick = k => (items.map(y => fx(y.id)[k]).find(Boolean));
   const men = items[0].col === 'hombre';
   return `<div class="acc">
-    <details open><summary>Detalles</summary><ul class="fl">${fs.map(f => `<li>${f}</li>`).join('')}</ul>${pick('fit') ? `<p>${pick('fit')}</p>` : ''}${pick('season') ? `<p>Estación de color: ${pick('season')}.</p>` : ''}</details>
+    <details open><summary>Detalles</summary>${fs.length ? `<ul class="fl">${fs.map(f => `<li>${f}</li>`).join('')}</ul>` : `<p class="ph2">Aquí van los detalles de esta pieza.</p>`}${pick('fit') ? `<p>${pick('fit')}</p>` : ''}${pick('season') ? `<p>Estación de color: ${pick('season')}.</p>` : ''}</details>
     <details><summary>Tela y cuidado</summary><p>${pick('comp') || 'Tela de fibras recicladas, suave y elástica.'}</p><p>Enjuagar con agua fría después de usar. Lavar a mano y secar a la sombra.</p></details>
     <details><summary>Envíos y cambios</summary><p>${pick('pre') ? 'Preventa: se envía unas tres semanas después del pedido. ' : ''}Envíos a todo el Perú. Gratis en Lima.${men ? '' : ' La guía de tallas está junto a cada pieza.'}</p></details>
   </div>`;
@@ -479,29 +492,72 @@ function guide(x, who = 'm', kind = 'top') {
     const key = kind + '/' + s, t = SZT[key] || g;
     if (gEd && gEd.key === key) return gForm();
     if (!SZT[key]) sample = true;
-    return `<section class="gtb"><h4>${esc(cap1(t.add ? t.n : s))}<span>${t.add ? `<button data-goff="${esc(key)}">Quitar</button>` : ''}<button data-ged="${esc(key)}">Editar</button></span></h4><table class="sgt"><tr>${t.h.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${t.r.map(r => `<tr>${t.h.map((h, i) => `<td>${esc(r[i] || '')}</td>`).join('')}</tr>`).join('')}</table></section>`;
+    return `<section class="gtb"><h4>${esc(cap1(t.add ? t.n : s))}${edPriv ? `<span>${t.add ? `<button data-goff="${esc(key)}">Quitar</button>` : ''}<button data-ged="${esc(key)}">Editar</button></span>` : ''}</h4><table class="sgt"><tr>${t.h.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${t.r.map(r => `<tr>${t.h.map((h, i) => `<td>${esc(r[i] || '')}</td>`).join('')}</tr>`).join('')}</table></section>`;
   };
   const tables = shapes.map(table).join('');
   $('#guideBd').innerHTML = `${x ? `<p class="gfor">${pname(x)}</p>` : `<div class="gwho"><button class="${who === 'm' ? 'on' : ''}" data-gwho="m">Mujer</button><button class="${who === 'h' ? 'on' : ''}" data-gwho="h">Hombre</button></div>
     ${who === 'm' ? `<div class="tabs">${['top', 'bot', 'one'].map(k => `<button class="${k === kind ? 'on' : ''}" data-gk="${k}">${GD[k].t}</button>`).join('')}</div>` : ''}`}
     <p class="gnote">Medidas del cuerpo en centímetros.</p>
     ${tables}
-    ${x ? '' : gEd && gEd.add && !SZT[gEd.key] ? gForm() : '<button class="gnew" data-gnew>+ Agregar modelo</button>'}
+    ${x || !edPriv ? '' : gEd && gEd.add && !SZT[gEd.key] ? gForm() : '<button class="gnew" data-gnew>+ Agregar modelo</button>'}
     <div class="how"><svg viewBox="0 0 110 150" fill="none" stroke="#1f3a2c" stroke-width="1.2"><path d="M40 10c-4 8-4 16 0 22M70 10c4 8 4 16 0 22M36 34c-10 4-14 14-12 30l6 40h50l6-40c2-16-2-26-12-30"/><path d="M26 56h58" stroke-dasharray="3 3" stroke="#c4553b"/><path d="M28 70h54" stroke-dasharray="3 3" stroke="#c4553b"/><path d="M32 104l-2 40M78 104l2 40"/></svg>
     <p>${g.how}</p></div>
     ${sample ? '<p class="ex">Medidas de ejemplo hasta tener la tabla de Tigrilo.</p>' : ''}
-    <p class="ex">Editar es para completar tus medidas en esta muestra. Tus clientas no verán esos botones.</p>
+    ${edPriv ? '<p class="ex">Estás editando con tu enlace privado. Nadie más ve estos botones. <button data-goffed>Cerrar edición en este equipo</button></p>' : ''}
     ${x ? `<button class="lnk gall" data-gall="${kind}">Ver todas las tablas</button>` : ''}`;
   $('#guideBd').scrollTop = keep;
   openSide('guide');
 }
 const gAgain = () => guide(...gArgs);
-const gSave = (key, t) => { SZT[key] = t; parent.postMessage({ t: 'szsave', key, body: JSON.stringify(t), device: devNow() }, '*'); };
+async function gSave(key, t) {
+  if (!edPriv) return;
+  const d = JSON.stringify(t = { t: Date.now(), ...t }); SZT[key] = t;
+  parent.postMessage({ t: 'szsave', key, body: JSON.stringify({ d, s: b64(await crypto.subtle.sign(ECS, edPriv, szBytes(key, d))) }), device: devNow() }, '*');
+}
+/* Only Carito edits the tables. Her private link carries a key: the browser signs each table with it, and everybody's browser
+   checks the signature against the public half below. A table without her signature is ignored, whoever saves it.
+   Saved body: { d: '{"t":time,"n":…,"h":[…],"r":[…]}', s: signature }. The newest signed one wins. The key is never in these files */
+const EDK = { kty: 'EC', crv: 'P-256', x: 'lfNZKXRH5CS930i4EhSC96tx_pPaDpnz3vfNjK0KQq4', y: 'A0OCZpA3JI-P6I_E1ALYNsDHH_Lq-PqJ-wZbwa32yOk' }, ECP = { name: 'ECDSA', namedCurve: 'P-256' }, ECS = { name: 'ECDSA', hash: 'SHA-256' };
+const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, ''), unb = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const szBytes = (key, d) => new TextEncoder().encode(key + '\n' + d);
+let edPriv = null; const edPub = window.crypto && crypto.subtle ? crypto.subtle.importKey('jwk', EDK, ECP, false, ['verify']) : null, szOk = new Map();
+async function szCheck(key, body) {
+  const id = key + '\n' + body; if (szOk.has(id)) return szOk.get(id);
+  let t = null;
+  try { const o = JSON.parse(body); if (edPub && o.d && o.s && await crypto.subtle.verify(ECS, await edPub, unb(o.s), szBytes(key, o.d))) { t = JSON.parse(o.d); if (!okTable(t)) t = null; } } catch (e) { /* not hers */ }
+  szOk.set(id, t); return t;
+}
+async function szLoad(rows) {
+  const best = {};
+  for (const [k, body] of rows) { const t = await szCheck(k, body); if (t && !(best[k] && best[k].t >= t.t)) best[k] = t; }
+  Object.entries(best).forEach(([k, t]) => { if (!(SZT[k] && SZT[k].t > t.t)) SZT[k] = t; });
+  if (!gEd && $('#guide').classList.contains('on')) gAgain();
+}
+async function edOn(k) {
+  if (!edPub || !/^[\w-]{43}$/.test(k || '')) return false;
+  try {
+    const p = await crypto.subtle.importKey('jwk', { ...EDK, d: k }, ECP, false, ['sign']), m = szBytes('x', 'x');
+    if (!await crypto.subtle.verify(ECS, await edPub, await crypto.subtle.sign(ECS, p, m), m)) return false;
+    edPriv = p; return true;
+  } catch (e) { return false; }
+}
+/* her link: …/v2/#editar=<key>. The key leaves the address bar at once and stays in her browser */
+(async () => {
+  const m = location.hash.match(/^#editar=(.*)$/), store = v => { try { if (v === undefined) return localStorage.getItem('tg-editora'); v ? localStorage.setItem('tg-editora', v) : localStorage.removeItem('tg-editora'); } catch (e) { /* private window */ } };
+  if (m) history.replaceState(null, '', location.pathname + location.search + '#inicio');
+  window.edOff = () => { store(''); edPriv = null; gEd = null; gAgain(); toast('Edición cerrada en este equipo'); };
+  const ok = await edOn(m ? m[1] : store());
+  if (!m) return;
+  if (!ok) return toast('Este enlace de edición no es válido');
+  store(m[1]); hideP10(); guide(); toast('Ya puedes editar tus tablas');
+})();
 $('#guide').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset, kind = gArgs[1] === 'h' ? 'short' : gArgs[0] ? gArgs[0].kind : gArgs[2];
+  if (!edPriv) return;
+  if (b.hasAttribute('data-goffed')) return edOff();
   if (d.ged) { const s = d.ged.slice(kind.length + 1), t = SZT[d.ged] || GD[kind]; gEd = { key: d.ged, n: t.add ? t.n : s, add: t.add, h: [...t.h], r: t.r.map(r => [...r]) }; return gAgain(); }
   if (b.hasAttribute('data-gnew')) { gEd = { key: kind + '/' + Date.now().toString(36), n: '', add: 1, h: [...GD[kind].h], r: GD[kind].r.map(r => r.map((c, i) => i ? '' : c)) }; gAgain(); const n = $('#guideBd [data-gn]'); n.scrollIntoView({ block: 'center' }); return n.focus(); }
-  if (d.goff) { gSave(d.goff, { ...SZT[d.goff], off: 1 }); toast('Modelo quitado'); return gAgain(); }
+  if (d.goff) { gSave(d.goff, { ...SZT[d.goff], t: Date.now(), off: 1 }); toast('Modelo quitado'); return gAgain(); }
   if (!gEd) return;
   if (b.hasAttribute('data-gx')) { gEd = null; return gAgain(); }
   if (b.hasAttribute('data-gar') || b.hasAttribute('data-gac') || d.gdr || d.gdc) {
@@ -522,6 +578,22 @@ $('#guide').addEventListener('submit', e => {
 });
 $('#guide').addEventListener('click', e => { const t = e.target.closest('[data-gwho],[data-gk],[data-gall]'); if (!t) return; gEd = null; if (t.dataset.gwho) guide(null, t.dataset.gwho); else if (t.dataset.gk) guide(null, 'm', t.dataset.gk); else guide(null, t.dataset.gall === 'short' ? 'h' : 'm', t.dataset.gall); });
 function video(poster) { const box = $('#vmodal .box'); let im = $('#vposter'); if (!im) { im = document.createElement('img'); im.id = 'vposter'; im.alt = ''; box.prepend(im); } im.src = poster; $('#vmodal').classList.add('on'); }
+
+/* Notas del estudio: her nine blog posts of today, with her titles. In Shopify it is the same blog, sorted by tag.
+   [kind, date, title, handle, image, summary, image position] */
+const BLOGIMG = 'https://cdn.shopify.com/s/files/1/0673/5252/7125/files/';
+const NEWS = [
+  ['articulo', 'Sep 2026', 'Sucy Gómez: la nueva voz de Cantagallo', 'sucy-gomez-la-nueva-voz-de-cantagallo', 'Screenshot_2026-09-21_at_3.23.47_PM.png', 'La primera colección de Sucy como diseñadora independiente.', '50% 20%'],
+  ['resena', 'Jun 2026', 'Reflexiones de una Parlanchina', 'laparlanchina-latigrila', '1.png', 'La Tigrila, por Isabella Ibañez De La Puente.'],
+  ['prensa', 'Ene 2026', 'Chica Asia Sur: Marilei Galindo', 'chica-asia-sur-marilei-galindo-x-tigrilo-swim', 'REVISTA_Asia_Sur_x_Tigrilo._262_Page_2.png', 'Tigrilo en la revista Asia Sur.', '0 50%'],
+  ['prensa', 'Ene 2026', 'Asia Sur: The Conscious Universe of Tigrilo Swim', 'asia-sur-sustainable-swimwear-interview', 'Publireportaje_TigriloSwim_AsiaSur.png', 'El universo consciente de Tigrilo Swim.', '50% 0'],
+  ['articulo', 'Nov 2025', 'Tigrilo Swim x Inkaterra: Sustainable Fashion Meets Amazon Luxury', 'tigrilo-swim-x-inkaterra-sustainable-fashion-meets-amazon-luxury', 'Cantagallo_Portraits_Edit-11.jpg', 'Las fotos de Hoja Nueva en dos hoteles de Inkaterra.', '72% 50%'],
+  ['prensa', 'Ago 2025', 'Featured in British Vogue’s Iconic September Issue', 'featured-in-british-vogue-s-iconic-september-issue', 'Vogue_September_25_Cover.jpg', 'Tigrilo en la edición de septiembre de British Vogue.', '50% 0'],
+  ['articulo', 'Ago 2025', 'Sustainable Summer Soirée in the Hamptons', 'sustainable-summer-soiree-in-the-hamptons', 'TIGRILOxPAZLIFESTYLExBAKERHOUSE_Selection-07.jpg', 'El prelanzamiento de Hoja Nueva en East Hampton.'],
+  ['prensa', 'Ago 2025', 'British Vogue: Tigrilo x Hoja Nueva', 'tigrilo-x-hoja-nueva-featured-in-vogue-aug-2025', 'Cover_1.png', 'Tigrilo en la edición de agosto de British Vogue.', '50% 0'],
+  ['prensa', 'Ago 2025', 'Tigrilo Swim in British Vogue July 2025', 'british-vogue-x-tigrilo-swim', 'VOGUERETAIL_TIGRILOSWIM_JULY.png', 'Tigrilo en la edición de julio de British Vogue.', '50% 22%']
+];
+document.addEventListener('click', e => { const b = e.target.closest('[data-nf]'); if (!b) return; $$('[data-nf]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); $$('.notas .note').forEach(n => n.hidden = !!b.dataset.nf && n.dataset.k !== b.dataset.nf); });
 
 /* ---------------- views ---------------- */
 const SET_DEFAULT = 'kira-triangle-bikini-top-pre-order';
@@ -620,7 +692,7 @@ const VIEWS = {
       <div class="green"><span class="cap">Artesanas Shipibo-Konibo</span><div><h2 class="qt">Sin ellas este sueño no sería posible.</h2><p>Colaboramos con artesanas Shipibo-Konibo para transformar el arte ancestral en piezas audaces y duraderas.</p><a class="btn light" href="#historia">Conoce la historia</a></div></div>
     </section>
     <section class="sec"><div class="wrap">
-      <div class="shead"><div><h2>Así lo usan</h2><p><a href="https://www.instagram.com/tigrilo.swim/" target="_blank" rel="noopener">@tigrilo.swim</a></p></div></div>
+      <div class="shead"><div><h2>Tigrilo Bajo el Sol</h2><p><a href="https://www.instagram.com/tigrilo.swim/" target="_blank" rel="noopener">@tigrilo.swim</a></p></div></div>
       <div class="ig">${['mariposa-shirt', 'hn-jungle', 'mariposa-coconut', 'hn-azura-lancha', 'mariposa-boat'].map(f => `<img src="${F(f)}" alt="" loading="lazy">`).join('')}</div>
     </div></section>
     <section class="sec off press"><div class="wrap">
@@ -671,11 +743,50 @@ const VIEWS = {
       <div><span class="cap">Misión</span><p class="mvt">Aquí va tu misión.</p></div>
       <div><span class="cap">Visión</span><p class="mvt">Aquí va tu visión.</p></div>
     </div></section>
-    <section class="sec alz"><div class="wrap clbband"><div><span class="colab">Alianzas creativas</span><h2>Creemos en crear con propósito.</h2><p>Colaboramos con marcas y proyectos que comparten nuestra admiración por la naturaleza, el valor de nuestra cultura y el espíritu de exploración.</p><p>Descubre nuestras colaboraciones con Lovie Chocolate, Fringe Mod, Hoja Nueva y Adventure Seeker.</p></div><a class="btn line" href="#collabs">Ver las collabs</a></div></section>
-    <section class="sec off"><div class="wrap">
-      <div class="shead"><div><h2>Notas del estudio</h2></div><a class="lnk">Ver todas</a></div>
-      <div class="snotes">${[['ink', 'Alma', 'Pintado a mano con tinta natural de caoba.'], ['pattern', 'Kené con Jovita Maynas', 'Cómo nace un estampado en Pucallpa.'], ['amazon-green', 'Hoja Nueva', 'Cada traje de baño apoya la rehabilitación de felinos silvestres.']].map(([f, t, d]) => `<article class="note"><img src="${F(f)}" alt="" loading="lazy"><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
+    <section class="sec alz"><div class="wrap clbband"><div><span class="colab">Alianzas creativas</span><h2>Creemos en crear con propósito.</h2><p>Colaboramos con marcas y proyectos que comparten nuestra admiración por la naturaleza, el valor de nuestra cultura y el espíritu de exploración.</p><p>Descubre nuestras colaboraciones con Lovie Chocolate, Fringe Mod, Hoja Nueva y Adventure Seeker.</p></div><a class="btn line" href="#collabs">Ver las collabs</a></div></section>`;
+  },
+  notas() {
+    const L = [['', 'Todo'], ['articulo', 'Artículos'], ['resena', 'Reseñas'], ['prensa', 'Prensa']];
+    return `
+    <div class="wrap chead"><span class="crumb">Tigrilo</span><h1>Notas del estudio</h1><p>Artículos, reseñas y prensa sobre Tigrilo.</p></div>
+    <section class="sec notas"><div class="wrap">
+      <div class="tabs">${L.map(([k, l], i) => `<button class="${i ? '' : 'on'}" data-nf="${k}" aria-pressed="${!i}">${l}</button>`).join('')}</div>
+      <div class="snotes">${NEWS.map(([k, d, t, u, f, x, pos]) => `<a class="note" data-k="${k}" href="https://tigriloswim.com/blogs/news/${u}" target="_blank" rel="noopener"><img src="${W(BLOGIMG + f, 800)}" alt="" loading="lazy"${pos ? ` style="object-position:${pos}"` : ''}><span class="cap">${L.find(l => l[0] === k)[1].replace('Artículos', 'Artículo').replace('Reseñas', 'Reseña')} · ${d}</span><h3>${t}</h3><p>${x}</p></a>`).join('')}</div>
     </div></section>`;
+  },
+  contacto() {
+    const WA = 'https://wa.me/51920646116?text=', M = 'info@carolineadamy.com';
+    const mail = s => `<a class="lnk" href="mailto:${M}?subject=${encodeURIComponent(s)}">${M}</a>`, wa = t => `<a class="lnk" href="${WA + encodeURIComponent(t)}" target="_blank" rel="noopener">WhatsApp +51 920 646 116</a>`;
+    return `
+    <div class="wrap chead"><span class="crumb">Ayuda</span><h1>Contacto</h1><p>Escríbenos si tienes preguntas o comentarios. Nos encantará saber de ti.</p></div>
+    <section class="sec contact"><div class="wrap">
+      <div class="ct3">
+        <article><h2>Atención al cliente</h2><p>Atendemos de lunes a viernes, de 9 a. m. a 5 p. m. (hora ET), excepto feriados. Respondemos tu correo en 24 a 48 horas hábiles.</p><div>${mail('Atención al cliente')}${wa('Hola Tigrilo, tengo una consulta.')}</div></article>
+        <article><h2>Bikinis personalizados</h2><p>Nos encanta crear experiencias únicas, por eso hacemos ropas de baño a pedido. Tenemos experiencia diseñando cápsulas para novias y sus damas, sororities, viajes en familia o con amigas, y conjuntos de mamá e hija.</p><div>${mail('Bikinis personalizados')}${wa('Hola Tigrilo, quiero un pedido personalizado.')}</div></article>
+        <article><h2>Wholesale</h2><p class="ph2">Aquí va tu texto para las tiendas que quieren vender Tigrilo.</p><div>${mail('Wholesale')}${wa('Hola Tigrilo, me interesa wholesale.')}</div></article>
+      </div>
+      <form class="cform" onsubmit="event.preventDefault();this.reset();toast('Gracias. Así te llegaría su mensaje.')">
+        <h2>Escríbenos</h2>
+        <label>Motivo<select name="motivo"><option>Atención al cliente</option><option>Bikinis personalizados</option><option>Wholesale</option></select></label>
+        <label>Nombre<input name="nombre" autocomplete="name"></label>
+        <label>Correo<input name="correo" type="email" required autocomplete="email"></label>
+        <label>Teléfono<input name="telefono" type="tel" autocomplete="tel"></label>
+        <label class="w">Mensaje<textarea name="mensaje" rows="5" required></textarea></label>
+        <button class="btn">Enviar</button>
+      </form>
+    </div></section>`;
+  },
+  envios() {
+    const S = [
+      ['Envíos en Perú', ['Envío gratis en todo el Perú, sin mínimo de compra.', 'Preparamos tu pedido en 1 a 2 días hábiles. La entrega toma entre 3 y 7 días hábiles, según tu ubicación.']],
+      ['Envíos internacionales', ['Envío estándar gratis en todos los pedidos, con courier y número de seguimiento. Preparamos tu pedido en 1 a 2 días hábiles y llega en unos 10 días hábiles.', 'Envío exprés con DHL por US$ 70. Llega en unos 3 días hábiles después de preparar el pedido.', 'No pagas aduanas ni impuestos de importación al recibirlo. Nosotros nos encargamos.']],
+      ['Preventa', ['Algunas piezas salen en preventa porque son producciones limitadas o próximos lanzamientos. La fecha estimada de llegada está en la descripción de cada producto.']],
+      ['Cambios y devoluciones', ['Por ahora no hacemos cambios. Si necesitas otra talla u otro modelo, puedes pedir una devolución, si aplica, y hacer un pedido nuevo.', 'Aceptamos devoluciones solo de tops sin uso, sin lavar, en su estado original y con todas sus etiquetas. Los bottoms, las enteras y los accesorios son venta final, por higiene.', 'En casos excepcionales se puede aprobar la devolución de un bottom sin uso y con el protector de higiene intacto.', 'Escríbenos dentro de los 7 días de recibir tu pedido en Perú, o 14 días en Estados Unidos. Revisamos cada solicitud de forma individual.', 'El envío de la devolución lo paga la clienta. Te recomendamos uno con seguimiento. No recibimos piezas enviadas sin aprobación previa.']]
+    ];
+    return `
+    <div class="wrap chead"><span class="crumb">Ayuda</span><h1>Envíos y cambios</h1></div>
+    <section class="sec policy"><div class="wrap">${S.map(([t, l]) => `<section class="pol"><h2>${t}</h2><div>${l.map(p => `<p>${p}</p>`).join('')}</div></section>`).join('')}
+      <section class="pol"><h2>¿Tienes una duda?</h2><div><p>Escríbenos y te ayudamos.</p><a class="lnk" href="#contacto">Ir a Contacto</a></div></section></div></section>`;
   },
   tiendas() {
     const S = [['The Showroom', 'Miraflores, Lima', 'Perú'], ['Casa Lerner', 'Lima', 'Perú'], ['Astral Point', 'Punta Hermosa', 'Perú'], ['Inkaterra Cabo Blanco', 'Cabo Blanco, Piura', 'Perú'], ['Showroom privado', 'Sol de La Molina, Lima', 'Perú', 'cita'], ['Atlas', 'Westfield UTC, San Diego', 'Estados Unidos'], ['Calle Las Ferias', 'Savannah, Georgia', 'Estados Unidos']];
@@ -819,7 +930,7 @@ function render() {
   parent.postMessage({ t: 'route', route: view === 'ficha' && route !== 'carrito' ? 'ficha' : route, notes: (NOTES[route] || []).map(n => [n[1], n[2]]) }, '*');
   setTimeout(layoutPins, 60); setTimeout(layoutPins, 700);
 }
-window.addEventListener('hashchange', render);
+window.addEventListener('hashchange', () => /^#editar=/.test(location.hash) ? location.reload() : render());
 
 /* Colecciones: the index bar sticks under the header and marks the collection in view */
 const stickTop = () => (innerWidth < 820 ? 58 : 68) + (($('.cidx') || {}).offsetHeight || 0) - 1;
@@ -944,7 +1055,7 @@ window.addEventListener('message', e => {
   if (m.t === 'notes') { notesOn = m.on; document.body.classList.toggle('notes', notesOn); openBub = -1; layoutPins(); }
   if (m.t === 'go') go(m.route);
   if (m.t === 'cmode') setCmode(m.on);
-  if (m.t === 'sizes') { Object.entries(m.map || {}).forEach(([k, t]) => { if (okTable(t)) SZT[k] = t; }); if (!gEd && $('#guide').classList.contains('on')) gAgain(); }
+  if (m.t === 'sizes') szLoad(m.rows || []);
   if (m.t === 'comments') { comments = m.list || []; drawComments(); }
   if (m.t === 'cgo') { const go2 = () => { window.scrollTo({ top: Math.max(0, m.y - 160), behavior: 'smooth' }); cFocus = m.id; drawComments(); }; if (curKey() !== m.route) { location.hash = m.route; setTimeout(go2, 500); } else go2(); }
   if (m.t === 'focus') {

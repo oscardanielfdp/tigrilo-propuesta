@@ -957,3 +957,39 @@ img[src*="hn-portada-v"]{object-position:50% 25%}
 @media (max-width:819px){.ged input{font-size:16px;height:42px;min-width:84px}.ged .sgt button{height:42px}}
 @media (min-width:820px) and (max-width:940px){.hdr .in{gap:14px;padding:0 16px}.hdr nav{gap:11px;font-size:13px}.hdr .r{gap:9px}.hdr .r .cur{padding-left:8px;padding-right:8px;font-size:12px}}
 #guide .bd{padding-bottom:96px}
+/* v2.19: Notas del estudio, Contacto, Envíos y cambios */
+.notas .note[hidden]{display:none}
+.notas{padding-top:30px}
+.notas .tabs{margin-bottom:26px;flex-wrap:wrap}
+.notas .snotes{row-gap:44px}
+.notas .note{display:block}
+.notas .note img{aspect-ratio:4/5;object-position:50% 50%;background:var(--off)}
+.notas .note .cap{display:block;margin-top:16px}
+.notas .note h3{font-family:var(--disp);font-weight:400;font-size:23px;line-height:1.25;letter-spacing:0;text-transform:none;margin:8px 0 6px}
+.notas .note:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.contact{padding-top:36px}
+.ct3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ct3 article{border:1px solid var(--line);padding:28px 26px;display:flex;flex-direction:column}
+.ct3 h2,.cform h2{font-family:var(--disp);font-weight:400;font-size:28px;line-height:1.15}
+.ct3 p{margin:12px 0 26px;font-size:14.5px;color:var(--body)}
+.ct3 article div{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;max-width:860px;margin-top:72px}
+.cform h2,.cform .w{grid-column:1/-1}
+.cform label{font-size:13px;color:var(--mut);display:block}
+.cform input,.cform select,.cform textarea{display:block;width:100%;margin-top:6px;border:1px solid var(--line);border-radius:0;background:#fff;padding:0 12px;height:48px;font:inherit;font-size:16px;color:var(--ink)}
+.cform textarea{height:auto;padding:12px;resize:vertical}
+.cform :is(input,select,textarea):focus{outline:2px solid var(--ink);outline-offset:-1px}
+.cform .btn{justify-self:start}
+.policy{padding-top:30px}
+.pol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;border-top:1px solid var(--line);padding:34px 0 38px}
+.pol h2{font-family:var(--disp);font-weight:400;font-size:28px;line-height:1.2}
+.pol p{max-width:640px;color:var(--body);font-size:15.5px}
+.pol p+p{margin-top:12px}
+.pol .lnk{display:inline-block;margin-top:12px}
+.ex button{font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:819px){
+  .ct3,.cform{grid-template-columns:1fr}
+  .cform{margin-top:48px}.cform .btn{width:100%}
+  .pol{grid-template-columns:1fr;gap:12px;padding:26px 0 30px}.pol h2{font-size:25px}
+  .notas .snotes{row-gap:36px}
+}

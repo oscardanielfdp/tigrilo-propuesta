@@ -36,12 +36,18 @@
   cutOf('inti', 'clásico', 'inti-classic');
   /* 3. One-pieces (2026-12-22): model photo, whole head, cut above the knee, same height and margins in all 15.
      `photo` is the front, `alt` the back. `skip` are the store photos they come from, so the gallery does not repeat them.
-     The square-neck "Full" is another model: its flats (entero-full-*.jpg) wait for her price and sizes. */
+     The square-neck "Full" is another model, added below. */
   const I = '../img/photos/', ONE = { deportivo: 'deportivo', 'con nudo': 'nudo', 'un hombro': 'hombro' };
   const BACK = { 'mara-deportivo': 2, 'margarita-deportivo': 3, 'kira-deportivo': 2, 'azura-deportivo': 2, 'mara-nudo': 1, 'margarita-nudo': 3, 'kira-nudo': 1, 'azura-nudo': 3, 'mara-hombro': 3, 'margarita-hombro': 2, 'kira-hombro': 2, 'azura-hombro': 3, 'sami-hombro': 2, 'kusi-hombro': 1, 'illari-hombro': 2 };
   PRODS.filter(x => x.kind === 'one').forEach(x => {
     const k = x.p + '-' + ONE[x.shape];
     x.photo = I + 'entera-' + k + '.jpg'; x.alt = I + 'entera-' + k + '-b.jpg'; x.skip = [0, BACK[k]];
+  });
+  /* Full (Carito, 2026-12-22): its own model, S/ 399 as she wrote. Sizes are an example, copied from the deportivo of the same print.
+     Her flat photo is the main one. No photo on model yet. Not in her store: to be created in Shopify */
+  ['azura', 'mara', 'margarita'].forEach(p => {
+    const i = PRODS.findIndex(y => y.p === p && y.shape === 'deportivo'), d = PRODS[i];
+    PRODS.splice(i + 1, 0, { ...d, id: p + '-full-one-piece', shape: 'full', price: 399, img: [], cut: '', photo: I + 'entera-' + p + '-full.jpg', alt: null, skip: [] });
   });
   /* 4. Second photo of each top and bottom (hover on a computer, swipe on a phone): the front view on model of that same model.
      Position in her store photos. null: she has no photo of that model on someone yet, so there is nothing to swipe to. */

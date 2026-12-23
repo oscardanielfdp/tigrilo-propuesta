@@ -3,9 +3,56 @@
    English translates everything. The long texts are our translation, as an example, until she sends her English version.
    In Shopify this is Markets (fixed prices per market) and Translate & Adapt. */
 (() => {
-  const SHAPE = { 'triángulo': 'Triangle', 'clásico': 'Classic', 'amarrable': 'Tie-On', 'bandeau': 'Bandeau', 'sleek': 'Sleek', 'recogido': 'Gathered', 'deportivo': 'Sport', 'con nudo': 'Knotted', 'un hombro': 'One-Shoulder', 'sostén': 'Bra', 'tiro alto': 'Mid-Rise', 'cheeky': 'Cheeky' };
+  const SHAPE = { 'triángulo': 'Triangle', 'clásico': 'Classic', 'amarrable': 'Tie-On', 'bandeau': 'Bandeau', 'sleek': 'Sleek', 'recogido': 'Gathered', 'deportivo': 'Sport', 'full': 'Full', 'con nudo': 'Knotted', 'un hombro': 'One-Shoulder', 'sostén': 'Bra', 'tiro alto': 'Mid-Rise', 'cheeky': 'Cheeky' };
   const KINDEN = { Top: 'Top', Bottom: 'Bottom', Entero: 'One-Piece' };
   const D = {
+    /* v2.19. Contacto and Envíos y cambios: her own English texts, from her store */
+    "Artículos, reseñas y prensa sobre Tigrilo.": "Articles, reviews and press about Tigrilo.",
+    "Artículos": "Articles",
+    "Reseñas": "Reviews",
+    "Prensa": "Press",
+    "La primera colección de Sucy como diseñadora independiente.": "Sucy's first collection as an independent designer.",
+    "La Tigrila, por Isabella Ibañez De La Puente.": "La Tigrila, by Isabella Ibañez De La Puente.",
+    "Tigrilo en la revista Asia Sur.": "Tigrilo in Asia Sur magazine.",
+    "El universo consciente de Tigrilo Swim.": "The conscious universe of Tigrilo Swim.",
+    "Las fotos de Hoja Nueva en dos hoteles de Inkaterra.": "The Hoja Nueva photos at two Inkaterra hotels.",
+    "Tigrilo en la edición de septiembre de British Vogue.": "Tigrilo in British Vogue's September issue.",
+    "El prelanzamiento de Hoja Nueva en East Hampton.": "The Hoja Nueva pre-launch in East Hampton.",
+    "Tigrilo en la edición de agosto de British Vogue.": "Tigrilo in British Vogue's August issue.",
+    "Tigrilo en la edición de julio de British Vogue.": "Tigrilo in British Vogue's July issue.",
+    "Contacto": "Contact",
+    "Escríbenos si tienes preguntas o comentarios. Nos encantará saber de ti.": "Please reach out if you have any questions or feedback. We would love to hear from you!",
+    "Atención al cliente": "Customer service",
+    "Atendemos de lunes a viernes, de 9 a. m. a 5 p. m. (hora ET), excepto feriados. Respondemos tu correo en 24 a 48 horas hábiles.": "Our customer experience team is available Monday to Friday, 9AM to 5PM ET (excluding public holidays). We'll get back to your email within 24-48 business hours.",
+    "Bikinis personalizados": "Custom made",
+    "Nos encanta crear experiencias únicas, por eso hacemos ropas de baño a pedido. Tenemos experiencia diseñando cápsulas para novias y sus damas, sororities, viajes en familia o con amigas, y conjuntos de mamá e hija.": "We love to create unique experiences, which is why we offer custom swimsuit orders. We have experience designing capsule collections for bridal parties, sororities, family and friend vacations, as well as mommy and daughter suits.",
+    "Aquí va tu texto para las tiendas que quieren vender Tigrilo.": "Your text for stores that want to carry Tigrilo goes here.",
+    "Escríbenos": "Write to us",
+    "Motivo": "Reason",
+    "Nombre": "Name",
+    "Correo": "Email",
+    "Teléfono": "Phone",
+    "Mensaje": "Message",
+    "Enviar": "Send",
+    "Envíos en Perú": "Shipping in Peru",
+    "Envío gratis en todo el Perú, sin mínimo de compra.": "We offer free shipping within Peru on all orders, no minimum required.",
+    "Preparamos tu pedido en 1 a 2 días hábiles. La entrega toma entre 3 y 7 días hábiles, según tu ubicación.": "Orders are processed within 1-2 business days, with delivery estimated between 3-7 business days, depending on your location.",
+    "Envíos internacionales": "International shipping",
+    "Envío estándar gratis en todos los pedidos, con courier y número de seguimiento. Preparamos tu pedido en 1 a 2 días hábiles y llega en unos 10 días hábiles.": "Free standard shipping on all orders, via a trusted courier with tracking. Orders are processed within 1-2 business days, with estimated delivery in 10 business days.",
+    "Envío exprés con DHL por US$ 70. Llega en unos 3 días hábiles después de preparar el pedido.": "Expedited shipping via DHL for a flat rate of $70. Delivery typically takes 3 business days after processing.",
+    "No pagas aduanas ni impuestos de importación al recibirlo. Nosotros nos encargamos.": "No additional customs fees or import duties will be charged upon delivery. We handle them on our end.",
+    "Preventa": "Pre-orders",
+    "Algunas piezas salen en preventa porque son producciones limitadas o próximos lanzamientos. La fecha estimada de llegada está en la descripción de cada producto.": "Some items may be listed as pre-orders due to limited production runs or upcoming launches. Each product states the estimated arrival window in its description.",
+    "Cambios y devoluciones": "Exchanges and returns",
+    "Por ahora no hacemos cambios. Si necesitas otra talla u otro modelo, puedes pedir una devolución, si aplica, y hacer un pedido nuevo.": "We do not offer exchanges at this time. If you need a different size or style, you may request a return (if eligible) and place a new order.",
+    "Aceptamos devoluciones solo de tops sin uso, sin lavar, en su estado original y con todas sus etiquetas. Los bottoms, las enteras y los accesorios son venta final, por higiene.": "Returns are accepted only on swim tops that are unworn, unwashed, in original condition, and with all tags attached. Swim bottoms, one-pieces, and accessories are final sale due to hygienic standards.",
+    "En casos excepcionales se puede aprobar la devolución de un bottom sin uso y con el protector de higiene intacto.": "In rare cases, a return on swim bottoms may be approved if they have not been worn and the hygiene liner is fully intact.",
+    "Escríbenos dentro de los 7 días de recibir tu pedido en Perú, o 14 días en Estados Unidos. Revisamos cada solicitud de forma individual.": "Write to us within 7 days (Peru) or 14 days (U.S.) of receiving your order. Returns are reviewed individually.",
+    "El envío de la devolución lo paga la clienta. Te recomendamos uno con seguimiento. No recibimos piezas enviadas sin aprobación previa.": "Customers are responsible for return shipping costs. We recommend a trackable shipping method. Items sent back without prior approval will not be accepted.",
+    "¿Tienes una duda?": "Any questions?",
+    "Escríbenos y te ayudamos.": "Reach out, we're here to help.",
+    "Ir a Contacto": "Go to Contact",
+    "Gracias. Así te llegaría su mensaje.": "Thank you. This is how the message would reach you.",
     'Envíos a todo el Perú': 'Shipping across Peru', 'Envío gratis en Lima': 'Free shipping in Lima', 'Regístrate y recibe 10% OFF en tu primera compra': 'Sign up and get 10% OFF your first order',
     'Mujer': 'Women', 'Bikinis': 'Bikinis', 'Enteras': 'One-pieces', 'Arma tu bikini': 'Build your bikini', 'Ropa': 'Clothing', 'Pronto': 'Soon', 'Hombre': 'Men', 'Accesorios': 'Accessories',
     'Pareos': 'Sarongs', 'Calzado': 'Footwear', 'Carteras': 'Bags', 'Para aventuras': 'For adventures', 'Selección Tigrilo': 'Tigrilo picks', 'Colecciones': 'Collections', 'Historia': 'Our story', 'Collabs': 'Collabs',
@@ -180,6 +227,9 @@
     "Medidas de ejemplo hasta tener la tabla de Tigrilo.": "Example measurements until we have Tigrilo's own chart.",
     "Short reversible": "Reversible short",
     "Ver todas las tablas": "See all size charts",
+    "Ya puedes editar tus tablas": "You can now edit your charts", "Este enlace de edición no es válido": "This editing link is not valid", "Edición cerrada en este equipo": "Editing closed on this device",
+    "Estás editando con tu enlace privado. Nadie más ve estos botones.": "You are editing with your private link. No one else sees these buttons.", "Cerrar edición en este equipo": "Close editing on this device",
+    "Aquí van los detalles de esta pieza.": "Details of this piece go here.",
     "Editar": "Edit", "Quitar": "Remove", "Guardar": "Save", "Cancelar": "Cancel", "+ Talla": "+ Size", "+ Medida": "+ Measurement", "+ Agregar modelo": "+ Add a model",
     "Tabla guardada": "Chart saved", "Modelo quitado": "Model removed", "Ponle nombre a cada medida": "Name every measurement", "Agrega al menos una talla": "Add at least one size", "Foto con modelo en camino": "Photo on model coming soon",
     "Editar es para completar tus medidas en esta muestra. Tus clientas no verán esos botones.": "Edit is for filling in your measurements in this preview. Your customers will not see those buttons.",
@@ -197,9 +247,10 @@
   });
   /* capitalised shape names (filters and pills) */
   Object.entries(SHAPE).forEach(([es, en]) => { D[es[0].toUpperCase() + es.slice(1)] = en; });
-  const NAME = /\b(Top|Bottom|Entero) (triángulo|clásico|amarrable|bandeau|sleek|recogido|deportivo|con nudo|un hombro|sostén|tiro alto|cheeky) ([A-ZÁÉÍÓÚ][\wáéíóúñ]*(?: [A-ZÁÉÍÓÚ][\wáéíóúñ]*)*)/g;
+  const NAME = /\b(Top|Bottom|Entero) (triángulo|clásico|amarrable|bandeau|sleek|recogido|deportivo|full|con nudo|un hombro|sostén|tiro alto|cheeky) ([A-ZÁÉÍÓÚ][\wáéíóúñ]*(?: [A-ZÁÉÍÓÚ][\wáéíóúñ]*)*)/g;
   const names = t => t.replace(NAME, (m, k, sh, pn) => `${pn} ${SHAPE[sh]} ${KINDEN[k]}`).replace(/\bShort reversible ([A-Z][\w ]*[\w])/g, '$1 Reversible Short');
   const RULES = [
+    [/^(Artículo|Reseña|Prensa) · (\w+) (\d{4})$/, (m, k, mo, y) => `${{ 'Artículo': 'Article', 'Reseña': 'Review', Prensa: 'Press' }[k]} · ${{ Ene: 'Jan', Ago: 'Aug', Abr: 'Apr', Set: 'Sep', Dic: 'Dec' }[mo] || mo} ${y}`],
     [/^(\d+) a (\d+)$/, (m, a, b) => `${a} to ${b}`],
     [/^(.+) · ((?:S\/|US\$) \d+)$/, (m, a, b) => `${tr(a) || a} · ${b}`],
     [/^(\d+) piezas? · desde (.+)$/, (m, n, p) => `${n} ${n === '1' ? 'piece' : 'pieces'} · from ${p}`],
