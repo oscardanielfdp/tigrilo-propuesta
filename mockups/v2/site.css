@@ -1009,7 +1009,7 @@ img[src*="hn-portada-v"]{object-position:50% 25%}
 .ag .g8{grid-column:span 8;aspect-ratio:3/2}
 .ag .g4{grid-column:span 4;min-height:100%}
 .ag .g4:nth-child(n+5){aspect-ratio:3/2}
-.ag .g4:nth-child(2),.ag .g4:nth-child(3){height:0}
+@media (min-width:820px){.ag .g4:nth-child(2),.ag .g4:nth-child(3){height:0}}
 .meet .found p+p{margin-top:14px}
 .meet .found h2{margin-top:0}
 .firma{margin-top:26px!important;font-size:13.5px;color:var(--mut)}
@@ -1050,7 +1050,6 @@ img[src*="hn-portada-v"]{object-position:50% 25%}
   .ag .g8{grid-column:1/-1}
   .ag .g4,.ag .g4:nth-child(n+5){grid-column:auto;aspect-ratio:4/5;height:auto;min-height:0}
   .ag .g4:nth-child(4)~.g4:last-child{grid-column:1/-1;aspect-ratio:3/2}
-  .ag .g8:nth-child(4){order:-1}
   .ori{grid-template-columns:1fr;gap:26px}
   .orp{position:static}.orp img{max-height:none}
   .ort h1,.ort h2{font-size:32px;margin:10px 0 18px}

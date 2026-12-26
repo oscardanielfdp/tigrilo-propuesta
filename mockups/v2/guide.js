@@ -1,4 +1,4 @@
-/* Review tools: comments on the page, and the computer / phone switch (v2.21, 2026-12-25).
+/* Review tools: comments on the page, and the computer / phone switch (v2.22, 2026-12-25).
    index.html (computer): the site fills the window in an iframe, the bubble sits on top. "Celular" shows it inside a phone.
    site.html opened directly (every phone does this): no iframe, the same bubble runs on the page itself.
    Comments are stored in Supabase (table tigrilo_feedback, bucket tigrilo-feedback). If the database is not reachable,
@@ -6,7 +6,7 @@
    The size tables she edits in the site are saved in the same table with route tallas/<kind>/<model>. They are not comments:
    they never show in the panel and do not count in the numbers. site.js checks that each one carries her signature. */
 (() => {
-const VERSION = 'v2.21';
+const VERSION = 'v2.22';
 const frame = document.getElementById('site'), shell = !!frame;
 const TITLES = { inicio: 'Inicio', bikinis: 'Bikinis', enteras: 'Enteras', colecciones: 'Colecciones', ropa: 'Ropa', accesorios: 'Accesorios', collabs: 'Collabs', arma: 'Arma tu bikini', hombre: 'Hombre', ficha: 'Ficha de producto', carrito: 'Carrito', historia: 'Historia', artesana: 'Historia', tiendas: 'Dónde encontrarnos', notas: 'Notas del estudio', contacto: 'Contacto', envios: 'Envíos y cambios' };
 const root = document.createElement('div'); root.id = 'tk'; root.lang = 'es';
