@@ -5,7 +5,7 @@
    3. Alma and Chicha hidden for now. They stay in data.js and in ARCHIVE: in Shopify they are switched off, not deleted. */
 (() => {
   const NOACC = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  /* Illari triángulo and sleek (Carito, 2026-12-22): flats in her Drive, not in her store yet. Price and sizes are examples,
+  /* Illari triángulo and sleek (Carito, 2026-12-22): flats in her Drive, not in her store yet. Prices confirmed by her on 2026-12-23, sizes are examples,
      taken from the same models in Mariposa. No photo on model yet, so there is nothing to swipe to */
   const add = (after, x) => PRODS.splice(PRODS.findIndex(y => y.id === after) + 1, 0, { p: 'illari', pn: 'Illari', col: 'butterfly', img: [], alt: null, cut: '', ...x });
   add('illari-strapless-bandeau-top', { id: 'illari-triangle-top', kind: 'top', shape: 'triángulo', price: 185, sizes: [['XS', 1], ['S', 1], ['M', 1], ['L', 1], ['XL', 1]] });
@@ -13,9 +13,9 @@
   /* cutouts that exist in img/products/, made with crop-flats.py --mode frame */
   const FLATS = {
     azura: ['triangulo', 'bandeau', 'amarrable', 'clasico', 'recogido', 'sleek'],
-    kira: ['triangulo', 'bandeau', 'amarrable', 'clasico', 'sleek'],
+    kira: ['triangulo', 'bandeau', 'amarrable', 'clasico', 'recogido', 'sleek'],
     mara: ['triangulo', 'bandeau', 'amarrable', 'clasico', 'recogido', 'sleek'],
-    margarita: ['triangulo', 'amarrable', 'clasico', 'recogido', 'sleek'],
+    margarita: ['triangulo', 'bandeau', 'amarrable', 'clasico', 'recogido', 'sleek'],
     amelia: ['triangulo', 'sleek', 'clasico'], illari: ['bandeau', 'triangulo', 'recogido', 'sleek'], kaikene: ['triangulo', 'amarrable'], kusi: ['bandeau', 'recogido'],
     leah: ['triangulo', 'amarrable', 'sleek', 'clasico'], nahla: ['triangulo', 'sleek', 'clasico'], ninakene: ['triangulo', 'amarrable'], sami: ['bandeau', 'recogido'],
     tamarakene: ['triangulo', 'amarrable'], thalia: ['triangulo', 'amarrable', 'clasico', 'sleek']
@@ -64,7 +64,7 @@
     if (k in ALT) x.alt = ALT[k] === null ? null : x.img[ALT[k]] + '?width=900';
   });
   /* 5. Pieces without a flat yet: the whole model instead of a tight detail, framed like the one-pieces */
-  [['margarita', 'top', 'bandeau'], ['kira', 'bot', 'recogido'], ['amelia', 'bot', 'amarrable'], ['nahla', 'bot', 'amarrable']].forEach(([p, k, s]) => {
+  [['amelia', 'bot', 'amarrable'], ['nahla', 'bot', 'amarrable']].forEach(([p, k, s]) => {
     const x = PRODS.find(y => y.p === p && y.kind === k && y.shape === s); if (x) x.photo = I + 'pieza-' + p + '-' + s + '.jpg';
   });
   /* Alma and Chicha: hidden, not deleted */

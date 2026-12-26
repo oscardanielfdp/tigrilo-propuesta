@@ -1,6 +1,6 @@
 /* Tigrilo v2 working prototype: views, interactions and the guide notes layer.
    Product data, prices, stock and photos come from data.js (her live store). Spanish copy per print in STORY and FEAT. */
-const P = n => '../img/products/' + n + '.webp?v=2.14';
+const P = n => '../img/products/' + n + '.webp?v=2.21';
 const F = n => '../img/photos/' + n + '.jpg';
 const W = (u, w = 700) => u + '?width=' + w;
 const $ = (s, r = document) => r.querySelector(s);
@@ -97,7 +97,7 @@ const NOTES = {
     ['#homeBuilder .stage', 'Arma tu bikini', 'Es la misma herramienta de la página Arma tu bikini y de la ficha de producto. En Shopify es una sola sección que se usa en los tres lugares.'],
     ['.ctiles', 'Colecciones', 'Cada colección con su foto y su temporada (SS26, primavera-verano 2026). Al tocarla se abre Bikinis con esa colección. «Ver todas» lleva a la página de colecciones.'],
     ['.story .vid', 'Conoce la historia', 'Las artesanas como protagonistas, con un video en vez de la foto grande. Lleva a la página de Historia.'],
-    ['.ig', 'Tigrilo Bajo el Sol', 'Usamos la primera de tus dos ideas. La otra es «Tigrilo en el Paraíso». Las fotos se eligen y se suben desde Shopify, sin app. Que se actualice solo con Instagram queda para la segunda etapa.'],
+    ['.ig', 'Tigrilo Bajo el Sol', 'En inglés es «Tigrilo in the Wild». Las fotos se eligen y se suben desde Shopify, sin app. Que se actualice solo con Instagram queda para la segunda etapa.'],
     ['.plogos', 'Prensa', 'Un banner chico y fijo con Vogue, Cover, Asia Sur, COSAS y La Parlanchina.'],
     ['.news h2', 'Descuento de bienvenida', 'Quien deja su correo recibe un código de 10% OFF para su primera compra. Shopify lo envía solo.'],
     ['#p10', 'Ventana del 10%', 'Se abre sola una vez por visita, con el correo y una x para cerrarla. También se cierra tocando fuera. Reemplaza el cuadradito del celular.'],
@@ -142,7 +142,7 @@ const NOTES = {
     ['.info .psw', 'Un círculo por estampado', 'Cada estampado sale una sola vez, también en las enteras. Los modelos se eligen abajo, con sus botones.'],
     ['.blk .pills', 'Forma', 'Cada pieza cambia de forma aquí o con las flechas de la foto. Solo salen las formas que existen en ese estampado.'],
     ['.blk .szr', 'Tallas', 'Las tallas agotadas salen tachadas solas, según el stock de Shopify.'],
-    ['.blk .gl', 'Guía de tallas', 'Abre un panel al costado solo con la tabla de ese modelo. Desde el footer se ven todas. Solo tú las editas, con tu enlace privado. En Shopify lo haces desde tu cuenta, sin imágenes.'],
+    ['.blk .gl', 'Guía de tallas', 'Abre un panel al costado solo con la tabla de ese modelo. Desde el footer se ven todas. Solo tú y tu equipo las editan, desde Shopify, sin imágenes.'],
     ['.acc', 'Desplegables', 'Detalles, tela y envíos. El texto sale de las descripciones de la tienda, en español. En Shopify son campos por producto que se traducen al inglés ahí mismo.'],
     ['.pstory', 'Historia del estampado', 'Foto, significado del nombre y enlace a su colección.'],
     ['.stds', 'Estándares', 'Solo afirmaciones que ya están en la tienda: botellas recicladas, hecho en Perú, artesanas Shipibo-Konibo y protección UV.'],
@@ -155,13 +155,18 @@ const NOTES = {
     ['#cartFt .btn', 'Códigos', 'Los códigos de descuento van en el checkout. Ya vienen con Shopify.']
   ],
   historia: [
-    ['.story .vid', 'Video', 'Un video de las artesanas en vez de la foto grande. Solo se carga si lo tocan.'],
-    ['.wom .w3', 'Cada mujer tiene una historia', 'Una tarjeta por artesana, con su nombre, su foto y su historia. Las fotos son provisionales y los textos los mandas tú, también por audio.'],
-    ['.grow .nums', 'Creciendo juntas', 'Tres cifras: cuántas artesanas, cuántos años juntas y cuántas horas lleva cada bordado. Los 00 esperan tus números.'],
-    ['.began h2', 'Donde todo empezó', 'Cómo las conociste y cómo ha crecido la relación. La foto es provisional.'],
-    ['.mv', 'Misión y visión', 'La sección ya está lista. Solo falta tu texto.'],
+    ['.story .vid', 'Video', 'Un video de las artesanas en vez de la foto grande. Solo se carga si lo tocan. En la computadora, el panel completo entra en una sola pantalla.'],
+    ['.wom .w3', 'Cada mujer tiene una historia', 'Sucy, Jovita y Loidi, con su foto y su nombre. Cada una abre su propia página con su historia.'],
+    ['.grow .nums', 'Creciendo juntas', 'Tus tres cifras: 10 artesanas, 8 años desde que conociste a Jovita y 2 horas de bordado por bikini.'],
+    ['.arte .ag', 'El arte y los detalles', 'Fotos de tu carpeta: tú con las artesanas y el detalle del trabajo. Se cambian desde Shopify.'],
+    ['.meet h2', 'Conoce a Carito', 'Tu texto nuevo, con tu nombre en letra manuscrita. Es una tipografía, no tu firma real.'],
+    ['.began h2', 'Los orígenes de Tigrilo', 'Tu historia, de tus audios. El español es nuestra traducción del texto en inglés. Corrige lo que no suene a ti.'],
+    ['.pucs h3', 'Pucallpa', 'Tus fotos de Pucallpa. Al tocarlas se abren en grande.'],
     ['.nums .b8', 'Tus pilares', 'La franja de tu banner: Kené, las 8 botellas por bikini y Conservación. Va armada en la página, no como imagen, así se lee bien en el celular.'],
-    ['.meet h2', 'Conoce a Carito', 'Tu foto, tu frase y tu texto de siempre. Debajo va lo que nos cuentes de ti y de cómo nació Tigrilo.']
+    ['.mv', 'Misión y visión', 'Tus textos, en español y en inglés.']
+  ],
+  artesana: [
+    ['.ort h1', 'Su historia', 'Una sola plantilla para todas. Para sumar a otra artesana, por ejemplo Zaida, solo se agregan su foto y su texto. El español es nuestra traducción del texto en inglés.']
   ],
   ropa: [
     ['.chead h1', 'Ropa', 'Vestidos, tops y bottoms. La página ya existe en el menú y se llena sola cuando subas los productos con su tipo.'],
@@ -183,13 +188,13 @@ const NOTES = {
     ['.notas .note', 'Tus publicaciones', 'Son las nueve que ya tienes en tu web, con tus títulos y fotos. Cada una abre la nota completa.']
   ],
   contacto: [
-    ['.ct3 article', 'Contacto', 'Los tres motivos que nos diste. El texto y el correo son los de tu web actual, traducidos. Todo se edita desde Shopify.'],
-    ['.ct3 .ph2', 'Wholesale', 'Falta tu texto. Puede ser una frase.'],
+    ['.ct3 article', 'Contacto', 'Tus tres canales, con tu WhatsApp y tu correo. Todo se edita desde Shopify.'],
     ['.cform', 'Formulario', 'El mismo de tu web, con el motivo para que sepas de qué se trata. Llega a tu correo.']
   ],
   envios: [
-    ['.pol h2', 'Envíos y cambios', 'Es la política de tu web actual, traducida. Todo es texto que editas desde Shopify.'],
-    ['.pol:nth-of-type(4) h2', 'Cambios', 'Tu política actual dice que no haces cambios, solo devoluciones de tops. Confírmanos si sigue así.']
+    ['.pol h2', 'Envíos y entregas', 'Tu texto nuevo. Se edita desde Shopify.'],
+    ['.pol:nth-of-type(2) h2', 'Internacional y preventa', 'Siguen con el texto de tu web actual, traducido.'],
+    ['.pol:nth-of-type(4) h2', 'Cambios y devoluciones', 'Tu texto nuevo.']
   ],
   tiendas: [
     ['.stores', 'Tiendas', 'Una página simple con las tiendas. Cuando se suma una, se agrega desde Shopify. No necesita app.'],
@@ -226,7 +231,7 @@ function accHTML(items) {
   return `<div class="acc">
     <details open><summary>Detalles</summary>${fs.length ? `<ul class="fl">${fs.map(f => `<li>${f}</li>`).join('')}</ul>` : `<p class="ph2">Aquí van los detalles de esta pieza.</p>`}${pick('fit') ? `<p>${pick('fit')}</p>` : ''}${pick('season') ? `<p>Estación de color: ${pick('season')}.</p>` : ''}</details>
     <details><summary>Tela y cuidado</summary><p>${pick('comp') || 'Tela de fibras recicladas, suave y elástica.'}</p><p>Enjuagar con agua fría después de usar. Lavar a mano y secar a la sombra.</p></details>
-    <details><summary>Envíos y cambios</summary><p>${pick('pre') ? 'Preventa: se envía unas tres semanas después del pedido. ' : ''}Envíos a todo el Perú. Gratis en Lima.${men ? '' : ' La guía de tallas está junto a cada pieza.'}</p></details>
+    <details><summary>Envíos y cambios</summary><p>${pick('pre') ? 'Preventa: se envía unas tres semanas después del pedido. ' : ''}Envío gratis a 8 distritos de Lima y S/ 15 al resto del Perú.${men ? '' : ' La guía de tallas está junto a cada pieza.'}</p></details>
   </div>`;
 }
 /* below the product: print story, standards, complete the look */
@@ -442,7 +447,7 @@ function renderCart() {
       : `<div class="up soon"><span class="ph" aria-hidden="true">${o.soon.t}</span><p>${o.soon.n}<small>${o.soon.why}</small></p><em>Pronto</em></div>`).join('')}</div>` : '');
   const sub = cart.reduce((a, c) => a + byId[c.id].price * c.qty, 0);
   ft.innerHTML = `<div class="l"><span>Subtotal</span><span>${soles(sub)}</span></div><div class="l t"><span>Total</span><span>${soles(sub)}</span></div>
-    <p>Envío gratis en Lima. En otras ciudades se calcula con tu dirección al pagar.</p><button class="btn full" data-act="pay">Ir a pagar</button>`;
+    <p>Envío gratis a 8 distritos de Lima. Al resto del Perú, S/ 15.</p><button class="btn full" data-act="pay">Ir a pagar</button>`;
   layoutPins();
 }
 $('#cart').addEventListener('click', e => {
@@ -577,6 +582,14 @@ $('#guide').addEventListener('submit', e => {
   gEd = null; gSave(key, { ...(add ? { add: 1 } : {}), n, h, r }); gAgain(); toast('Tabla guardada');
 });
 $('#guide').addEventListener('click', e => { const t = e.target.closest('[data-gwho],[data-gk],[data-gall]'); if (!t) return; gEd = null; if (t.dataset.gwho) guide(null, t.dataset.gwho); else if (t.dataset.gk) guide(null, 'm', t.dataset.gk); else guide(null, t.dataset.gall === 'short' ? 'h' : 'm', t.dataset.gall); });
+/* Pucallpa photos, large */
+function puc(i) {
+  let d = $('#puc'); if (!d) { d = document.createElement('dialog'); d.id = 'puc'; document.body.append(d); d.addEventListener('click', e => { const b = e.target.closest('[data-pd]'); if (b) puc(+b.dataset.pd); else if (e.target.closest('[data-pc]') || e.target === d) d.close(); }); d.addEventListener('keydown', e => { const n = +d.dataset.i; if (e.key === 'ArrowRight') puc(n + 1); if (e.key === 'ArrowLeft') puc(n - 1); }); }
+  const n = PUCALLPA.length; i = (i + n) % n; d.dataset.i = i;
+  d.innerHTML = `<img src="${F(PUCALLPA[i][0])}" alt="${PUCALLPA[i][2]}"><button class="pp" data-pd="${i - 1}" aria-label="Foto anterior">&lsaquo;</button><button class="pn" data-pd="${i + 1}" aria-label="Foto siguiente">&rsaquo;</button><button class="px" data-pc aria-label="Cerrar">&times;</button>`;
+  if (!d.open) d.showModal();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-puc]'); if (b) puc(+b.dataset.puc); });
 function video(poster) { const box = $('#vmodal .box'); let im = $('#vposter'); if (!im) { im = document.createElement('img'); im.id = 'vposter'; im.alt = ''; box.prepend(im); } im.src = poster; $('#vmodal').classList.add('on'); }
 
 /* Notas del estudio: her nine blog posts of today, with her titles. In Shopify it is the same blog, sorted by tag.
@@ -719,10 +732,10 @@ const VIEWS = {
   bikinis: shopSkeleton,
   hombre: shopSkeleton,
   ficha() { return `<div class="wrap"><div class="pdp" id="pdp"></div></div><div id="pdpMore"></div>`; },
-  /* Our Story, in the order of Ale's proposal (2026-12-21). The structure is ready. Every .ph2 text waits for Carito's own words, and the
-     photos are the ones we already had, until hers arrive */
+  /* Our Story, in the order of Ale's proposal (2026-12-21), with the texts and photos of 2026-12-25. Texts live in historia.js */
   historia() {
-    const W3 = [['art-1', 'Kené · Pucallpa'], ['artisan-hands', 'Mostacilla'], ['art-3', 'Bordado · Cantagallo']];
+    const para = l => l.map(([es, , k]) => `<p${k ? ' class="q"' : ''}>${es}</p>`).join('');
+    const ARTE = [['carito-taller', 'g8', 'Carito eligiendo colores con las artesanas en Cantagallo'], ['tira', 'g4', 'Una flor de mostacilla tejida en la punta de una tira'], ['elisa', 'g4', 'Elisa tejiendo mostacillas'], ['elisa-risa', 'g8', 'Elisa riendo durante el trabajo'], ['flor', 'g4', 'Una flor de mostacilla unida a la tira'], ['mostacilla', 'g4', 'Tejidos de mostacilla con diseños Kené'], ['colores', 'g4', 'Muestras de tela y flores de mostacilla']];
     return `
     <section class="story tall">
       <div class="vid" data-video="art-2"><img src="${F('art-2')}" alt=""><span class="pl" aria-hidden="true">&#9654;</span><span class="vl">Video · Artesanas Shipibo-Konibo</span></div>
@@ -730,20 +743,38 @@ const VIEWS = {
     </section>
     <section class="sec wom"><div class="wrap">
       <div class="sch"><span class="cap">Las mujeres detrás de Tigrilo</span><h2>Cada mujer tiene una historia</h2><p>Sus manos. Sus raíces. Su talento.</p></div>
-      <div class="w3">${W3.map(([f, t]) => `<article><img src="${F(f)}" alt="" loading="lazy"><span class="cap">${t}</span><h3>Su nombre</h3><details><summary>Conoce su historia</summary><p class="ph2">Aquí va su historia: de dónde es, su familia, quién le enseñó a bordar y desde cuándo es parte de Tigrilo.</p></details></article>`).join('')}</div>
+      <div class="w3">${Object.entries(ARTISANS).map(([k, a]) => `<article><a href="#artesana/${k}" tabindex="-1" aria-hidden="true"><img src="${F(a.card)}" alt="" loading="lazy"></a><span class="cap">${a.at}</span><h3>${a.n}</h3><a class="lnk" href="#artesana/${k}">Conoce su historia</a></article>`).join('')}</div>
     </div></section>
     <section class="sec off grow"><div class="wrap">
       <div class="sch"><h2>Creciendo juntas</h2></div>
-      <div class="nums"><div><b class="ph2">00</b><span>mujeres artesanas</span></div><div><b class="ph2">00</b><span>años juntas</span></div><div><b class="ph2">00</b><span>horas en cada bordado</span></div></div>
+      <div class="nums"><div><b>10</b><span>mujeres artesanas</span></div><div><b>8</b><span>años juntas, desde 2018</span></div><div><b>2</b><span>horas de bordado a mano por bikini</span></div></div>
     </div></section>
-    <section class="sec meet"><div class="wrap found"><img src="${F('carito-boat')}" alt="Carito" loading="lazy"><div><span class="cap">Carito, fundadora</span><h2>Conoce a Carito</h2><p class="q">No creo en la moda pasajera, sino en prendas que cuentan historias y te hacen sentir parte de algo más grande.</p><p>Siempre soñé con crear una colección que reuniera la riqueza de la biodiversidad peruana, el compromiso con la conservación y el talento de nuestras artesanas. Una visión que hoy define la esencia de Tigrilo y continúa inspirándonos a crear con propósito.</p><p class="ph2">Aquí va tu historia: quién eres más allá de Tigrilo, cómo nació la marca y por qué se llama así.</p></div></div></section>
-    <section class="sec began"><div class="wrap found rev"><img src="${F('carito-sucy')}" alt="Carito y Sucy" loading="lazy"><div><span class="cap">Cómo se cruzaron nuestros caminos</span><h2>Donde todo empezó</h2><p class="ph2">Aquí va cómo conociste a las artesanas, qué recuerdas de ese primer encuentro y cómo ha crecido su relación con los años.</p><p class="sign">Con amor, Carito.</p></div></div></section>
+    <section class="sec arte"><div class="wrap">
+      <div class="sch"><h2>El arte y los detalles detrás de cada pieza</h2></div>
+      <div class="ag">${ARTE.map(([f, c, a]) => `<img class="${c}" src="${F('arte-' + f)}" alt="${a}" loading="lazy">`).join('')}</div>
+    </div></section>
+    <section class="sec meet"><div class="wrap found"><img src="${F('carito-boat')}" alt="Carito" loading="lazy"><div><h2>Conoce a Carito</h2>${para([[...MEET[0].slice(0, 2), 'q'], ...MEET.slice(1)])}<p class="firma"><span>Caroline Adamy</span>Fundadora y directora creativa</p></div></div></section>
+    <section class="sec began"><div class="wrap ori"><div class="orp"><img src="${F('origenes')}" alt="Una artesana Shipiba toma la mano de otra" loading="lazy"></div><div class="ort"><span class="cap">Cómo se cruzaron nuestros caminos</span><h2>Los orígenes de Tigrilo</h2>${para(ORIGINS)}<p class="sign">Con amor, Carito.</p></div></div>
+      <div class="wrap pucs"><h3>Fotos de mi primera visita a Pucallpa, 2018</h3><div class="pg3">${PUCALLPA.map(([f, r, a], i) => `<button data-puc="${i}" style="--r:${r}" aria-label="Ver la foto en grande"><img src="${F(f)}" alt="${a}" loading="lazy"></button>`).join('')}</div></div></section>
     <section class="pil"><div class="wrap"><div class="nums"><div><b>Kené</b><span>Colaboraciones<br>Shipibo - Konibo</span></div><div><b class="b8">8<img class="btl" src="../img/photos/botella.png" alt=""></b><span>Botellas Recicladas<em>POR CADA BIKINI</em></span></div><div><b>Conservación</b><span>Compromiso con<br>la Amazonía</span></div></div></div></section>
     <section class="sec mv"><div class="wrap mvg">
-      <div><span class="cap">Misión</span><p class="mvt">Aquí va tu misión.</p></div>
-      <div><span class="cap">Visión</span><p class="mvt">Aquí va tu visión.</p></div>
+      <div><span class="cap">Nuestra misión</span><p class="mvt">Crear oportunidades sostenibles para las comunidades más alejadas del Perú, preservando sus técnicas artesanales ancestrales y diseñando piezas audaces y duraderas que inspiren a las mujeres a vivir con confianza y propósito.</p></div>
+      <div><span class="cap">Nuestra visión</span><p class="mvt">Inspirar a una generación de mujeres que vivan con propósito, conectadas con la naturaleza, orgullosas de sus raíces y sin miedo a ser auténticas.</p></div>
     </div></section>
     <section class="sec alz"><div class="wrap clbband"><div><span class="colab">Alianzas creativas</span><h2>Creemos en crear con propósito.</h2><p>Colaboramos con marcas y proyectos que comparten nuestra admiración por la naturaleza, el valor de nuestra cultura y el espíritu de exploración.</p><p>Descubre nuestras colaboraciones con Lovie Chocolate, Fringe Mod, Hoja Nueva y Adventure Seeker.</p></div><a class="btn line" href="#collabs">Ver las collabs</a></div></section>`;
+  },
+  /* one template, one story per artisan: #artesana/jovita */
+  artesana(arg) {
+    const k = ARTISANS[arg] ? arg : 'jovita', a = ARTISANS[k];
+    return `
+    <section class="arts"><div class="wrap ori">
+      <div class="orp"><img src="${F(a.img)}" alt="${a.n}"></div>
+      <div class="ort"><a class="crumb" href="#historia">Volver a Historia</a><span class="cap">${a.at}</span><h1>Conoce a ${a.n}</h1>${a.t.map(([es, , q]) => `<p${q ? ' class="q"' : ''}>${es}</p>`).join('')}</div>
+    </div></section>
+    <section class="sec off wom otras"><div class="wrap">
+      <div class="sch"><h2>Sigue conociéndolas</h2></div>
+      <div class="w3 w2">${Object.entries(ARTISANS).filter(([x]) => x !== k).map(([x, b]) => `<article><a href="#artesana/${x}" tabindex="-1" aria-hidden="true"><img src="${F(b.card)}" alt="" loading="lazy"></a><span class="cap">${b.at}</span><h3>${b.n}</h3><a class="lnk" href="#artesana/${x}">Conoce su historia</a></article>`).join('')}</div>
+    </div></section>`;
   },
   notas() {
     const L = [['', 'Todo'], ['articulo', 'Artículos'], ['resena', 'Reseñas'], ['prensa', 'Prensa']];
@@ -755,19 +786,19 @@ const VIEWS = {
     </div></section>`;
   },
   contacto() {
-    const WA = 'https://wa.me/51920646116?text=', M = 'info@carolineadamy.com';
-    const mail = s => `<a class="lnk" href="mailto:${M}?subject=${encodeURIComponent(s)}">${M}</a>`, wa = t => `<a class="lnk" href="${WA + encodeURIComponent(t)}" target="_blank" rel="noopener">WhatsApp +51 920 646 116</a>`;
+    const WA = 'https://wa.me/13473234936?text=', M = 'info@carolineadamy.com';
+    const mail = s => `<a class="lnk" href="mailto:${M}?subject=${encodeURIComponent(s)}">${M}</a>`, wa = t => `<a class="lnk" href="${WA + encodeURIComponent(t)}" target="_blank" rel="noopener">WhatsApp +1 347 323 4936</a>`;
     return `
-    <div class="wrap chead"><span class="crumb">Ayuda</span><h1>Contacto</h1><p>Escríbenos si tienes preguntas o comentarios. Nos encantará saber de ti.</p></div>
+    <div class="wrap chead"><span class="crumb">Contacto</span><h1>Hablemos</h1><p>Estamos aquí para ayudarte. Encuentra el canal adecuado para tu consulta.</p></div>
     <section class="sec contact"><div class="wrap">
       <div class="ct3">
-        <article><h2>Atención al cliente</h2><p>Atendemos de lunes a viernes, de 9 a. m. a 5 p. m. (hora ET), excepto feriados. Respondemos tu correo en 24 a 48 horas hábiles.</p><div>${mail('Atención al cliente')}${wa('Hola Tigrilo, tengo una consulta.')}</div></article>
-        <article><h2>Bikinis personalizados</h2><p>Nos encanta crear experiencias únicas, por eso hacemos ropas de baño a pedido. Tenemos experiencia diseñando cápsulas para novias y sus damas, sororities, viajes en familia o con amigas, y conjuntos de mamá e hija.</p><div>${mail('Bikinis personalizados')}${wa('Hola Tigrilo, quiero un pedido personalizado.')}</div></article>
-        <article><h2>Wholesale</h2><p class="ph2">Aquí va tu texto para las tiendas que quieren vender Tigrilo.</p><div>${mail('Wholesale')}${wa('Hola Tigrilo, me interesa wholesale.')}</div></article>
+        <article><h2>Atención al cliente</h2><p>Para consultas sobre productos, tallas, envíos y pedidos.</p><p>Atendemos de lunes a viernes, de 9 a. m. a 5 p. m. (hora ET), excepto feriados. Respondemos tu correo en 24 a 48 horas hábiles.</p><div>${wa('Hola Tigrilo, tengo una consulta.')}${mail('Atención al cliente')}</div></article>
+        <article><h2>Pedidos grupales y especiales</h2><p class="ld">¿Planeas un viaje o una celebración en grupo?</p><p>Nos encanta ser parte de esos momentos especiales. Por eso, diseñamos ropas de baño a pedido.</p><p>Tenemos experiencia creando conjuntos exclusivos para novias, despedidas de soltera, lunas de miel, viajes en familia o con amigas, así como piezas coordinadas para mamá e hija.</p><p>Descubre nuestras opciones para pedidos grupales y diseños personalizados.</p><div>${wa('Hola Tigrilo, quiero un pedido grupal o personalizado.')}${mail('Pedidos grupales y especiales')}</div></article>
+        <article><h2>Wholesale</h2><p class="ld">¿Te gustaría tener Tigrilo en tu tienda?</p><p>Buscamos boutiques y tiendas multimarca que compartan nuestra pasión por el diseño, la naturaleza y el talento de las artesanas peruanas.</p><p>Escríbenos para conocer nuestras colecciones, precios al por mayor y condiciones de venta, o para compartirnos tu propuesta comercial.</p><div>${mail('Wholesale')}</div></article>
       </div>
       <form class="cform" onsubmit="event.preventDefault();this.reset();toast('Gracias. Así te llegaría su mensaje.')">
         <h2>Escríbenos</h2>
-        <label>Motivo<select name="motivo"><option>Atención al cliente</option><option>Bikinis personalizados</option><option>Wholesale</option></select></label>
+        <label>Motivo<select name="motivo"><option>Atención al cliente</option><option>Pedidos grupales y especiales</option><option>Wholesale</option></select></label>
         <label>Nombre<input name="nombre" autocomplete="name"></label>
         <label>Correo<input name="correo" type="email" required autocomplete="email"></label>
         <label>Teléfono<input name="telefono" type="tel" autocomplete="tel"></label>
@@ -778,10 +809,10 @@ const VIEWS = {
   },
   envios() {
     const S = [
-      ['Envíos en Perú', ['Envío gratis en todo el Perú, sin mínimo de compra.', 'Preparamos tu pedido en 1 a 2 días hábiles. La entrega toma entre 3 y 7 días hábiles, según tu ubicación.']],
+      ['Envíos y entregas', ['Preparamos tu pedido en 1 a 2 días hábiles.', '<b>Lima Metropolitana</b>', 'Envío gratuito a Magdalena, Miraflores, San Isidro, Chorrillos, Barranco, Surco, San Borja y La Molina.', 'Tiempo de entrega de 1 a 2 días hábiles.', '<b>Resto del Perú</b>', 'Tarifa fija de S/ 15, sin mínimo de compra.', 'Tiempo de entrega de 3 a 7 días hábiles, según tu ubicación.']],
       ['Envíos internacionales', ['Envío estándar gratis en todos los pedidos, con courier y número de seguimiento. Preparamos tu pedido en 1 a 2 días hábiles y llega en unos 10 días hábiles.', 'Envío exprés con DHL por US$ 70. Llega en unos 3 días hábiles después de preparar el pedido.', 'No pagas aduanas ni impuestos de importación al recibirlo. Nosotros nos encargamos.']],
       ['Preventa', ['Algunas piezas salen en preventa porque son producciones limitadas o próximos lanzamientos. La fecha estimada de llegada está en la descripción de cada producto.']],
-      ['Cambios y devoluciones', ['Por ahora no hacemos cambios. Si necesitas otra talla u otro modelo, puedes pedir una devolución, si aplica, y hacer un pedido nuevo.', 'Aceptamos devoluciones solo de tops sin uso, sin lavar, en su estado original y con todas sus etiquetas. Los bottoms, las enteras y los accesorios son venta final, por higiene.', 'En casos excepcionales se puede aprobar la devolución de un bottom sin uso y con el protector de higiene intacto.', 'Escríbenos dentro de los 7 días de recibir tu pedido en Perú, o 14 días en Estados Unidos. Revisamos cada solicitud de forma individual.', 'El envío de la devolución lo paga la clienta. Te recomendamos uno con seguimiento. No recibimos piezas enviadas sin aprobación previa.']]
+      ['Cambios y devoluciones', ['No se aceptan cambios ni devoluciones. Sin embargo, podemos evaluar solicitudes especiales caso por caso, previa coordinación con nuestro equipo.', 'Para ser consideradas, las prendas deben conservar sus protectores higiénicos y etiquetas originales intactos, y no haber sido usadas.']]
     ];
     return `
     <div class="wrap chead"><span class="crumb">Ayuda</span><h1>Envíos y cambios</h1></div>
