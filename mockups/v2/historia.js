@@ -1,5 +1,5 @@
 /* Texts of Our Story (v2.21, 2026-12-25). Loaded before site.js.
-   The English is by Ale (2026-12-25), written from Carito's voice notes and document. If the two differ, what Carito said wins (Oscar, 2026-12-25).
+   The English is by Ale (2026-12-25), written from Carito's voice notes and document. Wording: the comments. Facts: what Carito said (Oscar, 2026-12-25).
    The Spanish is our translation, for her to review. Each pair is [español, english]. i18n.js reads the pairs through STORY_EN. */
 const ARTISANS = {
   sucy: {

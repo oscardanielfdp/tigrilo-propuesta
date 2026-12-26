@@ -6,7 +6,7 @@
   const SHAPE = { 'triángulo': 'Triangle', 'clásico': 'Classic', 'amarrable': 'Tie-On', 'bandeau': 'Bandeau', 'sleek': 'Sleek', 'recogido': 'Gathered', 'deportivo': 'Sport', 'full': 'Full', 'con nudo': 'Knotted', 'un hombro': 'One-Shoulder', 'sostén': 'Bra', 'tiro alto': 'Mid-Rise', 'cheeky': 'Cheeky' };
   const KINDEN = { Top: 'Top', Bottom: 'Bottom', Entero: 'One-Piece' };
   const D = {
-    /* v2.21 (2026-12-25). Mission, vision, contact and "Tigrilo in the Wild": the English is Carito's (WhatsApp, 2026-12-23), word for word. The rest is our translation */
+    /* v2.21 (2026-12-25). Mission, vision, contact and "Tigrilo in the Wild": the English is Carito's, as polished in the prototype comments of 2026-12-25. The rest is our translation */
     ...STORY_EN,
     "Tigrilo Bajo el Sol": "Tigrilo in the Wild",
     "Pucallpa, Perú": "Pucallpa, Peru",
@@ -20,12 +20,16 @@
     "Conoce a Sucy Gomez": "Meet Sucy Gomez", "Conoce a Jovita Maynas": "Meet Jovita Maynas", "Conoce a Loidi Canallo": "Meet Loidi Canallo",
     "Nuestra misión": "Our mission", "Nuestra visión": "Our vision",
     "Hablemos": "Get in touch",
+    "Crear oportunidades sostenibles para las comunidades más alejadas del Perú, preservando sus técnicas artesanales ancestrales y diseñando piezas audaces y duraderas que inspiren a las mujeres a vivir con confianza y propósito.": "To create lasting opportunities for remote Peruvian communities by preserving traditional craftsmanship and designing bold, timeless pieces that inspire women to move through the world with confidence and purpose.",
+    "Inspirar a una generación de mujeres que vivan con propósito, conectadas con la naturaleza, orgullosas de sus raíces y sin miedo a ser auténticas.": "To inspire a generation of women who move through the world with purpose, connected to nature, proud of their roots and unafraid to be wild.",
+    "Nos encanta ser parte de esos momentos especiales. Por eso, diseñamos ropas de baño a pedido.": "We love being part of those special moments, which is why we design swimwear to order.",
+    "Tenemos experiencia creando conjuntos exclusivos para novias, despedidas de soltera, lunas de miel, viajes en familia o con amigas, así como piezas coordinadas para mamá e hija.": "We have experience creating exclusive sets for brides, bachelorettes, honeymoons, family trips and trips with friends, as well as coordinated pieces for mothers and daughters.",
+    "Descubre nuestras opciones para pedidos grupales y diseños personalizados.": "Get in touch to explore group orders, special requests, and exclusive arrangements for your group.",
+    "¿Te gustaría tener Tigrilo en tu tienda?": "Interested in carrying Tigrilo Swim?",
+    "Buscamos boutiques y tiendas multimarca que compartan nuestra pasión por el diseño, la naturaleza y el talento de las artesanas peruanas.": "We'd love to hear from boutiques and retailers who share our passion for design, nature and the talent of Peruvian artisans.",
+    "Escríbenos para conocer nuestras colecciones, precios al por mayor y condiciones de venta, o para compartirnos tu propuesta comercial.": "Write to us to learn about our collections, wholesale prices and terms of sale, or to share your business proposal.",
     "Primeras visitas a Pucallpa": "First visits to Pucallpa",
-    "Crear oportunidades sostenibles en comunidades remotas del Perú a través del arte ancestral, diseñando piezas audaces y duraderas que empoderen a las mujeres a moverse por el mundo con confianza y propósito.": "To create lasting opportunities in remote Peruvian communities through heritage craftsmanship — while designing bold, enduring pieces that empower women to move through the world with confidence and purpose.",
-    "Inspirar a una generación de mujeres que caminan con intención, conectadas con la naturaleza, orgullosas de sus raíces y sin miedo a ser auténticas.": "To inspire a generation of women who move through the world with purpose — connected to nature, proud of their roots, and unafraid to be wild.",
-    "Descubre nuestras opciones para pedidos grupales y piezas coordinadas.": "Make it extra special with coordinated Tigrilo pieces. Get in touch to explore group orders, special requests, and exclusive arrangements for your group.",
     "Ventas al por mayor y colaboraciones": "Wholesale & partnerships",
-    "Para boutiques, tiendas multi-marca y propuestas comerciales interesadas en Tigrilo Swim.": "Interested in carrying Tigrilo Swim? We'd love to hear from boutiques, retailers, and creative partners around the world.",
     "Envíos": "Shipping",
     "Tiempo de entrega: 1–2 días hábiles.": "Delivery time: 1–2 business days.",
     "Tarifa plana de S/ 15.": "Flat rate of S/ 15.",
