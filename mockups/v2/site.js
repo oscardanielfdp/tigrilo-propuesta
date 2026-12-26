@@ -192,7 +192,7 @@ const NOTES = {
     ['.cform', 'Formulario', 'El mismo de tu web, con el motivo para que sepas de qué se trata. Llega a tu correo.']
   ],
   envios: [
-    ['.pol h2', 'Envíos', 'Tu texto nuevo. Se edita desde Shopify.'],
+    ['.pol h2', 'Envíos y entregas', 'Tu texto nuevo. Se edita desde Shopify.'],
     ['.pol:nth-of-type(2) h2', 'Internacional y preventa', 'Siguen con el texto de tu web actual, traducido.'],
     ['.pol:nth-of-type(4) h2', 'Cambios y devoluciones', 'Tu texto nuevo.']
   ],
@@ -755,7 +755,7 @@ const VIEWS = {
     </div></section>
     <section class="sec meet"><div class="wrap found"><img src="${F('carito-boat')}" alt="Carito" loading="lazy"><div><h2>Conoce a Carito</h2>${para([[...MEET[0].slice(0, 2), 'q'], ...MEET.slice(1)])}<p class="firma"><span>Caroline Adamy</span>Fundadora y directora creativa</p></div></div></section>
     <section class="sec began"><div class="wrap ori"><div class="orp"><img src="${F('origenes')}" alt="Una artesana Shipiba toma la mano de otra" loading="lazy"></div><div class="ort"><span class="cap">Cómo se cruzaron nuestros caminos</span><h2>Los orígenes de Tigrilo</h2>${para(ORIGINS)}<p class="sign">Con amor, Carito.</p></div></div>
-      <div class="wrap pucs"><h3>Primeras visitas a Pucallpa</h3><div class="pg3">${PUCALLPA.map(([f, r, a], i) => `<button data-puc="${i}" style="--r:${r}" aria-label="Ver la foto en grande"><img src="${F(f)}" alt="${a}" loading="lazy"></button>`).join('')}</div></div></section>
+      <div class="wrap pucs"><h3>Fotos de mis primeras visitas a Pucallpa</h3><div class="pg3">${PUCALLPA.map(([f, r, a], i) => `<button data-puc="${i}" style="--r:${r}" aria-label="Ver la foto en grande"><img src="${F(f)}" alt="${a}" loading="lazy"></button>`).join('')}</div></div></section>
     <section class="pil"><div class="wrap"><div class="nums"><div><b>Kené</b><span>Colaboraciones<br>Shipibo - Konibo</span></div><div><b class="b8">8<img class="btl" src="../img/photos/botella.png" alt=""></b><span>Botellas Recicladas<em>POR CADA BIKINI</em></span></div><div><b>Conservación</b><span>Compromiso con<br>la Amazonía</span></div></div></div></section>
     <section class="sec mv"><div class="wrap mvg">
       <div><span class="cap">Nuestra misión</span><p class="mvt">Crear oportunidades sostenibles para las comunidades más alejadas del Perú, preservando sus técnicas artesanales ancestrales y diseñando piezas audaces y duraderas que inspiren a las mujeres a vivir con confianza y propósito.</p></div>
@@ -809,7 +809,7 @@ const VIEWS = {
   },
   envios() {
     const S = [
-      ['Envíos', ['Tiempo de entrega: 1–2 días hábiles.', '<b>Lima Metropolitana</b>', 'Envío gratuito a Magdalena, Miraflores, San Isidro, Chorrillos, Barranco, Surco, San Borja y La Molina.', '<b>Resto del Perú</b>', 'Tarifa plana de S/ 15.']],
+      ['Envíos y entregas', ['Preparamos tu pedido en 1 a 2 días hábiles.', '<b>Lima Metropolitana</b>', 'Envío gratuito a Magdalena, Miraflores, San Isidro, Chorrillos, Barranco, Surco, San Borja y La Molina.', 'Tiempo de entrega de 1 a 2 días hábiles.', '<b>Resto del Perú</b>', 'Tarifa fija de S/ 15, sin mínimo de compra.', 'Tiempo de entrega de 3 a 7 días hábiles, según tu ubicación.']],
       ['Envíos internacionales', ['Envío estándar gratis en todos los pedidos, con courier y número de seguimiento. Preparamos tu pedido en 1 a 2 días hábiles y llega en unos 10 días hábiles.', 'Envío exprés con DHL por US$ 70. Llega en unos 3 días hábiles después de preparar el pedido.', 'No pagas aduanas ni impuestos de importación al recibirlo. Nosotros nos encargamos.']],
       ['Preventa', ['Algunas piezas salen en preventa porque son producciones limitadas o próximos lanzamientos. La fecha estimada de llegada está en la descripción de cada producto.']],
       ['Cambios y devoluciones', ['No se aceptan cambios ni devoluciones. Sin embargo, podemos evaluar solicitudes especiales caso por caso, previa coordinación con nuestro equipo.', 'Para ser consideradas, las prendas deben conservar sus protectores higiénicos y etiquetas originales intactos, y no haber sido usadas.']]
