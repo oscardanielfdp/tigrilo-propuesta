@@ -173,7 +173,6 @@
     "mujeres artesanas": "women artisans",
     "Conoce a Carito": "Meet Carito",
     "Cómo se cruzaron nuestros caminos": "How our paths crossed",
-    "Con amor, Carito.": "With love, Carito.",
     "Colaboramos con marcas y proyectos que comparten nuestra admiración por la naturaleza, el valor de nuestra cultura y el espíritu de exploración.": "We work with brands and projects that share our admiration for nature, the value of our culture and the spirit of exploration.",
     "Descubre nuestras colaboraciones con Lovie Chocolate, Fringe Mod, Hoja Nueva y Adventure Seeker.": "Discover our collaborations with Lovie Chocolate, Fringe Mod, Hoja Nueva and Adventure Seeker.",
     "Pintado a mano con tinta natural de caoba.": "Hand painted with natural mahogany dye.",
