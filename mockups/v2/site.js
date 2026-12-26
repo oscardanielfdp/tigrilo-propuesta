@@ -192,7 +192,7 @@ const NOTES = {
     ['.cform', 'Formulario', 'El mismo de tu web, con el motivo para que sepas de qué se trata. Llega a tu correo.']
   ],
   envios: [
-    ['.pol h2', 'Envíos y entregas', 'Tu texto nuevo. Se edita desde Shopify.'],
+    ['.pol h2', 'Envíos', 'Tu texto nuevo. Se edita desde Shopify.'],
     ['.pol:nth-of-type(2) h2', 'Internacional y preventa', 'Siguen con el texto de tu web actual, traducido.'],
     ['.pol:nth-of-type(4) h2', 'Cambios y devoluciones', 'Tu texto nuevo.']
   ],
@@ -753,13 +753,13 @@ const VIEWS = {
       <div class="sch"><h2>El arte y los detalles detrás de cada pieza</h2></div>
       <div class="ag">${ARTE.map(([f, c, a]) => `<img class="${c}" src="${F('arte-' + f)}" alt="${a}" loading="lazy">`).join('')}</div>
     </div></section>
-    <section class="sec meet"><div class="wrap found"><img src="${F('carito-boat')}" alt="Carito" loading="lazy"><div><h2>Conoce a Carito</h2>${para([[...MEET[0].slice(0, 2), 'q'], ...MEET.slice(1)])}<p class="firma"><span>Caroline Adamy</span>Fundadora y directora creativa</p></div></div></section>
+    <section class="sec meet"><div class="wrap found"><img src="${F('carito-boat')}" alt="Carito" loading="lazy"><div><h2>Conoce a Carito</h2>${para([[...MEET[0].slice(0, 2), 'q'], ...MEET.slice(1)])}<p class="firma"><span>Caroline</span><b>Caroline Adamy</b><br>Fundadora y directora creativa</p></div></div></section>
     <section class="sec began"><div class="wrap ori"><div class="orp"><img src="${F('origenes')}" alt="Una artesana Shipiba toma la mano de otra" loading="lazy"></div><div class="ort"><span class="cap">Cómo se cruzaron nuestros caminos</span><h2>Los orígenes de Tigrilo</h2>${para(ORIGINS)}<p class="sign">Con amor, Carito.</p></div></div>
-      <div class="wrap pucs"><h3>Fotos de mi primera visita a Pucallpa, 2018</h3><div class="pg3">${PUCALLPA.map(([f, r, a], i) => `<button data-puc="${i}" style="--r:${r}" aria-label="Ver la foto en grande"><img src="${F(f)}" alt="${a}" loading="lazy"></button>`).join('')}</div></div></section>
+      <div class="wrap pucs"><h3>Primeras visitas a Pucallpa</h3><div class="pg3">${PUCALLPA.map(([f, r, a], i) => `<button data-puc="${i}" style="--r:${r}" aria-label="Ver la foto en grande"><img src="${F(f)}" alt="${a}" loading="lazy"></button>`).join('')}</div></div></section>
     <section class="pil"><div class="wrap"><div class="nums"><div><b>Kené</b><span>Colaboraciones<br>Shipibo - Konibo</span></div><div><b class="b8">8<img class="btl" src="../img/photos/botella.png" alt=""></b><span>Botellas Recicladas<em>POR CADA BIKINI</em></span></div><div><b>Conservación</b><span>Compromiso con<br>la Amazonía</span></div></div></div></section>
     <section class="sec mv"><div class="wrap mvg">
-      <div><span class="cap">Nuestra misión</span><p class="mvt">Crear oportunidades sostenibles para las comunidades más alejadas del Perú, preservando sus técnicas artesanales ancestrales y diseñando piezas audaces y duraderas que inspiren a las mujeres a vivir con confianza y propósito.</p></div>
-      <div><span class="cap">Nuestra visión</span><p class="mvt">Inspirar a una generación de mujeres que vivan con propósito, conectadas con la naturaleza, orgullosas de sus raíces y sin miedo a ser auténticas.</p></div>
+      <div><span class="cap">Nuestra misión</span><p class="mvt">Crear oportunidades sostenibles en comunidades remotas del Perú a través del arte ancestral, diseñando piezas audaces y duraderas que empoderen a las mujeres a moverse por el mundo con confianza y propósito.</p></div>
+      <div><span class="cap">Nuestra visión</span><p class="mvt">Inspirar a una generación de mujeres que caminan con intención, conectadas con la naturaleza, orgullosas de sus raíces y sin miedo a ser auténticas.</p></div>
     </div></section>
     <section class="sec alz"><div class="wrap clbband"><div><span class="colab">Alianzas creativas</span><h2>Creemos en crear con propósito.</h2><p>Colaboramos con marcas y proyectos que comparten nuestra admiración por la naturaleza, el valor de nuestra cultura y el espíritu de exploración.</p><p>Descubre nuestras colaboraciones con Lovie Chocolate, Fringe Mod, Hoja Nueva y Adventure Seeker.</p></div><a class="btn line" href="#collabs">Ver las collabs</a></div></section>`;
   },
@@ -793,12 +793,12 @@ const VIEWS = {
     <section class="sec contact"><div class="wrap">
       <div class="ct3">
         <article><h2>Atención al cliente</h2><p>Para consultas sobre productos, tallas, envíos y pedidos.</p><p>Atendemos de lunes a viernes, de 9 a. m. a 5 p. m. (hora ET), excepto feriados. Respondemos tu correo en 24 a 48 horas hábiles.</p><div>${wa('Hola Tigrilo, tengo una consulta.')}${mail('Atención al cliente')}</div></article>
-        <article><h2>Pedidos grupales y especiales</h2><p class="ld">¿Planeas un viaje o una celebración en grupo?</p><p>Nos encanta ser parte de esos momentos especiales. Por eso, diseñamos ropas de baño a pedido.</p><p>Tenemos experiencia creando conjuntos exclusivos para novias, despedidas de soltera, lunas de miel, viajes en familia o con amigas, así como piezas coordinadas para mamá e hija.</p><p>Descubre nuestras opciones para pedidos grupales y diseños personalizados.</p><div>${wa('Hola Tigrilo, quiero un pedido grupal o personalizado.')}${mail('Pedidos grupales y especiales')}</div></article>
-        <article><h2>Wholesale</h2><p class="ld">¿Te gustaría tener Tigrilo en tu tienda?</p><p>Buscamos boutiques y tiendas multimarca que compartan nuestra pasión por el diseño, la naturaleza y el talento de las artesanas peruanas.</p><p>Escríbenos para conocer nuestras colecciones, precios al por mayor y condiciones de venta, o para compartirnos tu propuesta comercial.</p><div>${mail('Wholesale')}</div></article>
+        <article><h2>Pedidos grupales y especiales</h2><p class="ld">¿Planeas un viaje o una celebración en grupo?</p><p>Descubre nuestras opciones para pedidos grupales y piezas coordinadas.</p><div>${wa('Hola Tigrilo, quiero un pedido grupal o especial.')}${mail('Pedidos grupales y especiales')}</div></article>
+        <article><h2>Ventas al por mayor y colaboraciones</h2><p>Para boutiques, tiendas multi-marca y propuestas comerciales interesadas en Tigrilo Swim.</p><div>${mail('Ventas al por mayor y colaboraciones')}</div></article>
       </div>
       <form class="cform" onsubmit="event.preventDefault();this.reset();toast('Gracias. Así te llegaría su mensaje.')">
         <h2>Escríbenos</h2>
-        <label>Motivo<select name="motivo"><option>Atención al cliente</option><option>Pedidos grupales y especiales</option><option>Wholesale</option></select></label>
+        <label>Motivo<select name="motivo"><option>Atención al cliente</option><option>Pedidos grupales y especiales</option><option>Ventas al por mayor y colaboraciones</option></select></label>
         <label>Nombre<input name="nombre" autocomplete="name"></label>
         <label>Correo<input name="correo" type="email" required autocomplete="email"></label>
         <label>Teléfono<input name="telefono" type="tel" autocomplete="tel"></label>
@@ -809,7 +809,7 @@ const VIEWS = {
   },
   envios() {
     const S = [
-      ['Envíos y entregas', ['Preparamos tu pedido en 1 a 2 días hábiles.', '<b>Lima Metropolitana</b>', 'Envío gratuito a Magdalena, Miraflores, San Isidro, Chorrillos, Barranco, Surco, San Borja y La Molina.', 'Tiempo de entrega de 1 a 2 días hábiles.', '<b>Resto del Perú</b>', 'Tarifa fija de S/ 15, sin mínimo de compra.', 'Tiempo de entrega de 3 a 7 días hábiles, según tu ubicación.']],
+      ['Envíos', ['Tiempo de entrega: 1–2 días hábiles.', '<b>Lima Metropolitana</b>', 'Envío gratuito a Magdalena, Miraflores, San Isidro, Chorrillos, Barranco, Surco, San Borja y La Molina.', '<b>Resto del Perú</b>', 'Tarifa plana de S/ 15.']],
       ['Envíos internacionales', ['Envío estándar gratis en todos los pedidos, con courier y número de seguimiento. Preparamos tu pedido en 1 a 2 días hábiles y llega en unos 10 días hábiles.', 'Envío exprés con DHL por US$ 70. Llega en unos 3 días hábiles después de preparar el pedido.', 'No pagas aduanas ni impuestos de importación al recibirlo. Nosotros nos encargamos.']],
       ['Preventa', ['Algunas piezas salen en preventa porque son producciones limitadas o próximos lanzamientos. La fecha estimada de llegada está en la descripción de cada producto.']],
       ['Cambios y devoluciones', ['No se aceptan cambios ni devoluciones. Sin embargo, podemos evaluar solicitudes especiales caso por caso, previa coordinación con nuestro equipo.', 'Para ser consideradas, las prendas deben conservar sus protectores higiénicos y etiquetas originales intactos, y no haber sido usadas.']]

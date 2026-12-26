@@ -1013,6 +1013,7 @@ img[src*="hn-portada-v"]{object-position:50% 25%}
 .meet .found p+p{margin-top:14px}
 .meet .found h2{margin-top:0}
 .firma{margin-top:26px!important;font-size:13.5px;color:var(--mut)}
+.firma b{font-weight:400;color:var(--ink)}
 .firma span{display:block;font-family:'Herr Von Muellerhoff',cursive;font-size:64px;line-height:1;color:var(--ink);margin-bottom:6px}
 .ori{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
 .orp{position:sticky;top:calc(var(--hdr) + 28px)}

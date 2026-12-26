@@ -1,5 +1,5 @@
 /* Texts of Our Story (v2.21, 2026-12-25). Loaded before site.js.
-   The English is hers: the texts Ale left on the prototype on 2026-12-25, written from Carito's voice notes and document.
+   The English is by Ale (2026-12-25), written from Carito's voice notes and document. If the two differ, what Carito said wins (Oscar, 2026-12-25).
    The Spanish is our translation, for her to review. Each pair is [español, english]. i18n.js reads the pairs through STORY_EN. */
 const ARTISANS = {
   sucy: {
@@ -35,7 +35,7 @@ const ARTISANS = {
     ]
   },
   loidi: {
-    n: 'Loidi Canayo', at: 'Cantagallo, Lima', card: 'art-loidi', img: 'historia-loidi',
+    n: 'Loidi Canallo', at: 'Cantagallo, Lima', card: 'art-loidi', img: 'historia-loidi',
     t: [
       ['Cuando mires uno de nuestros bikinis, me encantaría que supieras un poco más de la mujer que está detrás de esos detalles hechos a mano.', 'When you look at one of our bikinis, I would love for you to know a little more about the woman behind those handcrafted details.'],
       ['Loidi es una de las artesanas que forman parte de la comunidad de Tigrilo. Trabaja junto a otras mujeres talentosas, como Zaida y Elisa.', 'Loidi is one of the artisans who forms part of the Tigrilo community. She works alongside other talented women, including Zaida and Elisa.'],
@@ -54,7 +54,7 @@ const MEET = [
 const ORIGINS = [
   ['Cuando decidí estudiar moda, ya sabía que quería trabajar con artesanas peruanas.', 'By the time I decided to study fashion, I already knew I wanted to work with Peruvian artisans.', 'q'],
   ['Aunque nací en Estados Unidos, crecí rodeada de la cultura peruana. Me encantaba bailar folclore y me fascinaban los bordados, los colores y las texturas de los trajes típicos.', 'Although I was born in the United States, I grew up surrounded by Peruvian culture. I loved dancing folklore and was fascinated by the embroidery, colours and textures of traditional costumes.'],
-  ['Cuando mi familia se mudó al Perú, antes de que yo cumpliera diez años, empecé a viajar por el país y a conocer artesanas. Desde chica me impactó el contraste entre su talento extraordinario y los pocos recursos que tenían. Admiraba su generosidad, su alegría y el conocimiento ancestral que seguían preservando.', 'When my family moved to Peru, before I turned ten, I began travelling around the country and meeting artisans. From a young age, I was struck by the contrast between their extraordinary talent and the limited resources they had. I admired their generosity, joy and the ancestral knowledge they continued to preserve.'],
+  ['Cuando mi familia se mudó al Perú, yo tenía diez años y empecé a viajar por el país y a conocer artesanas. Desde chica me impactó el contraste entre su talento extraordinario y los pocos recursos que tenían. Admiraba su generosidad, su alegría y el conocimiento ancestral que seguían preservando.', 'When my family moved to Peru, I was ten and I began travelling around the country and meeting artisans. From a young age, I was struck by the contrast between their extraordinary talent and the limited resources they had. I admired their generosity, joy and the ancestral knowledge they continued to preserve.'],
   ['Quería seguir descubriendo el Perú a través de sus textiles y sus tintes naturales, que nos cuentan tanto de nuestra historia, nuestra biodiversidad y nuestras creencias espirituales.', 'I wanted to continue discovering Peru through its textiles and natural dyes, which tell us so much about our history, biodiversity and spiritual beliefs.'],
   ['Mientras estudiaba moda en Estados Unidos, una noche me desperté a las dos de la mañana después de soñar muy vívidamente con la Amazonía y sus felinos. Pasé el resto de la noche investigando la cultura Shipiba y reescribiendo un ensayo para la universidad.', 'While studying fashion in the United States, I woke up one night at two in the morning after having vivid dreams about the Amazon and its wild cats. I spent the rest of the night researching Shipibo culture and rewriting a university essay.'],
   ['Al día siguiente, justo después de presentar mi ensayo, recibí una llamada inesperada de una antigua profesora del colegio. Me ofrecía ser voluntaria en un proyecto con artesanas en la Amazonía peruana.', 'The following day, just after presenting my essay, I received an unexpected call from a former school teacher offering me the opportunity to volunteer on an artisan project in the Peruvian Amazon.'],
